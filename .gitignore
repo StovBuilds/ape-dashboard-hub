@@ -1,2 +1,29 @@
+# Secrets and local settings: never commit these
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*-service-account*.json
+*credentials*.json
+client_secret*.json
+token*.json
+.google-token*
+
+# Raw exports and logs (they often hold real customer data)
+*.log
+*.log.gz
+logs/
+*.csv
+*.tsv
+*.xlsx
+exports/
+raw/
+
+# Private business data: keep real brands out of a public repo
+data/private/
+data/*.private.json
+
 node_modules/
+.DS_Store

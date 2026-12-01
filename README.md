@@ -45,6 +45,8 @@ Or double-click `index.html`. The app and most directions work straight from dis
 
 **Your data lives in the files you publish.** If the numbers are private, put the site behind a login. The deploy guide shows how, for free.
 
+**Keep real data out of public repos.** Copy this repo into a *private* one before you add your own business, or keep your files in `data/private/` (ignored by git). `.env`, service-account files, raw logs and CSV exports are ignored too. In this public template, CI runs `node tools/check-public.mjs`, which fails on any non-demo brand file or anything that looks like a key.
+
 ## Honest by design
 - A view shows a number only when the data has it. Missing sources say "Not connected yet".
 - Backdrop photos are illustrative, and the pages say so.
