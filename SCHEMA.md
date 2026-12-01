@@ -104,6 +104,30 @@ Drawn on **SEO & keywords** as one chart per measure (clicks, impressions), both
 A `null` day is one that engine has not reported yet (Bing runs a few days behind Google): the chart leaves a gap there.
 If you have no `search` section, the app builds it from `gsc` and `bing` (written by `scripts/gsc.mjs` and `scripts/bing.mjs`).
 
+## `quickWins`: searches you nearly win (optional)
+
+Written by `scripts/quickwins.mjs` (analyser: `scripts/lib/quickwins.mjs`) from 90 days of Search Console query × page rows,
+plus a weekly branded / non-branded split as far back as Search Console goes (16 months). Branded searches (`--terms`) are
+left out of every list.
+
+```json
+"quickWins": { "status": "ok", "property": "sc-domain:example.com", "from": "2026-08-31", "to": "2026-11-28", "days": 90, "weekOf": "2026-11-30",
+  "counts": { "striking": 6, "unanswered": 4, "questions": 5, "queries": 12 },
+  "top": [ /* up to 5 rows from the lists below, shown on the Overview */ ],
+  "striking":   [ { "kind": "striking", "query": "...", "page": "https://...", "otherPages": 0, "clicks": 4, "impressions": 420,
+                    "ctr": 0.0095, "position": 9.6, "potential": 14, "action": "Push /boiler-repair: ..." } ],
+  "unanswered": [ /* same shape */ ], "questions": [ /* same shape */ ],
+  "branded": { "terms": ["example plumbing"], "from": "2026-04-06", "weeks": [ { "week": "2026-11-23", "brandedClicks": 3, "nonBrandedClicks": 9,
+    "totalClicks": 26, "hiddenClicks": 14, "brandedImpressions": 18, "nonBrandedImpressions": 306, "totalImpressions": 780, "hiddenImpressions": 456 } ],
+    "last4": { "branded": 80, "nonBranded": 234, "hidden": 396 } },
+  "note": "..." }
+```
+
+- **striking**: average position 8 to 15 with 20+ views. **unanswered**: position 1-10, 40+ views, click rate under 35% of
+  the usual for that position. **questions**: 8+ words or starting how/what/why/can/is, word for word.
+- **potential** is an estimate (extra clicks a month at a typical click rate) and the app says so.
+- **hidden**: searches Google keeps private. They count in the total but match neither the branded nor the non-branded filter.
+
 ## Other optional sections
 - `insights`: short written notes shown in the app's Insights panel: `{ summary: { headline }, ... }`.
 - `bing`: written by the Bing script, in the same shape as `gsc`. Feeds `search`.

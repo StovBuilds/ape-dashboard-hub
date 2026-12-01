@@ -12,7 +12,7 @@ Every screenshot here uses the **demo data**: "Example Plumbing Co." in Fernley 
 
 | | |
 |---|---|
-| `app/` | **The app.** Overview ("Horizon": how far from your base you stay first on Google Maps), website traffic, AI visibility, SEO and keywords (Google and Bing side by side), AI crawler visits, the website check, and published pages. Light and dark, works on a phone. |
+| `app/` | **The app.** Overview ("Horizon": how far from your base you stay first on Google Maps), website traffic, AI visibility, SEO and keywords (Google and Bing side by side), quick wins (searches you nearly win on Google, with one thing to do about each), AI crawler visits, the website check, and published pages. Light and dark, works on a phone. |
 | `directions/` | **Seven design directions** for the same data, so you can pick the look you like or borrow from them: Daylight glass, Ember night and Map canvas (with a 3D clay map of the town), then Reach, Horizon, Scorecard and Daylight tidied. |
 | `data/` | One JSON file per business. Schema: [SCHEMA.md](SCHEMA.md). |
 | `connect/` | Step-by-step guides for connecting each data source. |
@@ -32,7 +32,7 @@ Or double-click `index.html`. The app and most directions work straight from dis
 1. Copy `data/example-plumbing.json` to `data/<your-id>.json`, and set `brand.id`, `name`, `domain` and `area`. Set every section's `status` to `"not_connected"` for now.
 2. Connect what you have. Each guide in [`connect/`](connect/README.md) takes 5 to 20 minutes:
    - **Google Maps rank grid**: DataForSEO (about $0.20 a run) or a CSV you fill in by hand
-   - **Google Search Console**: service account or OAuth
+   - **Google Search Console**: service account or OAuth. `scripts/quickwins.mjs` uses the same login for the Quick wins screen
    - **Bing Webmaster Tools**: API key
    - **Reviews**: Google Places API, or typed in
    - **AI answers**: ask the assistants your buyers' questions and record who gets named
@@ -58,6 +58,7 @@ Or double-click `index.html`. The app and most directions work straight from dis
 |---|---|
 | ![App on a phone](docs/shots/app-phone.jpg) | ![AI visibility](docs/shots/app-ai-desktop.jpg) |
 | ![Website traffic on a phone](docs/shots/app-traffic-phone.jpg) | ![Google and Bing side by side](docs/shots/app-seo-desktop.jpg) |
+| ![Quick wins: searches you nearly win](docs/shots/app-quickwins-desktop.jpg) | ![Overview with this week's quick wins, on a phone](docs/shots/app-quickwins-phone.jpg) |
 | ![Reach](docs/shots/reach-desktop.jpg) | ![Scorecard](docs/shots/scorecard-desktop.jpg) |
 | ![Daylight glass](docs/shots/daylight-desktop.jpg) | ![Map canvas](docs/shots/canvas-desktop.jpg) |
 
