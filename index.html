@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard hub</title>
+<meta name="description" content="A free, self-hosted dashboard for a local business: Google Maps reach, AI answers, website check, reviews, Search Console and AI crawler visits.">
+<style>
+:root { --bg:#f4f2f7; --card:#fff; --fg:#1d1a24; --muted:#625b70; --rule:#e2dde9; --accent:#7a3fd1; --glow:#f3e9ff;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141219; --card:#1e1b26; --fg:#f1edf7; --muted:#aaa2b8; --rule:#322d3d; --accent:#b996ff; --glow:#2a2238; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans); }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 48px 16px 72px; display: grid; gap: 40px; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 22px; margin: 0 0 14px; }
+p { margin: 0; max-width: 68ch; }
+.lead { color: var(--muted); font-size: 18px; }
+.note { font-size: 14px; color: var(--muted); }
+.hero { display: grid; gap: 18px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn:focus-visible, .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.card { display: grid; grid-template-rows: auto 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -12px rgb(0 0 0 / .25); }
+.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--rule); background: var(--glow); }
+.card div { padding: 14px 16px 16px; display: grid; gap: 4px; }
+.card b { font-size: 17px; }
+.card span { color: var(--muted); font-size: 14px; }
+.feature { grid-column: 1 / -1; }
+@media (min-width: 760px) { .feature { grid-template-columns: 1.6fr 1fr; grid-template-rows: auto; } .feature img { aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--rule); } .feature div { align-content: center; padding: 24px; } }
+ul.src { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+ul.src a { display: block; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); text-decoration: none; color: inherit; }
+ul.src a small { display: block; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-top: 24px; display: grid; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <h1>Dashboard hub</h1>
+    <p class="lead">A free dashboard for a local business. See how far your name travels on Google Maps, who's found instead of you, what AI assistants say when buyers ask, and how your website, reviews and search numbers are doing.</p>
+    <p class="note">Everything below uses demo data for a made-up business, "Example Plumbing Co." in the fictional town of Fernley Cross.</p>
+    <div class="cta"><a class="btn" href="app/index.html">Open the app</a><a class="btn ghost" href="connect/README.md">Connect your data</a></div>
+  </section>
+
+  <section>
+    <h2>The app</h2>
+    <div class="grid">
+      <a class="card feature" href="app/index.html"><img src="docs/shots/app-desktop.jpg" alt="The app's overview: how far from base the business stays first on Google Maps" loading="lazy"><div><b>Overview, AI visibility, SEO, crawler visits</b><span>Leads with the Maps "horizon": the distance at which you stop coming first. Then who's found instead, what to fix next, AI answers, website check and reviews. Light and dark, works on a phone.</span></div></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Seven design directions</h2>
+    <p class="note" style="margin-bottom:14px">The same data drawn seven ways. Pick one, or borrow from several.</p>
+    <div class="grid">
+      <a class="card" href="directions/reach/index.html"><img src="docs/shots/reach-desktop.jpg" alt="Reach direction" loading="lazy"><div><b>Reach</b><span>A ring of search points by distance and direction, showing who's first where.</span></div></a>
+      <a class="card" href="directions/horizon/index.html"><img src="docs/shots/horizon-desktop.jpg" alt="Horizon direction" loading="lazy"><div><b>Horizon</b><span>One number and one strip over a dusk road. The simplest to read.</span></div></a>
+      <a class="card" href="directions/scorecard/index.html"><img src="docs/shots/scorecard-desktop.jpg" alt="Scorecard direction" loading="lazy"><div><b>Scorecard</b><span>Maps, AI answers, website and reviews on one scale, plus the AI question grid.</span></div></a>
+      <a class="card" href="directions/tidied/index.html"><img src="docs/shots/tidied-desktop.jpg" alt="Daylight tidied direction" loading="lazy"><div><b>Daylight, tidied</b><span>A ranked list, a calm 3D clay map and the reach ring.</span></div></a>
+      <a class="card" href="directions/daylight/index.html"><img src="docs/shots/daylight-desktop.jpg" alt="Daylight glass direction" loading="lazy"><div><b>Daylight glass</b><span>A calm morning report with frosted cards and a light clay map.</span></div></a>
+      <a class="card" href="directions/ember/index.html"><img src="docs/shots/ember-desktop.jpg" alt="Ember night direction" loading="lazy"><div><b>Ember night</b><span>The town at dusk, glowing where you rank.</span></div></a>
+      <a class="card" href="directions/canvas/index.html"><img src="docs/shots/canvas-desktop.jpg" alt="Map canvas direction" loading="lazy"><div><b>Map canvas</b><span>The map is the app, with liquid-glass panels floating over it.</span></div></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Connect your data</h2>
+    <ul class="src">
+      <li><a href="connect/maps-grid.md">Google Maps rank grid<small>DataForSEO, or a CSV by hand</small></a></li>
+      <li><a href="connect/gsc.md">Google Search Console<small>Service account or OAuth</small></a></li>
+      <li><a href="connect/bing.md">Bing Webmaster Tools<small>API key</small></a></li>
+      <li><a href="connect/reviews.md">Reviews<small>Google Places, or typed in</small></a></li>
+      <li><a href="connect/ai-answers.md">AI answers<small>Your buyers' questions, asked to each assistant</small></a></li>
+      <li><a href="connect/website-check.md">Website check<small>The free check, or the local script</small></a></li>
+      <li><a href="connect/analytics.md">Analytics<small>GA4 or first-party</small></a></li>
+      <li><a href="connect/crawlers.md">AI crawler visits<small>From your server logs</small></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>Want it done for you?</b> <a href="https://adaptprogressevolve.com/">AI by APE</a> sets it up, keeps it fed every week, and fixes what it finds.</p>
+    <p class="note">Free and open source (MIT). <a href="SCHEMA.md">Data schema</a> · <a href="docs/deploy.md">Put it online</a> · Backdrop photos are illustrative.</p>
+  </footer>
+</main>
+</body>
+</html>

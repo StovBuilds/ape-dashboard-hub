@@ -1,0 +1,4 @@
+/* Fonts for the ape theme on the thread demos. Self-hosted variable fonts, copied from the APE site. SIL OFL. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("inter-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url("space-grotesk-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("jetbrains-mono-normal-latin.woff2") format("woff2")}

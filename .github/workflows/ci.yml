@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Rebuild the demo and check it is unchanged
+        run: |
+          node tools/make-demo.mjs
+          node tools/build.mjs
+          git diff --exit-code -- data app/app.css
+      - name: Validate every data file
+        run: node tools/validate.mjs $(ls data/*.json | grep -v '\.town\.json$')
+      - name: Scripts parse
+        run: for f in scripts/*.mjs tools/*.mjs; do node --check "$f"; done

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en-GB" data-theme="seeded" data-mode="light" data-selection="tint" data-depth="tint" data-labels="sentence" data-density="default" style="--ds-seed-h: 52; --ds-seed-c: .03">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daylight glass</title>
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="ds/seeded.css">
+<link rel="stylesheet" href="ds/_base.css">
+<link rel="stylesheet" href="ds/segmented-control.css">
+<link rel="stylesheet" href="ds/status-badge.css">
+<style>
+@font-face { font-family: "Jost"; font-weight: 300; font-display: swap; src: url("ds/fonts/jost-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 400; font-display: swap; src: url("ds/fonts/jost-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 500; font-display: swap; src: url("ds/fonts/jost-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("ds/fonts/inter-normal-latin.woff2") format("woff2"); }
+
+/* ---- Daylight: a calm morning report. Cream -> apricot -> a hint of rose. ---- */
+:root {
+  --ds-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-display: "Jost", "Inter", ui-sans-serif, sans-serif;
+  --ds-font-label: var(--ds-font-sans);
+  --ds-text-base: 14px;
+  --ds-display-weight: 300;
+  --ds-radius-scale: 1.6;
+  --ds-control-case: none;
+
+  --dl-cream:   #fbf5ec;
+  --dl-apricot: #f7d9bd;
+  --dl-peach:   #f4c9a8;
+  --dl-rose:    #efcfd0;
+  --dl-ink:     #2a1c15;          /* warm near-black for numerals + headings */
+  --dl-ink-2:   #5a463b;          /* 7.6:1 on white glass */
+  --dl-ink-muted: #75604f;        /* 5.3:1 on white glass, 4.7:1 on cream */
+  --dl-heat-1:  #ea7440;          /* #1 on Maps */
+  --dl-heat-2:  #f5b578;          /* #2-3 */
+  --dl-heat-3:  #f3dcae;          /* 4+ */
+  --dl-heat-0:  #c7b8ab;          /* not found */
+  --dl-sample:  #9a4d72;          /* sample tag ink — rose, not a status colour */
+
+  --dl-glass:        linear-gradient(160deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
+  --dl-glass-strong: linear-gradient(160deg, rgba(255,255,255,.86), rgba(255,255,255,.66));
+  --dl-glass-edge:   rgba(255,255,255,.78);
+  --dl-glass-blur:   blur(22px) saturate(165%);
+  --dl-glass-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,236,220,.5),
+                     0 18px 40px -18px rgba(132, 66, 30, .28), 0 2px 6px rgba(132, 66, 30, .06);
+  --dl-r-card: 22px;
+  --dl-gap: 14px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-base);
+  color: var(--dl-ink);
+  background-color: var(--dl-cream);
+  background-image:
+    radial-gradient(60% 55% at 12% 8%, rgba(255,252,246,.95), transparent 70%),
+    radial-gradient(45% 50% at 88% 92%, rgba(236,190,196,.75), transparent 70%),
+    radial-gradient(50% 45% at 62% 40%, rgba(247,206,170,.55), transparent 70%),
+    linear-gradient(155deg, var(--dl-cream) 0%, var(--dl-apricot) 52%, var(--dl-peach) 74%, var(--dl-rose) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: var(--dl-glass);
+  -webkit-backdrop-filter: var(--dl-glass-blur);
+  backdrop-filter: var(--dl-glass-blur);
+  border: 1px solid var(--dl-glass-edge);
+  border-radius: var(--dl-r-card);
+  box-shadow: var(--dl-glass-shadow);
+}
+
+/* ---- app frame ---- */
+.app {
+  height: 100vh; min-height: 640px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 24px 22px;
+  max-width: 1600px; margin: 0 auto;
+}
+
+/* top bar */
+.top { display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--dl-ink-2); white-space: nowrap; }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--dl-ink); color: #fff3e8; font: 500 11px/1 var(--ds-font-display); letter-spacing: .02em;
+}
+.brand b { font-weight: 600; color: var(--dl-ink); }
+.nav { margin-inline: auto; min-width: 0; display: flex; gap: 2px; padding: 4px; border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  padding: 8px 15px; border-radius: 999px; color: var(--dl-ink-2); text-decoration: none; font-weight: 500; font-size: 13px; white-space: nowrap;
+}
+.nav a:hover { color: var(--dl-ink); background: rgba(255,255,255,.5); }
+.nav a[aria-current="page"] { background: var(--dl-ink); color: #fff6ee; }
+.who { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--dl-ink-2); white-space: nowrap; }
+.who .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 12px/1 var(--ds-font-display); color: var(--dl-ink); background: var(--dl-glass-strong); border: 1px solid var(--dl-glass-edge); box-shadow: var(--dl-glass-shadow); }
+
+/* greeting header */
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.eyebrow { font-size: 12.5px; color: var(--dl-ink-muted); margin: 0 0 6px; letter-spacing: .01em; }
+h1 {
+  margin: 0; font-family: var(--ds-font-display); font-weight: 300; font-size: 38px; line-height: 1.08; letter-spacing: -.015em; color: var(--dl-ink);
+}
+h1 em { font-style: normal; font-weight: 400; }
+.switch-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.switch-wrap .lbl { font-size: 12px; color: var(--dl-ink-muted); }
+.ds-segmented-control.dl-switch {
+  --_track: rgba(255,255,255,.42); --_track-border: var(--dl-glass-edge);
+  --_pill: var(--dl-ink); --_pill-ink: #fff6ee; --_ink: var(--dl-ink-2);
+  --_radius: 999px; --_pill-radius: 999px; --_inset: 4px;
+  -webkit-backdrop-filter: var(--dl-glass-blur); backdrop-filter: var(--dl-glass-blur);
+  box-shadow: var(--dl-glass-shadow); font-size: 13.5px; min-height: 42px;
+}
+.dl-switch .ds-segmented-control__item { padding-inline: 18px; }
+
+/* ---- main grid: list | map | cards ---- */
+.main {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr) 300px;
+  grid-template-areas: "list map cards";
+  gap: var(--dl-gap);
+}
+
+/* ranked list */
+.list { grid-area: list; display: flex; flex-direction: column; min-height: 0; padding: 20px 18px 14px; }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.card-t { margin: 0; font: 500 14.5px/1.25 var(--ds-font-sans); color: var(--dl-ink); }
+.card-s { margin: 3px 0 0; font-size: 12px; color: var(--dl-ink-muted); line-height: 1.4; }
+.rows { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
+.row {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 5px; align-items: center;
+  padding: 10px 10px; border-radius: 14px; border: 1px solid transparent;
+}
+.row.is-you { background: var(--dl-glass-strong); border-color: var(--dl-glass-edge); box-shadow: 0 8px 20px -14px rgba(132,66,30,.35); }
+.row .pos { font: 300 22px/1 var(--ds-font-display); color: var(--dl-ink-muted); text-align: center; font-variant-numeric: tabular-nums; }
+.row.is-you .pos { color: var(--dl-heat-1); font-weight: 400; }
+.row .nm { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 500; font-size: 13.5px; color: var(--dl-ink); }
+.row .nm > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.row .nm .tag { flex: none; margin: 0; }
+.row .pts { font: 400 13px/1 var(--ds-font-sans); color: var(--dl-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .pts b { font: 400 18px/1 var(--ds-font-display); color: var(--dl-ink); }
+.row .meta { grid-column: 2 / 4; display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--dl-ink-muted); }
+.row .bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(120, 72, 40, .1); overflow: hidden; }
+.row .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--dl-heat-2), var(--dl-heat-1)); }
+.row:not(.is-you) .bar i { background: linear-gradient(90deg, #dcc3ad, #b89a82); }
+.row .star { color: var(--dl-ink-2); white-space: nowrap; }
+.tag {
+  flex: none; display: inline-block; margin: 0; padding: 2px 7px; border-radius: 999px; font: 500 10.5px/1.4 var(--ds-font-sans); vertical-align: 1px;
+  background: rgba(224, 98, 42, .12); color: #9c3d12;
+}
+.tag.sister { background: rgba(90, 70, 59, .1); color: var(--dl-ink-2); }
+.list-foot { margin: 10px 4px 0; font-size: 11.5px; color: var(--dl-ink-muted); line-height: 1.45; }
+
+/* map */
+.mapcard { grid-area: map; position: relative; overflow: hidden; padding: 0; min-height: 0; background: #f6e8da; }
+.map { position: absolute; inset: 0; }
+.map canvas { width: 100% !important; height: 100% !important; }
+.map-fade { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(251,240,228,.85) 0%, rgba(251,240,228,0) 22%, rgba(251,240,228,0) 78%, rgba(246,222,206,.7) 100%); }
+.chip { position: absolute; padding: 12px 15px; border-radius: 16px; }
+.map-title { top: 16px; left: 16px; max-width: 70%; }
+.map-title .card-t { font-size: 14px; }
+.legend { bottom: 16px; left: 16px; display: flex; gap: 14px; align-items: center; padding: 10px 14px; font-size: 11.5px; color: var(--dl-ink-2); flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.osm { position: absolute; right: 14px; bottom: 12px; font-size: 10.5px; color: var(--dl-ink-2); background: rgba(255,250,244,.78); padding: 3px 8px; border-radius: 999px; }
+.osm a { color: inherit; }
+.pin-note { top: 16px; right: 16px; display: flex; align-items: center; gap: 9px; padding: 9px 13px; font-size: 12px; color: var(--dl-ink-2); }
+.pin-note i { width: 10px; height: 10px; border-radius: 50%; background: #d1491b; box-shadow: 0 0 0 4px rgba(209,73,27,.18); }
+
+/* stat cards */
+.cards { grid-area: cards; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: var(--dl-gap); min-height: 0; }
+.stat { position: relative; padding: 16px 18px 14px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.stat-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stat-k { font-size: 12.5px; font-weight: 500; color: var(--dl-ink-2); display: inline-flex; align-items: center; gap: 8px; }
+.stat-k svg { width: 16px; height: 16px; flex: none; color: var(--dl-ink-muted); }
+.big { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
+.num { font: 300 64px/.9 var(--ds-font-display); letter-spacing: -.035em; color: var(--dl-ink); font-variant-numeric: tabular-nums; }
+.unit { font: 300 18px/1.1 var(--ds-font-display); color: var(--dl-ink-muted); }
+.stat-sub { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--dl-ink-muted); }
+.stat-sub b { color: var(--dl-ink-2); font-weight: 500; }
+.ds-status-badge.sample {
+  --_case: none; --_tracking: 0; --_radius: 999px; --_edge: rgba(154, 77, 114, .35); --_ink: var(--dl-sample); --_fill: rgba(255,255,255,.55);
+  --_h: 19px; font-size: 10.5px;
+}
+.dots { display: grid; grid-template-columns: repeat(27, 1fr); gap: 2px; margin-top: 9px; }
+.dots i { height: 6px; border-radius: 3px; background: rgba(120, 72, 40, .13); }
+.dots i.on { background: var(--dl-sample); opacity: .75; }
+.meter { margin-top: 9px; height: 6px; border-radius: 6px; background: rgba(120, 72, 40, .12); overflow: hidden; }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, #f1b479, var(--dl-heat-1)); border-radius: inherit; }
+.stat.maps { background: var(--dl-glass-strong); }
+.stat.maps::after { content: ""; position: absolute; right: -60px; top: -60px; width: 190px; height: 190px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(224,98,42,.22), rgba(242,162,92,.1) 55%, transparent); pointer-events: none; }
+
+/* settle-in motion, once */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .settle { animation: settle .9s var(--ds-ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + 120ms); }
+}
+@keyframes settle { from { opacity: 0; transform: translateY(10px) scale(.985); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ---- 1280 and below: tighten ---- */
+@media (max-width: 1280px) {
+  .main { grid-template-columns: 300px minmax(0, 1fr) 270px; }
+  .num { font-size: 54px; }
+  h1 { font-size: 32px; }
+}
+
+/* ---- phone ---- */
+@media (max-width: 760px) {
+  html, body { height: auto; min-height: 100%; }
+  body { background-attachment: scroll; }
+  .map-title .card-s { display: none; }
+  .app { height: auto; min-height: 0; padding: 14px 16px 28px; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .head > div, .switch-wrap { min-width: 0; }
+  .top { flex-wrap: wrap; gap: 10px; }
+  .who { margin-left: auto; }
+  .who .nm-full { display: none; }
+  .nav { order: 3; width: 100%; margin: 0; }
+  .head { flex-direction: column; align-items: stretch; gap: 14px; }
+  h1 { font-size: 27px; }
+  .switch-wrap { align-items: stretch; }
+  .ds-segmented-control.dl-switch { display: flex; width: 100%; }
+  .dl-switch .ds-segmented-control__item { flex: 1 1 0; padding-inline: 10px; }
+  .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "map map" "cards cards" "list list"; }
+  .mapcard { height: 45vh; min-height: 300px; }
+  .map-title { max-width: calc(100% - 32px); padding: 10px 12px; }
+  .pin-note { display: none; }
+  .legend { left: 12px; right: 12px; bottom: 34px; gap: 10px; padding: 8px 11px; font-size: 11px; }
+  .osm { right: 12px; bottom: 8px; }
+  .cards { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; gap: 12px; }
+  .stat { padding: 14px 14px 13px; min-height: 172px; }
+  .num { font-size: 50px; }
+  .unit { font-size: 15px; }
+  .stat-k { font-size: 12px; }
+  .stat-k svg { display: none; }
+  .list { padding: 18px 14px 12px; }
+  .rows { overflow: visible; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">hub</span><span><b>Dashboard hub</b></span></div>
+    <nav class="nav glass" aria-label="Sections">
+      <a href="#" aria-current="page">Overview</a><a href="#">Maps</a><a href="#">AI answers</a><a href="#">Website</a><a href="#">Reviews</a><a href="#">Reports</a>
+    </nav>
+    <div class="who"><span class="nm-full" id="clientName"></span><span class="av" aria-hidden="true" id="initials"></span></div>
+  </header>
+
+  <section class="head">
+    <div>
+      <p class="eyebrow" id="eyebrow">Morning report</p>
+      <h1>Good morning. Here is how easy <em id="h1Name">you are</em> to find today.</h1>
+    </div>
+    <div class="switch-wrap">
+      <span class="lbl" id="switchLbl">Search people type</span>
+      <div class="ds-segmented-control dl-switch" role="tablist" aria-labelledby="switchLbl" id="switcher"></div>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="list glass settle" style="--i:0" aria-labelledby="listT">
+      <div>
+        <h2 class="card-t" id="listT">Who shows up on Maps</h2>
+        <p class="card-s" id="listS"></p>
+      </div>
+      <ol class="rows" id="rows"></ol>
+      <p class="list-foot" id="listFoot"></p>
+    </section>
+
+    <section class="mapcard glass settle" style="--i:1" aria-label="Map of your Google Maps ranking across your area">
+      <div class="map" id="m" data-map></div>
+      <div class="map-fade"></div>
+      <div class="chip glass map-title">
+        <h2 class="card-t" id="mapT"></h2>
+        <p class="card-s" id="mapS"></p>
+      </div>
+      <div class="chip glass pin-note"><i aria-hidden="true"></i><span id="pinNote"></span></div>
+      <div class="chip glass legend" aria-label="Legend">
+        <span><i style="background:var(--dl-heat-1)"></i>#1</span>
+        <span><i style="background:var(--dl-heat-2)"></i>#2 to 3</span>
+        <span><i style="background:var(--dl-heat-3)"></i>#4 or lower</span>
+        <span><i style="background:var(--dl-heat-0)"></i>Not in the top 20</span>
+      </div>
+      <div class="osm">Map: fictional town (demo data)</div>
+    </section>
+
+    <section class="cards" aria-label="This month at a glance">
+      <article class="stat glass maps settle" style="--i:2">
+        <div class="stat-h"><span class="stat-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Google Maps</span></div>
+        <div class="big"><span class="num" id="mapsNum">–</span><span class="unit" id="mapsUnit"></span></div>
+        <p class="stat-sub" id="mapsSub"></p>
+      </article>
+      <article class="stat glass settle" style="--i:3">
+        <div class="stat-h"><span class="stat-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>AI answers</span><span class="ds-status-badge sample" id="aiSample" hidden>Sample</span></div>
+        <div class="big"><span class="num" id="aiNum">–</span><span class="unit" id="aiUnit"></span></div>
+        <div class="dots" id="aiDots" aria-hidden="true"></div>
+        <p class="stat-sub" id="aiSub">answers that name you</p>
+      </article>
+      <article class="stat glass settle" style="--i:4">
+        <div class="stat-h"><span class="stat-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="14" rx="2.5"/><path d="M3.5 8.5h17M8 13l2 2 4-4"/></svg>Website check</span></div>
+        <div class="big"><span class="num" id="webNum">–</span><span class="unit">/ 100</span></div>
+        <div class="meter" aria-hidden="true"><i id="webMeter"></i></div>
+        <p class="stat-sub" id="webSub"></p>
+      </article>
+      <article class="stat glass settle" style="--i:5">
+        <div class="stat-h"><span class="stat-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg>Reviews this month</span><span class="ds-status-badge sample" id="revSample" hidden>Sample</span></div>
+        <div class="big"><span class="num" id="revNum">–</span><span class="unit">new</span></div>
+        <p class="stat-sub" id="revSub"></p>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script src="../../data/hub-data.js"></script>
+<!-- A new brand needs its own data/<id>.town.js (window.HUB_TOWNS["<id>"]). -->
+<script src="../../data/example-plumbing.town.js"></script>
+<script src="../shared/legacy.js"></script>
+<script type="module">
+import { mountClayMap } from '../shared/claymap-v1.js';
+
+const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (still) document.documentElement.classList.add('still');
+
+const brand = HubData.brand(); const data = HubData.v1(brand); const town = HubData.town(brand);
+const C = data.client;
+document.title = 'Daylight glass · ' + C.name;
+const queries = Object.keys(data.grid.queries);
+let q = queries[0];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const NA = 'Not connected yet';
+
+$('clientName').textContent = C.name;
+$('initials').textContent = C.initials;
+$('h1Name').textContent = C.short;
+const d = new Date(data.grid.date + 'T09:00:00');
+$('eyebrow').textContent = (isNaN(d) ? '' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ') + 'Morning report for ' + C.name;
+
+// AI answers
+const ai = data.aiAnswers;
+if (ai) {
+  $('aiNum').textContent = ai.named; $('aiUnit').textContent = 'of ' + ai.of;
+  $('aiDots').innerHTML = Array.from({ length: ai.of }, (_, i) => `<i class="${i < ai.named ? 'on' : ''}"></i>`).join('');
+  $('aiDots').style.gridTemplateColumns = `repeat(${Math.min(ai.of, 27) || 1}, 1fr)`;
+  $('aiSample').hidden = !ai.sample; $('aiSample').title = ai.note || '';
+} else { $('aiNum').textContent = '–'; $('aiSub').textContent = NA; }
+// Reviews
+const rv = data.reviewsThisMonth;
+if (rv) { $('revNum').textContent = '+' + rv.gained; $('revSample').hidden = !rv.sample; $('revSample').title = rv.note || ''; }
+else { $('revNum').textContent = '–'; }
+$('revSub').innerHTML = C.reviews != null && C.rating != null ? `<b>${C.reviews} reviews</b> in total · <b>${C.rating.toFixed(1)} ★</b> average` : NA;
+
+// Website check
+const w = data.websiteCheck;
+if (w.score != null) {
+  $('webNum').textContent = w.score;
+  $('webMeter').style.width = w.score + '%';
+  $('webSub').innerHTML = `${w.passes.length} checks pass · <b>${w.open.length} to fix</b>${w.open.length ? ':' : ''} ${w.open.map(esc).join(', ').replace(/^([A-Z])([^A-Z])/, (m, c, r) => c.toLowerCase() + r)}`;
+} else { $('webSub').textContent = NA; }
+
+// search switcher (DS segmented control, tablist form)
+const sw = $('switcher');
+sw.innerHTML = queries.map((k) => `<button class="ds-segmented-control__item" role="tab" data-q="${esc(k)}" aria-selected="${k === q}">${esc(cap(k))}</button>`).join('');
+sw.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b && b.dataset.q !== q) setQuery(b.dataset.q); });
+
+function render() {
+  const G = data.grid.queries[q];
+  const total = G.cells.length;
+  const first = G.cells.filter((c) => c.rank === 1).length;
+  const g = data.grid;
+  $('mapT').textContent = `“${cap(q)}” across your area`;
+  $('mapS').textContent = `${total} points, ${g.spacingKm} km apart · checked ${new Date(g.date + 'T09:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
+  $('pinNote').textContent = C.area ? C.short + ', ' + C.area.split(',')[0] : C.short;
+  // Maps card: real, per query
+  $('mapsNum').textContent = first;
+  $('mapsUnit').textContent = `of ${total}`;
+  $('mapsSub').innerHTML = `points where you are <b>#1</b> for “${esc(q)}” · in the top 3 at <b>${G.top3}</b>`;
+  // ranked list
+  const comps = [...G.competitors].sort((a, b) => b.points - a.points || (a.avgRank ?? 99) - (b.avgRank ?? 99));
+  $('listS').textContent = `Ranked by points in the map pack (of ${total}) for “${q}”`;
+  $('rows').innerHTML = comps.map((c, i) => {
+    const tag = c.isClient ? '<span class="tag">You</span>' : '';
+    const star = c.rating != null ? `★ ${c.rating.toFixed(1)} (${c.reviews})` : 'No reviews';
+    return `<li class="row${c.isClient ? ' is-you' : ''}">
+      <span class="pos">${i + 1}</span>
+      <span class="nm" title="${esc(c.name)}"><span>${esc(c.name)}</span></span>
+      <span class="pts"><b>${c.points}</b> pts</span>
+      <span class="meta">${tag}<span class="bar"><i style="width:${(c.points / total * 100).toFixed(1)}%"></i></span>${c.avgRank != null ? `<span>avg #${fmt1(c.avgRank)}</span>` : ''}<span class="star">${star}</span></span>
+    </li>`;
+  }).join('');
+  $('listFoot').textContent = `${g.source || 'Google Maps'} · ${g.size}×${g.size} grid`;
+  sw.querySelectorAll('[data-q]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.q === q)));
+}
+
+const phone = matchMedia('(max-width: 760px)').matches;
+const map = mountClayMap($('m'), {
+  town, data, query: q,
+  theme: {
+    ground: '#f4e6d7', fog: '#f6e8da', building: '#fffaf3', road: '#ead8c6', roadMajor: '#dfc4a8', water: '#cbd8d6',
+    glowTop: '#f2915a', glowMid: '#f8c590', glowLow: '#f6e2bb', glowNone: '#cbbdb0', client: '#c9461a',
+    labelBg: 'rgba(255,251,246,0.95)', labelFg: '#5a2a12',
+    exposure: 1.05, key: 2.1, amb: 1.15, tilt: 44, distance: 22000, heatScale: 0.78,
+    ...(phone ? { distance: 23500, tilt: 48 } : {}),
+  },
+});
+function setQuery(next) { q = next; map.setQuery(q); render(); }
+render();
+</script>
+</body>
+</html>

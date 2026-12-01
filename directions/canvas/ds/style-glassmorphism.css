@@ -1,0 +1,279 @@
+/* ============================================================================
+   Theme: style-glassmorphism - Glassmorphism.   data-theme="style-glassmorphism"
+   Frosted translucent panels (backdrop blur, translucent fill, a 1px light
+   edge and an inner white highlight) floating over a soft pastel ground of
+   aqua, lilac and pink. The ground is a gradient built in the style from the
+   three --ds-style-glassmorphism-* stops; --ds-ground is the solid fallback
+   that every contrast pair is measured against. Ink is deep navy so text on
+   a glass panel stays above 4.5:1 wherever the pastel shows through.
+   Type: Instrument Serif (display) + Manrope (UI and body).
+
+   PAGE ATTRIBUTES: data-theme="style-glassmorphism" data-depth="shadow-hairline"
+     data-selection="accent" data-buttons="pill" data-labels="sentence"
+     data-accent-scope="state" data-hover="lift" data-density="comfortable"
+   Differences from base: radius scale 2, glass fills/edges/shadows, navy primary,
+   one rose accent for values and the heart.
+   ========================================================================== */
+
+[data-theme="style-glassmorphism"],
+[data-theme="style-glassmorphism"] [data-mode="light"] {
+  color-scheme: light;
+  --ds-ground: #dde8f6;
+  --ds-ground-2: #d5e0f1;
+  --ds-surface: #eef4fb;
+  --ds-surface-2: #e4edf8;
+  --ds-surface-3: #d8e3f2;
+  --ds-surface-raised: #f4f8fc;
+  --ds-surface-hover: #f3f7fc;
+  --ds-surface-pressed: #dce6f4;
+  --ds-surface-selected: #f9dfe9;
+  --ds-surface-inverse: #1d2742;
+  --ds-surface-inverse-hover: #2c3858;
+  --ds-scrim: rgba(29, 39, 66, .4);
+  --ds-skeleton: #d2deef;
+  --ds-rule-faint: #e3ebf6;
+  --ds-ink: #1b2440;
+  --ds-ink-2: #37415c;
+  --ds-ink-muted: #48526d;
+  --ds-ink-faint: #8b94ab;
+  --ds-ink-inverse: #f4f7fc;
+  --ds-ink-on-primary: #f4f7fc;
+  --ds-ink-on-accent: #ffffff;
+  --ds-ink-on-semantic: #ffffff;
+  --ds-ink-code: #37415c;
+  --ds-rule-soft: #cfdbec;
+  --ds-rule: #bfcde3;
+  --ds-rule-strong: #93a4c0;
+  --ds-border: #b4c3dc;
+  --ds-border-strong: #8497b8;
+  --ds-primary-fill: #1d2742;
+  --ds-primary-fill-hover: #2c3858;
+  --ds-accent: #c2255c;
+  --ds-accent-hover: #a81d4d;
+  --ds-accent-ink: #a81d4d;
+  --ds-ink-link: #a81d4d;
+  --ds-ring: #a81d4d;
+  --ds-accent-tint: #fbdbe6;
+  --ds-accent-soft: #f2a3be;
+  --ds-success: #177a55;
+  --ds-success-tint: #d5f0e5;
+  --ds-success-ink: #10603f;
+  --ds-warning: #946200;
+  --ds-warning-tint: #f5e6bf;
+  --ds-warning-ink: #664300;
+  --ds-danger: #b8283a;
+  --ds-danger-tint: #f6d9de;
+  --ds-danger-ink: #951d2d;
+  --ds-info: #2f58b5;
+  --ds-info-tint: #dbe4f7;
+  --ds-info-ink: #244691;
+  --ds-ink-on-warning: #1b2440;
+  --ds-data-3: #0a8559;
+  --ds-data-4: #bd4f24;
+  --ds-data-6: #8a6a00;
+  --ds-data-7: #0a7882;
+  --ds-texture-color: rgba(27, 36, 64, .05);
+  --ds-illustration-ground: #e4edf8;
+  --ds-style-glassmorphism-aqua: #aeeae3;
+  --ds-style-glassmorphism-lilac: #cbbcf6;
+  --ds-style-glassmorphism-pink: #f8c8dc;
+  --ds-style-glassmorphism-sky: #bcd8f7;
+  --ds-style-glassmorphism-rose: #e8527f;
+  --ds-style-glassmorphism-rose-deep: #b3123f;
+  --ds-style-glassmorphism-ink-soft: #3b4a78;
+  --ds-style-glassmorphism-fill: rgba(255, 255, 255, .42);
+  --ds-style-glassmorphism-fill-strong: rgba(255, 255, 255, .66);
+  --ds-style-glassmorphism-edge: rgba(255, 255, 255, .72);
+  --ds-shadow-glassmorphism-panel: 0 24px 56px -16px rgba(70, 80, 150, .38), inset 0 1px 0 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .72);
+  --ds-shadow-glassmorphism-small: 0 10px 26px -10px rgba(70, 80, 150, .38), inset 0 1px 0 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .72);
+  --ds-shadow-lift: var(--ds-shadow-glassmorphism-small);
+  --ds-shadow-card: var(--ds-shadow-glassmorphism-panel);
+  --ds-shadow-object: var(--ds-shadow-glassmorphism-panel);
+  --ds-shadow-float: var(--ds-shadow-glassmorphism-panel);
+  --ds-shadow-modal: var(--ds-shadow-glassmorphism-panel);
+  --ds-radius-scale: 2;
+  --ds-font-sans: "S Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-display: "S Instrument Serif", Georgia, "Times New Roman", serif;
+  --ds-font-label: "S Manrope", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-body-alt: "S Manrope", ui-sans-serif, system-ui, sans-serif;
+  --ds-text-base: 16px;
+  --ds-space-unit: 8px;
+  --ds-display-weight: 400;
+  --ds-display-tracking: -0.02em;
+  --ds-heading-weight: 400;
+  --ds-heading-tracking: -0.01em;
+  --ds-lh-tight: 1;
+  --ds-density-scale: 1.2;
+  --ds-container-max: 1200px;
+  --ds-radius-button: var(--ds-radius-pill);
+  --ds-card-border: var(--ds-style-glassmorphism-edge);
+  --ds-card-shadow: var(--ds-shadow-glassmorphism-panel);
+  --ds-media-radius: var(--ds-radius-xl);
+}
+
+/* -- island fallbacks: hosts re-derive derived tokens; restate the ones this style sets. */
+:where([data-theme="style-glassmorphism"]) :is([data-mode], [data-density], [data-depth], [data-selection], [data-buttons],
+      [data-labels], [data-controls], [data-accent-scope], [data-hover], [data-band="tint"]) {
+  --ds-ink-link: #a81d4d;
+  --ds-ring: #a81d4d;
+  --ds-radius-button: var(--ds-radius-pill);
+}
+
+[data-theme="style-glassmorphism"][data-mode="dark"],
+[data-theme="style-glassmorphism"] [data-mode="dark"],
+[data-theme="style-glassmorphism"] [data-band="dark"] {
+  color-scheme: dark;
+  --ds-ground: #171a33;
+  --ds-ground-2: #1d2040;
+  --ds-surface: #242849;
+  --ds-surface-2: #1d2040;
+  --ds-surface-3: #2d3156;
+  --ds-surface-raised: #2a2e52;
+  --ds-surface-hover: #2c3157;
+  --ds-surface-pressed: #1f2342;
+  --ds-surface-selected: #4a2a45;
+  --ds-surface-inverse: #eef2fb;
+  --ds-surface-inverse-hover: #d9e1f3;
+  --ds-scrim: rgba(5, 6, 16, .66);
+  --ds-skeleton: #30355c;
+  --ds-rule-faint: #1f2343;
+  --ds-ink: #f1f4fc;
+  --ds-ink-2: #d0d7ec;
+  --ds-ink-muted: #a9b2cf;
+  --ds-ink-faint: #6f7898;
+  --ds-ink-inverse: #1b2440;
+  --ds-ink-on-primary: #1b2440;
+  --ds-ink-on-accent: #2a0614;
+  --ds-ink-on-semantic: #10142a;
+  --ds-ink-code: #d0d7ec;
+  --ds-rule-soft: #2e335a;
+  --ds-rule: #3b4170;
+  --ds-rule-strong: #5a6199;
+  --ds-border: #454c82;
+  --ds-border-strong: #6169a3;
+  --ds-primary-fill: #eef2fb;
+  --ds-primary-fill-hover: #ffffff;
+  --ds-accent: #ff7aa2;
+  --ds-accent-hover: #ff93b4;
+  --ds-accent-ink: #ff9db9;
+  --ds-ink-link: #ff9db9;
+  --ds-ring: #ff9db9;
+  --ds-accent-tint: #4a2540;
+  --ds-accent-soft: #8f3b5f;
+  --ds-success: #6fd29c;
+  --ds-success-tint: #1c3a37;
+  --ds-success-ink: #92e0b6;
+  --ds-warning: #f0c060;
+  --ds-warning-tint: #40351d;
+  --ds-warning-ink: #f5d48a;
+  --ds-danger: #ff8f9e;
+  --ds-danger-tint: #4a2530;
+  --ds-danger-ink: #ffb0bb;
+  --ds-info: #8fb0ff;
+  --ds-info-tint: #27304f;
+  --ds-info-ink: #b0c8ff;
+  --ds-ink-on-warning: #1b2440;
+  --ds-data-3: #4fcf95;
+  --ds-data-4: #f5915b;
+  --ds-data-6: #e2c04e;
+  --ds-data-7: #3fc7d4;
+  --ds-texture-color: rgba(255, 255, 255, .05);
+  --ds-illustration-ground: #1d2040;
+  --ds-style-glassmorphism-aqua: #1c6a72;
+  --ds-style-glassmorphism-lilac: #4c3a96;
+  --ds-style-glassmorphism-pink: #7a2f64;
+  --ds-style-glassmorphism-sky: #274a8c;
+  --ds-style-glassmorphism-rose: #ff6f9c;
+  --ds-style-glassmorphism-rose-deep: #c4204f;
+  --ds-style-glassmorphism-ink-soft: #aab6e8;
+  --ds-style-glassmorphism-fill: rgba(255, 255, 255, .08);
+  --ds-style-glassmorphism-fill-strong: rgba(255, 255, 255, .14);
+  --ds-style-glassmorphism-edge: rgba(255, 255, 255, .18);
+  --ds-shadow-glassmorphism-panel: 0 24px 56px -16px rgba(0, 0, 0, .55), inset 0 1px 0 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .18);
+  --ds-shadow-glassmorphism-small: 0 10px 26px -10px rgba(0, 0, 0, .55), inset 0 1px 0 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .18);
+  --ds-shadow-lift: var(--ds-shadow-glassmorphism-small);
+  --ds-shadow-card: var(--ds-shadow-glassmorphism-panel);
+  --ds-shadow-object: var(--ds-shadow-glassmorphism-panel);
+  --ds-shadow-float: var(--ds-shadow-glassmorphism-panel);
+  --ds-shadow-modal: var(--ds-shadow-glassmorphism-panel);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="style-glassmorphism"]:not([data-mode="light"]),
+  :root:not([data-mode="light"]) [data-theme="style-glassmorphism"]:not([data-mode="light"]) {
+    color-scheme: dark;
+    --ds-ground: #171a33;
+    --ds-ground-2: #1d2040;
+    --ds-surface: #242849;
+    --ds-surface-2: #1d2040;
+    --ds-surface-3: #2d3156;
+    --ds-surface-raised: #2a2e52;
+    --ds-surface-hover: #2c3157;
+    --ds-surface-pressed: #1f2342;
+    --ds-surface-selected: #4a2a45;
+    --ds-surface-inverse: #eef2fb;
+    --ds-surface-inverse-hover: #d9e1f3;
+    --ds-scrim: rgba(5, 6, 16, .66);
+    --ds-skeleton: #30355c;
+    --ds-rule-faint: #1f2343;
+    --ds-ink: #f1f4fc;
+    --ds-ink-2: #d0d7ec;
+    --ds-ink-muted: #a9b2cf;
+    --ds-ink-faint: #6f7898;
+    --ds-ink-inverse: #1b2440;
+    --ds-ink-on-primary: #1b2440;
+    --ds-ink-on-accent: #2a0614;
+    --ds-ink-on-semantic: #10142a;
+    --ds-ink-code: #d0d7ec;
+    --ds-rule-soft: #2e335a;
+    --ds-rule: #3b4170;
+    --ds-rule-strong: #5a6199;
+    --ds-border: #454c82;
+    --ds-border-strong: #6169a3;
+    --ds-primary-fill: #eef2fb;
+    --ds-primary-fill-hover: #ffffff;
+    --ds-accent: #ff7aa2;
+    --ds-accent-hover: #ff93b4;
+    --ds-accent-ink: #ff9db9;
+    --ds-ink-link: #ff9db9;
+    --ds-ring: #ff9db9;
+    --ds-accent-tint: #4a2540;
+    --ds-accent-soft: #8f3b5f;
+    --ds-success: #6fd29c;
+    --ds-success-tint: #1c3a37;
+    --ds-success-ink: #92e0b6;
+    --ds-warning: #f0c060;
+    --ds-warning-tint: #40351d;
+    --ds-warning-ink: #f5d48a;
+    --ds-danger: #ff8f9e;
+    --ds-danger-tint: #4a2530;
+    --ds-danger-ink: #ffb0bb;
+    --ds-info: #8fb0ff;
+    --ds-info-tint: #27304f;
+    --ds-info-ink: #b0c8ff;
+    --ds-ink-on-warning: #1b2440;
+    --ds-data-3: #4fcf95;
+    --ds-data-4: #f5915b;
+    --ds-data-6: #e2c04e;
+    --ds-data-7: #3fc7d4;
+    --ds-texture-color: rgba(255, 255, 255, .05);
+    --ds-illustration-ground: #1d2040;
+    --ds-style-glassmorphism-aqua: #1c6a72;
+    --ds-style-glassmorphism-lilac: #4c3a96;
+    --ds-style-glassmorphism-pink: #7a2f64;
+    --ds-style-glassmorphism-sky: #274a8c;
+    --ds-style-glassmorphism-rose: #ff6f9c;
+    --ds-style-glassmorphism-rose-deep: #c4204f;
+    --ds-style-glassmorphism-ink-soft: #aab6e8;
+    --ds-style-glassmorphism-fill: rgba(255, 255, 255, .08);
+    --ds-style-glassmorphism-fill-strong: rgba(255, 255, 255, .14);
+    --ds-style-glassmorphism-edge: rgba(255, 255, 255, .18);
+    --ds-shadow-glassmorphism-panel: 0 24px 56px -16px rgba(0, 0, 0, .55), inset 0 1px 0 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .18);
+    --ds-shadow-glassmorphism-small: 0 10px 26px -10px rgba(0, 0, 0, .55), inset 0 1px 0 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .18);
+    --ds-shadow-lift: var(--ds-shadow-glassmorphism-small);
+    --ds-shadow-card: var(--ds-shadow-glassmorphism-panel);
+    --ds-shadow-object: var(--ds-shadow-glassmorphism-panel);
+    --ds-shadow-float: var(--ds-shadow-glassmorphism-panel);
+    --ds-shadow-modal: var(--ds-shadow-glassmorphism-panel);
+  }
+}

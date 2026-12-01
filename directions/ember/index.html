@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-GB" data-theme="ape" data-mode="dark" data-labels="upper" data-selection="tint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember night</title>
+<link rel="stylesheet" href="ds/fonts/fonts.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="ds/ape.css">
+<link rel="stylesheet" href="ds/_base.css">
+<link rel="stylesheet" href="ds/segmented-control.css">
+<style>
+/* Ember night: "your area lit up at dusk". APE theme (fonts, ink tiers, radii) with a dusk ground on top. */
+:root[data-theme="ape"] {
+  --e-ground: #140b10;          /* espresso-plum night */
+  --e-plum: #26121f;
+  --e-ember: #f2622a;           /* the coal */
+  --e-flame: #ff9846;           /* the flame */
+  --e-ash: #ffd8a6;             /* pale ember light, numerals + highlights */
+  --e-smoke: rgba(34, 20, 26, .52);
+  --e-smoke-strong: rgba(26, 14, 20, .72);
+  --e-edge: rgba(255, 214, 178, .22);
+  --e-edge-hi: rgba(255, 226, 196, .55);
+  --e-ink-muted: #c7b5ae;       /* AA on the smoked glass */
+  --e-ink-faint: #9c8a84;
+  --ds-ground: var(--e-ground);
+  --ds-ink-muted: var(--e-ink-muted);
+  --ds-accent: var(--e-ember);
+  --ds-accent-ink: var(--e-ash);
+  --ds-selected-bg: rgba(255, 196, 150, .16);
+  --ds-selected-ink: #fff;
+  --ds-glass-fill: var(--e-smoke);
+  --ds-glass-border: var(--e-edge);
+  --pad: 20px;
+  --r-card: 22px;
+  --r-inner: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(1100px 760px at -6% 108%, rgba(242, 98, 42, .38), rgba(242, 98, 42, .10) 45%, transparent 70%),
+    radial-gradient(900px 600px at 10% 120%, rgba(255, 152, 70, .22), transparent 60%),
+    linear-gradient(160deg, var(--e-plum) 0%, var(--e-ground) 55%, #0f080c 100%);
+  background-color: var(--e-ground);
+  background-repeat: no-repeat;
+  min-height: 100%;
+  color: var(--ds-ink);
+  font-family: var(--ds-font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+.app { height: 100vh; display: grid; grid-template-rows: auto 1fr; padding: 14px 22px 22px; gap: 14px; min-height: 0; }
+
+/* ---- top bar ---- */
+.top { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.brand { display: flex; align-items: baseline; gap: 8px; font-family: var(--ds-font-display); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.brand b { font-weight: 700; letter-spacing: -.01em; }
+.brand .mark { width: 9px; height: 9px; border-radius: 50%; background: var(--e-flame); box-shadow: 0 0 12px 2px rgba(255,152,70,.7); align-self: center; }
+.nav { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255, 230, 210, .05); border: 1px solid rgba(255, 214, 178, .12); margin-left: 12px; }
+.nav a { color: var(--e-ink-muted); text-decoration: none; padding: 7px 14px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+.nav a[aria-current] { color: #fff; background: rgba(255, 196, 150, .14); box-shadow: inset 0 1px 0 rgba(255,230,200,.25); }
+.nav a:hover { color: #fff; }
+.client { margin-left: auto; text-align: right; line-height: 1.25; white-space: nowrap; }
+.client strong { display: block; font-weight: 600; font-size: 13px; }
+.client span { color: var(--e-ink-muted); font-size: 12px; }
+
+/* ---- main grid ---- */
+.main { display: grid; grid-template-columns: 404px 1fr; gap: 16px; min-height: 0; }
+
+/* glass */
+.glass {
+  position: relative;
+  background: linear-gradient(180deg, rgba(60, 34, 40, .55), var(--e-smoke) 40%, var(--e-smoke-strong));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--e-edge);
+  box-shadow: inset 0 1px 0 var(--e-edge-hi), inset 0 0 0 1px rgba(255,255,255,.02), 0 18px 50px rgba(5, 0, 3, .55);
+}
+
+/* ---- hero card ---- */
+.hero { border-radius: var(--r-card); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-height: 0; border: 1px solid var(--e-edge); box-shadow: inset 0 1px 0 var(--e-edge-hi), 0 24px 60px rgba(5,0,3,.6); background: #1c0f16; }
+.hero-top {
+  position: relative; padding: 20px 22px 24px; isolation: isolate;
+  background:
+    radial-gradient(130% 90% at 18% 118%, rgba(255, 152, 70, .95), rgba(242, 98, 42, .75) 32%, rgba(140, 40, 52, .55) 62%, transparent 82%),
+    linear-gradient(180deg, #2a1424 0%, #4a1a28 55%, #7a2a24 100%);
+}
+.hero-top::after { /* a low horizon line of light */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 216, 166, .8), transparent);
+}
+.eyebrow { font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: rgba(255, 232, 214, .78); display: flex; align-items: center; gap: 8px; }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--e-ash); box-shadow: 0 0 8px var(--e-flame); }
+.query-chip { display: inline-flex; margin-top: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(20, 8, 12, .35); border: 1px solid rgba(255, 220, 190, .22); font-size: 12.5px; color: #fff; }
+.big { display: flex; align-items: flex-start; gap: 4px; margin-top: 18px; font-family: var(--ds-font-display); line-height: .82; letter-spacing: -.045em; }
+.big .hash { font-size: 64px; font-weight: 400; color: rgba(255, 228, 200, .7); margin-top: 10px; }
+.big .num { font-size: 150px; font-weight: 400; color: #fff; text-shadow: 0 0 40px rgba(255, 152, 70, .45); }
+.hero-line { margin-top: 14px; font-size: 17px; font-family: var(--ds-font-display); color: #fff; }
+.hero-line b { font-weight: 600; color: var(--e-ash); }
+.hero-sub { margin-top: 6px; color: rgba(255, 232, 214, .8); font-size: 12.5px; }
+
+/* ranked list */
+.list { padding: 16px 14px 12px; display: flex; flex-direction: column; min-height: 0; background: linear-gradient(180deg, rgba(40, 20, 28, .6), rgba(22, 12, 17, .85)); }
+.list-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 8px 10px; }
+.list-head h2 { margin: 0; font-family: var(--ds-font-display); font-weight: 500; font-size: 16px; letter-spacing: -.01em; }
+.list-head span { font-family: var(--ds-font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--e-ink-faint); }
+.cols { display: grid; grid-template-columns: 22px 1fr 58px 44px; gap: 8px; padding: 0 10px 6px; font-family: var(--ds-font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--e-ink-faint); }
+.cols span:nth-child(n+3) { text-align: right; }
+ol.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; overflow: auto; min-height: 0; scrollbar-width: thin; }
+.row { display: grid; grid-template-columns: 22px 1fr 58px 44px; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; }
+.row:hover { background: rgba(255, 220, 190, .05); }
+.row .pos { font-family: var(--ds-font-mono); font-size: 11px; color: var(--e-ink-faint); }
+.row .nm { min-width: 0; }
+.row .nm strong { display: block; font-weight: 500; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .nm small { display: block; font-size: 11.5px; color: var(--e-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .pts, .row .avg { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+.row .pts em { font-style: normal; color: var(--e-ink-faint); font-size: 11px; }
+.row .avg { color: var(--e-ink-muted); }
+.row.me { background: linear-gradient(90deg, rgba(242, 98, 42, .28), rgba(255, 152, 70, .10)); box-shadow: inset 0 0 0 1px rgba(255, 190, 140, .35), inset 0 1px 0 rgba(255, 230, 200, .3); }
+.row.me .pos { color: var(--e-ash); }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 6px; font-family: var(--ds-font-mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+.tag.you { background: var(--e-ash); color: #3a1508; }
+.row small .tag { margin: 0 4px 0 0; }
+.tag.sister { background: rgba(255, 216, 166, .14); color: var(--e-ash); border: 1px solid rgba(255, 216, 166, .3); }
+.list-foot { padding: 10px 10px 0; font-size: 11px; color: var(--e-ink-faint); }
+
+/* ---- map stage ---- */
+.stage { position: relative; border-radius: var(--r-card); overflow: hidden; min-height: 0; border: 1px solid rgba(255, 214, 178, .14); background: #1d1418; box-shadow: 0 24px 60px rgba(5,0,3,.55); }
+.map { position: absolute; inset: 0; }
+.stage::after { /* dusk vignette so the floating glass reads */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 11, 16, .78) 0%, rgba(20, 11, 16, .35) 14%, transparent 26%, transparent 55%, rgba(20, 11, 16, .7) 100%);
+}
+.stage-head { position: absolute; z-index: 2; top: 18px; left: 22px; right: 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.stage-head h1 { margin: 0; font-family: var(--ds-font-display); font-weight: 400; font-size: 30px; letter-spacing: -.025em; line-height: 1.05; }
+.stage-head p { margin: 6px 0 0; color: var(--e-ink-muted); font-size: 12.5px; }
+.switch { --_track: rgba(26, 14, 20, .55); --_track-border: rgba(255, 214, 178, .2); --_radius: 999px; --_pill-radius: 999px; --_pill: rgba(255, 216, 166, .92); --_pill-ink: #2e1208; --_ink: #e9dcd6; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); flex: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 11.5px; color: var(--e-ink-muted); }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.credit { position: absolute; z-index: 2; right: 14px; bottom: 10px; font-size: 10.5px; color: rgba(232, 214, 206, .82); }
+
+.stats { position: absolute; z-index: 3; left: 22px; right: 22px; bottom: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stat { border-radius: 18px; padding: 16px 18px 16px; min-width: 0; }
+.stat .k { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--e-ink-muted); }
+.stat .v { margin-top: 8px; display: flex; align-items: baseline; gap: 8px; font-family: var(--ds-font-display); line-height: .9; letter-spacing: -.04em; }
+.stat .v .n { font-size: 68px; font-weight: 400; color: #fff; }
+.stat .v .of { font-size: 20px; color: var(--e-ink-muted); letter-spacing: -.01em; }
+.stat .d { margin-top: 10px; font-size: 12px; color: var(--e-ink-muted); line-height: 1.4; }
+.stat .d b { color: var(--e-ash); font-weight: 500; }
+.sample { flex: none; padding: 2px 7px; border-radius: 6px; font-family: var(--ds-font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--e-ash); background: rgba(255, 152, 70, .14); border: 1px dashed rgba(255, 190, 140, .55); }
+.real { flex: none; font-family: var(--ds-font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--e-ink-faint); }
+.meter { margin-top: 12px; height: 4px; border-radius: 4px; background: rgba(255, 220, 190, .1); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--e-ember), var(--e-flame), var(--e-ash)); box-shadow: 0 0 10px rgba(255,152,70,.6); }
+
+/* motion: settle in once */
+@keyframes settle { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.in { animation: settle .8s cubic-bezier(.2,.7,.2,1) both; }
+.in.d1 { animation-delay: .08s } .in.d2 { animation-delay: .18s } .in.d3 { animation-delay: .28s } .in.d4 { animation-delay: .38s }
+html.still .in { animation: none; }
+@media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+
+/* ---- phone ---- */
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  .app { height: auto; padding: 12px 16px 28px; }
+  .top { flex-wrap: wrap; gap: 10px; }
+  .nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .main { display: flex; flex-direction: column; gap: 14px; }
+  .hero { display: contents; }
+  .hero-top { order: 1; border-radius: var(--r-card); border: 1px solid var(--e-edge); box-shadow: inset 0 1px 0 var(--e-edge-hi); }
+  .big .num { font-size: 120px; }
+  .stage { order: 2; overflow: visible; border: 0; background: none; box-shadow: none; display: flex; flex-direction: column; gap: 14px; }
+  .stage::after { display: none; }
+  .stage-head { position: static; flex-direction: column; gap: 10px; }
+  .stage-head h1 { font-size: 26px; }
+  .mapbox { position: relative; height: 45vh; border-radius: var(--r-card); overflow: hidden; border: 1px solid rgba(255,214,178,.14); background: #1d1418; }
+  .legend { gap: 4px 12px; font-size: 11px; }
+  .row .nm strong, .row .nm small { white-space: normal; }
+  .stats { position: static; grid-template-columns: 1fr; gap: 12px; }
+  .stat .v .n { font-size: 60px; }
+  .list { order: 3; border-radius: var(--r-card); border: 1px solid var(--e-edge); }
+  ol.rows { overflow: visible; }
+  .switch { width: 100%; }
+}
+@media (min-width: 861px) { .mapbox { position: absolute; inset: 0; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top in">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>Dashboard <b>hub</b></span></div>
+    <nav class="nav" aria-label="Dashboard">
+      <a href="#" aria-current="page">Overview</a><a href="#">Maps</a><a href="#">AI answers</a><a href="#">Website</a><a href="#">Reviews</a><a href="#">Reports</a>
+    </nav>
+    <div class="client"><strong id="cName"></strong><span id="cArea"></span></div>
+  </header>
+
+  <main class="main">
+    <section class="hero in d1" aria-label="Google Maps result">
+      <div class="hero-top">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Google Maps · your area</div>
+        <span class="query-chip" id="heroQuery"></span>
+        <div class="big" aria-hidden="true"><span class="hash">#</span><span class="num">1</span></div>
+        <div class="hero-line" id="heroLine"></div>
+        <div class="hero-sub" id="heroSub"></div>
+      </div>
+      <div class="list">
+        <div class="list-head"><h2>Who shows up</h2><span id="listQ"></span></div>
+        <div class="cols" aria-hidden="true"><span></span><span>Business</span><span>Points</span><span>Avg</span></div>
+        <ol class="rows" id="rows"></ol>
+        <div class="list-foot" id="listFoot"></div>
+      </div>
+    </section>
+
+    <section class="stage in d2" aria-label="Your area">
+      <div class="stage-head">
+        <div>
+          <h1>Your area, lit up</h1>
+          <p id="stageSub"></p>
+          <div class="legend" aria-label="Map key">
+          <span><i style="background:#ff6a22;box-shadow:0 0 8px #ff6a22"></i>#1 in the map pack</span>
+          <span><i style="background:#ffa24a"></i>#2 to #3</span>
+          <span><i style="background:#ffd59a"></i>#4 or lower</span>
+          <span><i style="background:#6a5552"></i>Not found</span>
+        </div>
+        </div>
+        <div class="ds-segmented-control switch" role="tablist" aria-label="Search" id="switch"></div>
+      </div>
+      <div class="mapbox">
+        <div class="map" id="map" data-map></div>
+
+        <div class="credit">Map: fictional town (demo data)</div>
+      </div>
+      <div class="stats">
+        <article class="stat glass in d3">
+          <div class="k">AI answers naming you <span class="sample" id="aiSample" hidden>Sample</span></div>
+          <div class="v"><span class="n" id="aiN"></span><span class="of" id="aiOf"></span></div>
+          <div class="meter"><i id="aiBar"></i></div>
+          <div class="d" id="aiD">Questions people ask AI assistants</div>
+        </article>
+        <article class="stat glass in d4">
+          <div class="k">Website check <span class="real" id="webDate"></span></div>
+          <div class="v"><span class="n" id="webN"></span><span class="of">/ 100</span></div>
+          <div class="meter"><i id="webBar"></i></div>
+          <div class="d" id="webD"></div>
+        </article>
+        <article class="stat glass in d4">
+          <div class="k">Reviews this month <span class="sample" id="revSample" hidden>Sample</span></div>
+          <div class="v"><span class="n" id="revN"></span><span class="of">new</span></div>
+          <div class="meter"><i id="revBar"></i></div>
+          <div class="d" id="revD"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../../data/hub-data.js"></script>
+<!-- A new brand needs its own data/<id>.town.js (window.HUB_TOWNS["<id>"]). -->
+<script src="../../data/example-plumbing.town.js"></script>
+<script src="../shared/legacy.js"></script>
+<script type="module">
+import { mountClayMap } from '../shared/claymap-v1.js';
+if (/[?&]still/.test(location.search)) document.documentElement.classList.add('still');
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const brand = HubData.brand(); const data = HubData.v1(brand); const town = HubData.town(brand);
+const C = data.client, queries = Object.keys(data.grid.queries);
+let q = queries[0];
+document.title = 'Ember night · ' + C.name;
+const NA = 'Not connected yet';
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const shortDate = (d, o) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', o); };
+
+$('cName').textContent = C.name;
+$('cArea').textContent = C.area;
+const A = data.aiAnswers;
+if (A) {
+  $('aiN').textContent = A.named; $('aiOf').textContent = `of ${A.of}`;
+  $('aiBar').style.width = (A.of ? A.named / A.of * 100 : 0) + '%';
+  $('aiSample').hidden = !A.sample;
+} else { $('aiN').textContent = '–'; $('aiD').textContent = NA; }
+const W = data.websiteCheck;
+if (W.score != null) {
+  $('webN').textContent = W.score; $('webBar').style.width = W.score + '%';
+  $('webDate').textContent = shortDate(W.date, { day: 'numeric', month: 'short' });
+  $('webD').innerHTML = `${W.passes.length} checks pass` + (W.open.length ? ` · next: <b>${esc(W.open[0])}</b>` : '');
+} else { $('webN').textContent = '–'; $('webD').textContent = NA; }
+const R = data.reviewsThisMonth;
+if (R) { $('revN').textContent = '+' + R.gained; $('revBar').style.width = Math.min(100, R.gained / 10 * 100) + '%'; $('revSample').hidden = !R.sample; }
+else { $('revN').textContent = '–'; }
+$('revD').innerHTML = C.reviews != null && C.rating != null ? `<b>${C.reviews}</b> reviews in total · <b>${C.rating.toFixed(1)}</b> stars on Google` : NA;
+
+const sw = $('switch');
+sw.innerHTML = queries.map((k) => `<button class="ds-segmented-control__item" role="tab" aria-selected="${k === q}" data-q="${esc(k)}">${esc(cap(k))}</button>`).join('');
+
+function render() {
+  const Q = data.grid.queries[q], cells = Q.cells, total = cells.length;
+  const first = cells.filter((c) => c.rank === 1).length;
+  $('heroQuery').textContent = `“${q}”`;
+  $('heroLine').innerHTML = `at <b>${first} of ${total}</b> points across your area`;
+  $('heroSub').textContent = `In the top 3 at ${Q.top3} points · ${data.grid.size}×${data.grid.size} grid, ${data.grid.spacingKm} km apart`;
+  $('stageSub').textContent = `Where Google Maps puts you for “${q}”, checked ${shortDate(data.grid.date, { day: 'numeric', month: 'long' })}`;
+  $('listQ').textContent = q;
+  $('rows').innerHTML = [...Q.competitors].sort((a, b) => b.points - a.points || (a.avgRank ?? 99) - (b.avgRank ?? 99)).map((c, i) => {
+    const tag = c.isClient ? '<span class="tag you">You</span>' : '';
+    const meta = (c.rating != null ? `★ ${c.rating.toFixed(1)} · ${c.reviews} reviews` : 'No reviews listed');
+    return `<li class="row${c.isClient ? ' me' : ''}"><span class="pos">${String(i + 1).padStart(2, '0')}</span>
+      <span class="nm"><strong>${esc(c.name)}${tag}</strong><small>${meta}</small></span>
+      <span class="pts">${c.points}<em>/${total}</em></span><span class="avg">${c.avgRank != null ? c.avgRank.toFixed(1) : '–'}</span></li>`;
+  }).join('');
+  $('listFoot').textContent = `Points = grid points where they appear in the map pack. Avg = average position there.`;
+  sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.q === q)));
+}
+render();
+
+const map = mountClayMap($('map'), {
+  town, data, query: q,
+  theme: {
+    ground: '#4a3630', building: '#e2cdb9', road: '#3a2c27', roadMajor: '#4a362c', water: '#1f2a30',
+    fog: '#1d1418', sky: '#7a5a72', keyColor: '#ffb27a', keyPos: [-14000, 3600, 7000],
+    key: 2.6, amb: 0.9, exposure: 1.05, heightScale: 5,
+    glowTop: '#ff6a22', glowMid: '#ffa24a', glowLow: '#ffd59a', glowNone: '#6a5552', client: '#fff0d8',
+    heatAdditive: false, labelBg: 'rgba(28, 12, 16, 0.88)', labelFg: '#ffd8a6',
+    look: [-2600, 0, 3600], distance: 33000, tilt: 50, heatScale: 0.62,
+  },
+});
+sw.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-q]'); if (!b || b.dataset.q === q) return;
+  q = b.dataset.q; map.setQuery(q); render();
+});
+</script>
+</body>
+</html>

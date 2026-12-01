@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#231726; --ink-2:#5f5364; --ink-3:#8b8090;
+  --a1:#b9588c; --a2:#f4a56c; --glow:#ffc79a;
+  --grad:linear-gradient(120deg,var(--a1),var(--a2));
+  --shadow:0 1px 0 rgba(255,255,255,.95) inset,0 20px 44px -22px rgba(50,24,56,.32),0 2px 6px rgba(50,24,56,.05);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.38;
+  background:radial-gradient(900px 500px at 100% 100%,#f6ddd3 0,transparent 60%),radial-gradient(700px 500px at 0 0,#e3deea 0,transparent 60%),linear-gradient(160deg,#eae8ec,#f0e9ea 60%,#f4e6e0);
+  background-attachment:fixed;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{padding:18px 24px 24px;display:flex;flex-direction:column;gap:16px;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:42px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.mark{width:32px;height:32px;border-radius:11px;background:var(--ink);display:grid;place-items:center}
+.mark i{width:14px;height:2px;border-radius:2px;background:var(--grad);box-shadow:0 -5px 0 rgba(255,255,255,.35),0 5px 0 rgba(255,255,255,.85)}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 15px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-size:13px;font-weight:500}
+.nav a.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.acct{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+.acct i{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-style:normal;font-size:11px;font-weight:600;color:var(--ink);display:grid;place-items:center}
+.tag{font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px dashed currentColor;white-space:nowrap;opacity:.85}
+/* hero */
+.hero{position:relative;border-radius:34px;overflow:hidden;color:#fff;min-height:500px;flex:1.9;display:flex;flex-direction:column;padding:22px;
+  background:#1a1220 url(../shared/img/road-horizon.jpg) 50% 34%/cover;box-shadow:0 40px 70px -40px rgba(30,12,40,.8)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,16,34,.55) 0,rgba(26,16,34,0) 55%),linear-gradient(180deg,rgba(26,16,34,.25) 0,rgba(26,16,34,0) 35%,rgba(22,13,28,.55) 78%,rgba(22,13,28,.85) 100%)}
+.hero>*{position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.g-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:12.5px;white-space:nowrap;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.g-chip u{width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);text-decoration:none}
+.g-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg button{padding:6px 13px;border-radius:999px;font-size:12.5px;color:#fff;font-weight:500}
+.seg button.on{background:#fff;color:var(--ink)}
+.claim{margin-top:auto;display:flex;align-items:flex-end;gap:26px;padding-bottom:18px}
+.big{font-weight:200;letter-spacing:-.045em;line-height:.86;font-variant-numeric:lining-nums}
+.claim .big{font-size:176px;display:flex;align-items:baseline;text-shadow:0 4px 40px rgba(20,8,30,.5)}
+.claim .big small{font-size:24px;font-weight:300;letter-spacing:0;margin-left:8px;opacity:.9}
+.claim h1{font-weight:300;font-size:30px;letter-spacing:-.02em;line-height:1.12;max-width:440px;padding-bottom:10px}
+.claim h1 em{font-style:normal;opacity:.62}
+/* distance strip */
+.strip{border-radius:24px;padding:12px 14px 12px;background:rgba(34,20,40,.38);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 24px 40px -24px rgba(0,0,0,.6)}
+.zones,.cols{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.zone{font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 6px 8px;white-space:nowrap;overflow:hidden}
+.zone b{font-weight:500}.zone span{opacity:.72}
+.colm{border-radius:14px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.06);min-width:0}
+.colm.z1{background:linear-gradient(180deg,rgba(255,199,154,.30),rgba(244,165,108,.14))}
+.colm.z2{background:rgba(255,199,154,.11)}
+.pts{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:center;height:38px;max-width:86px}
+.pts i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.42)}
+.pts i.w{border:0;background:radial-gradient(circle at 35% 30%,#fff3e6,var(--glow) 45%,var(--a2));box-shadow:0 0 14px 2px rgba(255,180,120,.75)}
+.pts i.w2{border:0;background:rgba(255,199,154,.6)}
+.pts i.e{border-style:dashed;opacity:.5}
+.km{font-size:12.5px;font-weight:500;white-space:nowrap}.km span{opacity:.6;font-weight:400}
+.ct{font-size:11px;opacity:.7;margin-top:-6px;white-space:nowrap}
+/* cards */
+.cards{display:grid;grid-template-columns:1.25fr 1fr 1fr .9fr;gap:16px;flex:1}
+.card{border-radius:26px;padding:18px;background:rgba(255,255,255,.72);box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);position:relative;display:flex;flex-direction:column;min-width:0}
+.lab{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.lab .ic{width:26px;height:26px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.lab .ic svg{width:12px;height:12px;stroke:#fff;fill:none}
+.lab .tag{margin-left:auto}
+.card.dark{background:linear-gradient(150deg,#2c1b33,#3b2038 60%,#5a2c41);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 30px 50px -28px rgba(40,14,48,.8)}
+.card.dark .lab{color:#fff}.card.dark .lab .ic{background:#fff}.card.dark .lab .ic svg{stroke:var(--ink)}
+.fix{list-style:none;padding:0;margin-top:12px;display:grid;gap:3px}
+.fix li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px}
+.fix li.on{background:rgba(255,255,255,.12);box-shadow:0 1px 0 rgba(255,255,255,.2) inset}
+.fix i{font-style:normal;font-size:12px;opacity:.6}
+.fix b{font-weight:500;font-size:13.5px;display:block;line-height:1.2}
+.fix small{font-size:11.5px;opacity:.68;display:block}
+.fix em{font-style:normal;font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.fix li.on em{background:var(--grad);font-weight:500}
+.sub{font-size:11.5px;opacity:.65;margin-top:4px}
+.rivals{display:grid;gap:9px;margin-top:14px}
+.rival{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px}
+.rival b{font-weight:500}.rival span{color:var(--ink-3);font-size:12px}
+.rival .bar{grid-column:1/-1;height:6px;border-radius:999px;background:rgba(35,23,38,.07)}
+.rival .bar i{display:block;height:100%;border-radius:999px;background:var(--ink)}
+.rival:first-child .bar i{background:var(--grad)}
+.num{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.num .big{font-size:60px}.num span{font-size:13px;color:var(--ink-3)}
+.matrix{display:grid;gap:6px;margin-top:12px}
+.matrix div{display:grid;grid-template-columns:62px repeat(9,1fr);gap:4px;align-items:center;font-size:11.5px;color:var(--ink-2)}
+.matrix i{height:14px;border-radius:5px;background:rgba(35,23,38,.08)}
+.matrix i.on{background:var(--grad);box-shadow:0 4px 10px -4px var(--a1)}
+.note{font-size:12px;color:var(--ink-2);margin-top:auto;padding-top:10px}.note b{color:var(--ink);font-weight:600}
+.stack{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-width:0}
+.stack .card{padding:14px 16px}
+.stack .num{margin-top:auto}.stack .num .big{font-size:46px}
+.miss{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.miss span{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(185,88,140,.12);color:#8f3767;font-weight:500;white-space:nowrap}
+.miss span.q{background:rgba(35,23,38,.06);color:var(--ink-2)}
+.zones,.cols{grid-template-columns:repeat(var(--n,10),minmax(0,1fr))}
+.zone.n1{flex-direction:column;align-items:flex-start;gap:0;white-space:normal;line-height:1.2}
+.hero>.illus{position:absolute;right:22px;bottom:auto;top:auto;top:60px;font-size:9.5px;letter-spacing:.04em;opacity:.7}
+.miss span{white-space:normal}
+.fix small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.matrix div{grid-template-columns:62px repeat(var(--n,9),1fr)}.matrix div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{font-size:11.5px;color:var(--ink-3);text-align:center;display:none}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.still) .card,html:not(.still) .strip{animation:in .8s cubic-bezier(.2,.7,.2,1) both}
+  html:not(.still) .cards>*:nth-child(2){animation-delay:.07s}html:not(.still) .cards>*:nth-child(3){animation-delay:.14s}html:not(.still) .cards>*:nth-child(4){animation-delay:.21s}
+  @keyframes in{from{opacity:0;transform:translateY(12px)}}
+}
+@media (max-width:1100px){.cards{grid-template-columns:1fr 1fr}.nav{display:none}}
+@media (max-width:640px){
+  .hero>.illus{top:150px;right:16px}
+  .app{padding:14px 14px 26px;gap:14px}
+  .acct span{display:none}
+  .hero{border-radius:28px;padding:14px;min-height:660px;background-position:50% 30%}
+  .hero-top{flex-direction:column}.g-row{justify-content:flex-start}.g-row .g-chip{display:none}
+  .claim{flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:14px}
+  .claim .big{font-size:132px}.claim h1{font-size:24px;padding:0}
+  .strip{padding:10px 8px}
+  .zones,.cols{gap:3px}
+  .zone{flex-direction:column;align-items:flex-start;gap:0;padding:0 2px 6px;font-size:11px;white-space:normal;line-height:1.2}
+  .colm{padding:8px 2px 6px;border-radius:9px;gap:6px}
+  .pts{gap:3px;height:62px;max-width:24px}.pts i{width:9px;height:9px;border-width:1.2px}
+  .km{font-size:11px}.km span,.ct{display:none}
+  .cards{grid-template-columns:1fr}
+  .stack{grid-template-rows:auto;grid-template-columns:1fr 1fr}
+  .stack .num .big{font-size:42px}
+  .foot{display:block}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark"><i></i></span>Dashboard hub</div>
+    <nav class="nav" aria-label="Sections"><a class="on" href="#">Overview</a><a href="#">Maps</a><a href="#">AI answers</a><a href="#">Website</a><a href="#">Reviews</a><a href="#">Reports</a></nav>
+    <div class="acct"><span id="acctName"></span><i id="initials"></i></div>
+  </header>
+  <section class="hero" aria-label="How far you are found">
+    <div class="hero-top">
+      <span class="g-chip"><u></u>How far your name travels on Google Maps</span>
+      <div class="g-row">
+        <div class="seg" id="seg"></div>
+        <span class="g-chip" id="pillDate"></span>
+      </div>
+    </div>
+    <span class="illus">Illustrative photo</span>
+    <div class="claim">
+      <div class="big"><span id="bigKm"></span><small>km</small></div>
+      <h1 id="h1"></h1>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+  <section class="cards">
+    <div class="card dark">
+      <div class="lab"><span class="ic"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>Fix next, to push the horizon out</div>
+      <ol class="fix" id="fixList"></ol>
+      <p class="sub">Biggest gap first.</p>
+    </div>
+    <div class="card">
+      <div class="lab"><span class="ic"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><path d="M2 20c1-4 4-5 7-5s6 1 7 5M17 6a3 3 0 0 1 0 6M19 15c2 .6 3 2 3.5 5"/></svg></span>Who is found instead</div>
+      <div class="rivals" id="rivals"></div>
+      <p class="note">First place at the points where you are <b>not in the top 20</b>.</p>
+    </div>
+    <div class="card">
+      <div class="lab"><span class="ic"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span>AI answers</div>
+      <div id="aiBox" style="display:flex;flex-direction:column;flex:1"></div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="lab"><span class="ic"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></span>Website check</div>
+        <div id="siteBox" style="display:flex;flex-direction:column;flex:1"></div>
+      </div>
+      <div class="card">
+        <div class="lab"><span class="ic"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6L3.2 9.4l6.1-.8z"/></svg></span>Reviews</div>
+        <div id="revBox" style="display:flex;flex-direction:column;flex:1"></div>
+      </div>
+    </div>
+  </section>
+  <p class="foot" id="foot"></p>
+</div>
+<script src="../../data/hub-data.js"></script>
+<script src="../shared/legacy.js"></script>
+<script>
+const DATA = HubData.v2(HubData.brand());
+const B = HubData.brand();
+if(new URLSearchParams(location.search).has('still'))document.documentElement.classList.add('still');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap1=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const dfmt=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o));
+const ENG={chatgpt:'ChatGPT',claude:'Claude',gemini:'Gemini',perplexity:'Perplexity'};
+const engName=e=>ENG[e]||cap1(e);
+const NOT_CONNECTED='Not connected yet';
+const QS=Object.keys(DATA.q);
+const AREA=DATA.client.area||DATA.client.name;
+const SPACING=DATA.spacingKm||0;
+const kmOf=(r,c)=>Math.round(SPACING*Math.hypot(r,c));
+const siteChecks=(B.snapshot.site&&B.snapshot.site.status==='ok'?B.snapshot.site.checks:[])||[];
+const short=n=>String(n).replace(/ (Ltd|Limited)$/,'');
+
+function headline(d){
+  const T=d.cells.length;
+  if(d.horizonKm==null)return d.found?`You are not first anywhere near ${esc(AREA)}. <em>You show up at ${d.found} of ${T} points.</em>`:`Nobody searching near ${esc(AREA)} can see you yet. <em>None of ${T} points had you in the top 20.</em>`;
+  if(d.goneKm==null)return`That is how far from ${esc(AREA)} you stay first. <em>You are found at every distance we checked.</em>`;
+  return`That is how far from ${esc(AREA)} you stay first. <em>By ${d.goneKm} km, nobody searching can see you.</em>`;
+}
+function fixRows(q){
+  const d=DATA.q[q],T=d.cells.length,rows=[];
+  if(d.horizonKm==null){
+    rows.push({t:`Get found near ${AREA}`,s:d.found?`You show up at ${d.found} of ${T} points but are not first at any`:`You are not in the top 20 at any of ${T} points`,e:`${d.found} of ${T} found`});
+  }else{
+    const play=d.cells.filter(c=>c[2]!=null&&c[2]>1&&kmOf(c[0],c[1])>d.horizonKm).length;
+    rows.push({t:`Win beyond ${d.horizonKm} km`,s:`Points past ${d.horizonKm} km where you show up but are not first`,e:`${play} points in play`});
+  }
+  siteChecks.filter(c=>c.status!=='pass').sort((a,b)=>(a.status==='fail'?0:1)-(b.status==='fail'?0:1)).slice(0,2)
+    .forEach(c=>rows.push({t:c.name,s:c.fix,e:c.status==='fail'?'Failing':'To improve'}));
+  if(!DATA.ai)rows.push({t:'Connect AI answers',s:NOT_CONNECTED,e:NOT_CONNECTED});
+  else if(DATA.ai.named<DATA.ai.answers)rows.push({t:'Get into AI answers',s:`${DATA.ai.answers-DATA.ai.named} of ${DATA.ai.answers} answers do not name you`,e:`${DATA.ai.named} of ${DATA.ai.answers} name you`});
+  return rows;
+}
+
+function draw(q){
+  const d=DATA.q[q];const bands=new Map();
+  d.cells.forEach(([r,c,rank,empty])=>{const k=kmOf(r,c);if(!bands.has(k))bands.set(k,[]);bands.get(k).push(rank!=null?(rank===1?'w':'w2'):empty?'e':'')});
+  const keys=[...bands.keys()].sort((a,b)=>a-b);
+  const zoneOf=k=>(d.horizonKm!=null&&k<=d.horizonKm)?'z1':(d.lastFoundKm!=null&&k<=d.lastFoundKm)?'z2':'z3';
+  const z={z1:[0,0,0],z2:[0,0,0],z3:[0,0,0]};
+  keys.forEach(k=>{z[zoneOf(k)][2]++;bands.get(k).forEach(v=>{z[zoneOf(k)][1]++;if(v==='w'||v==='w2')z[zoneOf(k)][0]++})});
+  const zl={z1:'Yours',z2:'Fading',z3:'Not in the top 20'};
+  const zones=['z1','z2','z3'].filter(n=>z[n][2]).map(n=>`<div class="zone ${n} ${z[n][2]===1?'n1':''}" style="grid-column:span ${z[n][2]}"><b>${zl[n]}</b><span>${z[n][0]} of ${z[n][1]} points</span></div>`).join('');
+  $('strip').innerHTML=
+   `<div class="zones" style="--n:${keys.length}">${zones}</div>
+    <div class="cols" style="--n:${keys.length}">`+keys.map(k=>{const a=bands.get(k).slice().sort().reverse();const won=a.filter(v=>v[0]==='w').length;
+      return `<div class="colm ${zoneOf(k)}"><div class="pts">${a.map(v=>`<i class="${v}"></i>`).join('')}</div><div class="km">${k===0?'Home':k}<span>${k===0?'':' km'}</span></div><div class="ct">${won} of ${a.length}</div></div>`}).join('')+`</div>`;
+  $('rivals').innerHTML=d.beyond.length?(()=>{const max=d.beyond[0][1];return d.beyond.slice(0,4).map(([n,p])=>`<div class="rival"><b>${esc(short(n))}</b><span>${p} point${p===1?'':'s'}</span><div class="bar"><i style="width:${p/max*100}%"></i></div></div>`).join('')})():'<div class="rival"><b>Nobody else is first where you are not.</b></div>';
+  $('bigKm').textContent=d.horizonKm==null?'–':d.horizonKm;
+  $('h1').innerHTML=headline(d);
+  $('fixList').innerHTML=fixRows(q).slice(0,3).map((r,i)=>`<li class="${i?'':'on'}"><i>0${i+1}</i><div><b>${esc(r.t)}</b><small>${esc(r.s)}</small></div><em>${esc(r.e)}</em></li>`).join('');
+}
+
+document.title=`Horizon · ${DATA.client.name}`;
+$('initials').textContent=DATA.client.initials;$('acctName').textContent=DATA.client.name;
+$('pillDate').textContent=`Checked ${dfmt(DATA.date,{day:'numeric',month:'short'})}`;
+$('foot').textContent=`${DATA.source} · ${dfmt(DATA.date,{day:'numeric',month:'short',year:'numeric'})}`;
+$('seg').innerHTML=QS.map((q,i)=>`<button class="${i?'':'on'}" data-q="${esc(q)}">${esc(cap1(q))}</button>`).join('');
+
+(function(){
+  const ai=DATA.ai,box=$('aiBox');
+  if(!ai){box.innerHTML=`<div class="num"><div class="big">–</div><span>${NOT_CONNECTED}</span></div>`;return}
+  const rows=ai.engines.map(e=>`<div style="--n:${ai.questions.length}"><span>${esc(engName(e))}</span>${ai.questions.map(q=>`<i class="${q.results[e]&&q.results[e].named?'on':''}" title="${esc(q.q)}"></i>`).join('')}</div>`).join('');
+  box.innerHTML=`<div class="num"><div class="big">${ai.named}</div><span>of ${ai.answers} answers name you</span></div>
+    <div class="matrix" aria-hidden="true">${rows}</div>
+    <p class="note"><b>${ai.answers-ai.named} answers name someone else.</b> ${ai.questions.length} questions a customer might ask, put to ${ai.engines.length} assistants.</p>`;
+})();
+(function(){
+  const w=DATA.websiteCheck,box=$('siteBox');
+  if(w.score==null){box.innerHTML=`<div class="num"><div class="big">–</div><span>${NOT_CONNECTED}</span></div>`;return}
+  box.innerHTML=`<div class="num"><div class="big">${w.score}</div><span>/ 100</span></div><div class="miss">${w.open.slice(0,2).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+})();
+(function(){
+  const r=DATA.reviews,box=$('revBox');
+  if(!r){box.innerHTML=`<div class="num"><div class="big">–</div><span>${NOT_CONNECTED}</span></div>`;return}
+  box.innerHTML=`<div class="num"><div class="big">${r.count}</div><span>at ${r.rating.toFixed(1)} ★</span></div>`+
+    (r.rival?`<div class="miss"><span class="q">${esc(short(r.rival.name))}: ${r.rival.reviews} at ${r.rival.rating.toFixed(1)}</span></div>`:'');
+})();
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.q)});
+draw(QS[0]);
+document.body.dataset.ready='1';
+</script>
+</body>
+</html>

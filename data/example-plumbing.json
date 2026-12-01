@@ -1,0 +1,2668 @@
+{
+ "schema": 1,
+ "brand": {
+  "id": "example-plumbing",
+  "name": "Example Plumbing Co.",
+  "short": "Example Plumbing",
+  "domain": "example-plumbing.test",
+  "category": "Plumber",
+  "area": "Fernley Cross",
+  "fictional": true
+ },
+ "snapshot": {
+  "asOf": "2026-11-30T07:00:00Z",
+  "reach": {
+   "status": "ok",
+   "asOf": "2026-11-30T07:00:00Z",
+   "source": "Google Maps top 20 at each point (demo data)",
+   "centre": "Fernley Cross",
+   "lat": 50.2,
+   "lng": -1.6,
+   "spacingKm": 3,
+   "points": 49,
+   "queries": [
+    {
+     "query": "plumber near me",
+     "cells": [
+      {
+       "r": -3,
+       "c": -3,
+       "km": 12.7,
+       "lat": 50.28085,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -3,
+       "c": -2,
+       "km": 10.8,
+       "lat": 50.28085,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -3,
+       "c": -1,
+       "km": 9.5,
+       "lat": 50.28085,
+       "lng": -1.6421,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 0,
+       "km": 9,
+       "lat": 50.28085,
+       "lng": -1.6,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 1,
+       "km": 9.5,
+       "lat": 50.28085,
+       "lng": -1.5579,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 2,
+       "km": 10.8,
+       "lat": 50.28085,
+       "lng": -1.5158,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 3,
+       "km": 12.7,
+       "lat": 50.28085,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -2,
+       "c": -3,
+       "km": 10.8,
+       "lat": 50.2539,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -2,
+       "c": -2,
+       "km": 8.5,
+       "lat": 50.2539,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -2,
+       "c": -1,
+       "km": 6.7,
+       "lat": 50.2539,
+       "lng": -1.6421,
+       "rank": 3,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers",
+        "Example Plumbing Co."
+       ]
+      },
+      {
+       "r": -2,
+       "c": 0,
+       "km": 6,
+       "lat": 50.2539,
+       "lng": -1.6,
+       "rank": 4,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -2,
+       "c": 1,
+       "km": 6.7,
+       "lat": 50.2539,
+       "lng": -1.5579,
+       "rank": 6,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -2,
+       "c": 2,
+       "km": 8.5,
+       "lat": 50.2539,
+       "lng": -1.5158,
+       "rank": 10,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -2,
+       "c": 3,
+       "km": 10.8,
+       "lat": 50.2539,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -1,
+       "c": -3,
+       "km": 9.5,
+       "lat": 50.22695,
+       "lng": -1.7263,
+       "rank": 16,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Oakway Drains",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": -1,
+       "c": -2,
+       "km": 6.7,
+       "lat": 50.22695,
+       "lng": -1.6842,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Swift Flow Plumbers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -1,
+       "c": -1,
+       "km": 4.2,
+       "lat": 50.22695,
+       "lng": -1.6421,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": -1,
+       "c": 0,
+       "km": 3,
+       "lat": 50.22695,
+       "lng": -1.6,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -1,
+       "c": 1,
+       "km": 4.2,
+       "lat": 50.22695,
+       "lng": -1.5579,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": -1,
+       "c": 2,
+       "km": 6.7,
+       "lat": 50.22695,
+       "lng": -1.5158,
+       "rank": 3,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Example Plumbing Co."
+       ]
+      },
+      {
+       "r": -1,
+       "c": 3,
+       "km": 9.5,
+       "lat": 50.22695,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 0,
+       "c": -3,
+       "km": 9,
+       "lat": 50.2,
+       "lng": -1.7263,
+       "rank": 8,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Oakway Drains",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 0,
+       "c": -2,
+       "km": 6,
+       "lat": 50.2,
+       "lng": -1.6842,
+       "rank": 5,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 0,
+       "c": -1,
+       "km": 3,
+       "lat": 50.2,
+       "lng": -1.6421,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Oakway Drains",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 0,
+       "km": 0,
+       "lat": 50.2,
+       "lng": -1.6,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 1,
+       "km": 3,
+       "lat": 50.2,
+       "lng": -1.5579,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 2,
+       "km": 6,
+       "lat": 50.2,
+       "lng": -1.5158,
+       "rank": 6,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 3,
+       "km": 9,
+       "lat": 50.2,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": -3,
+       "km": 9.5,
+       "lat": 50.17305,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Swift Flow Plumbers",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": -2,
+       "km": 6.7,
+       "lat": 50.17305,
+       "lng": -1.6842,
+       "rank": 6,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": -1,
+       "km": 4.2,
+       "lat": 50.17305,
+       "lng": -1.6421,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Oakway Drains",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 0,
+       "km": 3,
+       "lat": 50.17305,
+       "lng": -1.6,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 1,
+       "km": 4.2,
+       "lat": 50.17305,
+       "lng": -1.5579,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 2,
+       "km": 6.7,
+       "lat": 50.17305,
+       "lng": -1.5158,
+       "rank": 5,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 3,
+       "km": 9.5,
+       "lat": 50.17305,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 2,
+       "c": -3,
+       "km": 10.8,
+       "lat": 50.1461,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 2,
+       "c": -2,
+       "km": 8.5,
+       "lat": 50.1461,
+       "lng": -1.6842,
+       "rank": 12,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 2,
+       "c": -1,
+       "km": 6.7,
+       "lat": 50.1461,
+       "lng": -1.6421,
+       "rank": 5,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 0,
+       "km": 6,
+       "lat": 50.1461,
+       "lng": -1.6,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "km": 6.7,
+       "lat": 50.1461,
+       "lng": -1.5579,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 2,
+       "km": 8.5,
+       "lat": 50.1461,
+       "lng": -1.5158,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 3,
+       "km": 10.8,
+       "lat": 50.1461,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 3,
+       "c": -3,
+       "km": 12.7,
+       "lat": 50.11915,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 3,
+       "c": -2,
+       "km": 10.8,
+       "lat": 50.11915,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 3,
+       "c": -1,
+       "km": 9.5,
+       "lat": 50.11915,
+       "lng": -1.6421,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Oakway Drains",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 0,
+       "km": 9,
+       "lat": 50.11915,
+       "lng": -1.6,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Oakway Drains",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 1,
+       "km": 9.5,
+       "lat": 50.11915,
+       "lng": -1.5579,
+       "rank": 17,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Oakway Drains",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 2,
+       "km": 10.8,
+       "lat": 50.11915,
+       "lng": -1.5158,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 3,
+       "km": 12.7,
+       "lat": 50.11915,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing",
+        "Oakway Drains"
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "km": 0,
+       "points": 1,
+       "first": 1,
+       "top3": 1,
+       "found": 1
+      },
+      {
+       "km": 3,
+       "points": 4,
+       "first": 4,
+       "top3": 4,
+       "found": 4
+      },
+      {
+       "km": 4,
+       "points": 4,
+       "first": 4,
+       "top3": 4,
+       "found": 4
+      },
+      {
+       "km": 6,
+       "points": 4,
+       "first": 1,
+       "top3": 1,
+       "found": 4
+      },
+      {
+       "km": 7,
+       "points": 8,
+       "first": 2,
+       "top3": 4,
+       "found": 8
+      },
+      {
+       "km": 9,
+       "points": 8,
+       "first": 0,
+       "top3": 0,
+       "found": 3
+      },
+      {
+       "km": 10,
+       "points": 8,
+       "first": 0,
+       "top3": 0,
+       "found": 2
+      },
+      {
+       "km": 11,
+       "points": 8,
+       "first": 0,
+       "top3": 0,
+       "found": 0
+      },
+      {
+       "km": 13,
+       "points": 4,
+       "first": 0,
+       "top3": 0,
+       "found": 0
+      }
+     ],
+     "first": 12,
+     "top3": 14,
+     "found": 26,
+     "horizonKm": 4,
+     "lastFoundKm": 10,
+     "goneKm": 11,
+     "firstInstead": [
+      {
+       "name": "Brightwater Plumbing",
+       "rating": 4.6,
+       "reviews": 112,
+       "points": 6
+      },
+      {
+       "name": "Kingfisher Plumbing & Heating",
+       "rating": 4.9,
+       "reviews": 41,
+       "points": 5
+      },
+      {
+       "name": "Fernley Gas & Boilers",
+       "rating": 4.7,
+       "reviews": 29,
+       "points": 5
+      },
+      {
+       "name": "Oakway Drains",
+       "rating": 4.3,
+       "reviews": 88,
+       "points": 4
+      },
+      {
+       "name": "Swift Flow Plumbers",
+       "rating": 4.4,
+       "reviews": 57,
+       "points": 3
+      }
+     ],
+     "firstElsewhere": [
+      {
+       "name": "Brightwater Plumbing",
+       "rating": 4.6,
+       "reviews": 112,
+       "points": 10
+      },
+      {
+       "name": "Kingfisher Plumbing & Heating",
+       "rating": 4.9,
+       "reviews": 41,
+       "points": 8
+      },
+      {
+       "name": "Oakway Drains",
+       "rating": 4.3,
+       "reviews": 88,
+       "points": 8
+      },
+      {
+       "name": "Fernley Gas & Boilers",
+       "rating": 4.7,
+       "reviews": 29,
+       "points": 6
+      },
+      {
+       "name": "Swift Flow Plumbers",
+       "rating": 4.4,
+       "reviews": 57,
+       "points": 5
+      }
+     ],
+     "competitors": [
+      {
+       "name": "Example Plumbing Co.",
+       "isClient": true,
+       "points": 26,
+       "first": 12,
+       "top3": 14,
+       "avgRank": 4.5,
+       "rating": 4.8,
+       "reviews": 63
+      },
+      {
+       "name": "Brightwater Plumbing",
+       "isClient": false,
+       "points": 30,
+       "first": 10,
+       "top3": 26,
+       "avgRank": 4.2,
+       "rating": 4.6,
+       "reviews": 112
+      },
+      {
+       "name": "Kingfisher Plumbing & Heating",
+       "isClient": false,
+       "points": 30,
+       "first": 8,
+       "top3": 25,
+       "avgRank": 1.7,
+       "rating": 4.9,
+       "reviews": 41
+      },
+      {
+       "name": "Oakway Drains",
+       "isClient": false,
+       "points": 28,
+       "first": 8,
+       "top3": 27,
+       "avgRank": 2.9,
+       "rating": 4.3,
+       "reviews": 88
+      },
+      {
+       "name": "Fernley Gas & Boilers",
+       "isClient": false,
+       "points": 31,
+       "first": 6,
+       "top3": 26,
+       "avgRank": 3,
+       "rating": 4.7,
+       "reviews": 29
+      },
+      {
+       "name": "Swift Flow Plumbers",
+       "isClient": false,
+       "points": 29,
+       "first": 5,
+       "top3": 29,
+       "avgRank": 2.8,
+       "rating": 4.4,
+       "reviews": 57
+      }
+     ]
+    },
+    {
+     "query": "emergency plumber",
+     "cells": [
+      {
+       "r": -3,
+       "c": -3,
+       "km": 12.7,
+       "lat": 50.28085,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -3,
+       "c": -2,
+       "km": 10.8,
+       "lat": 50.28085,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -3,
+       "c": -1,
+       "km": 9.5,
+       "lat": 50.28085,
+       "lng": -1.6421,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 0,
+       "km": 9,
+       "lat": 50.28085,
+       "lng": -1.6,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 1,
+       "km": 9.5,
+       "lat": 50.28085,
+       "lng": -1.5579,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 2,
+       "km": 10.8,
+       "lat": 50.28085,
+       "lng": -1.5158,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -3,
+       "c": 3,
+       "km": 12.7,
+       "lat": 50.28085,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -2,
+       "c": -3,
+       "km": 10.8,
+       "lat": 50.2539,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -2,
+       "c": -2,
+       "km": 8.5,
+       "lat": 50.2539,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -2,
+       "c": -1,
+       "km": 6.7,
+       "lat": 50.2539,
+       "lng": -1.6421,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Kingfisher Plumbing & Heating",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -2,
+       "c": 0,
+       "km": 6,
+       "lat": 50.2539,
+       "lng": -1.6,
+       "rank": 3,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers",
+        "Example Plumbing Co."
+       ]
+      },
+      {
+       "r": -2,
+       "c": 1,
+       "km": 6.7,
+       "lat": 50.2539,
+       "lng": -1.5579,
+       "rank": null,
+       "empty": false,
+       "first": "Kingfisher Plumbing & Heating",
+       "top3": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -2,
+       "c": 2,
+       "km": 8.5,
+       "lat": 50.2539,
+       "lng": -1.5158,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": -2,
+       "c": 3,
+       "km": 10.8,
+       "lat": 50.2539,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": -1,
+       "c": -3,
+       "km": 9.5,
+       "lat": 50.22695,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Oakway Drains",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": -1,
+       "c": -2,
+       "km": 6.7,
+       "lat": 50.22695,
+       "lng": -1.6842,
+       "rank": 12,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Oakway Drains",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": -1,
+       "c": -1,
+       "km": 4.2,
+       "lat": 50.22695,
+       "lng": -1.6421,
+       "rank": 2,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Example Plumbing Co.",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": -1,
+       "c": 0,
+       "km": 3,
+       "lat": 50.22695,
+       "lng": -1.6,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": -1,
+       "c": 1,
+       "km": 4.2,
+       "lat": 50.22695,
+       "lng": -1.5579,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": -1,
+       "c": 2,
+       "km": 6.7,
+       "lat": 50.22695,
+       "lng": -1.5158,
+       "rank": 14,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": -1,
+       "c": 3,
+       "km": 9.5,
+       "lat": 50.22695,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 0,
+       "c": -3,
+       "km": 9,
+       "lat": 50.2,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Swift Flow Plumbers",
+       "top3": [
+        "Swift Flow Plumbers",
+        "Oakway Drains",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 0,
+       "c": -2,
+       "km": 6,
+       "lat": 50.2,
+       "lng": -1.6842,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Swift Flow Plumbers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 0,
+       "c": -1,
+       "km": 3,
+       "lat": 50.2,
+       "lng": -1.6421,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Oakway Drains",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 0,
+       "km": 0,
+       "lat": 50.2,
+       "lng": -1.6,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Kingfisher Plumbing & Heating",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 1,
+       "km": 3,
+       "lat": 50.2,
+       "lng": -1.5579,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 2,
+       "km": 6,
+       "lat": 50.2,
+       "lng": -1.5158,
+       "rank": 7,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 3,
+       "km": 9,
+       "lat": 50.2,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 1,
+       "c": -3,
+       "km": 9.5,
+       "lat": 50.17305,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Swift Flow Plumbers",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": -2,
+       "km": 6.7,
+       "lat": 50.17305,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Swift Flow Plumbers",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": -1,
+       "km": 4.2,
+       "lat": 50.17305,
+       "lng": -1.6421,
+       "rank": 7,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 0,
+       "km": 3,
+       "lat": 50.17305,
+       "lng": -1.6,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 1,
+       "km": 4.2,
+       "lat": 50.17305,
+       "lng": -1.5579,
+       "rank": 1,
+       "empty": false,
+       "first": null,
+       "top3": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 2,
+       "km": 6.7,
+       "lat": 50.17305,
+       "lng": -1.5158,
+       "rank": 15,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 3,
+       "km": 9.5,
+       "lat": 50.17305,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      {
+       "r": 2,
+       "c": -3,
+       "km": 10.8,
+       "lat": 50.1461,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 2,
+       "c": -2,
+       "km": 8.5,
+       "lat": 50.1461,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Swift Flow Plumbers",
+        "Fernley Gas & Boilers"
+       ]
+      },
+      {
+       "r": 2,
+       "c": -1,
+       "km": 6.7,
+       "lat": 50.1461,
+       "lng": -1.6421,
+       "rank": 15,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 0,
+       "km": 6,
+       "lat": 50.1461,
+       "lng": -1.6,
+       "rank": 6,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Oakway Drains",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "km": 6.7,
+       "lat": 50.1461,
+       "lng": -1.5579,
+       "rank": 14,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 2,
+       "km": 8.5,
+       "lat": 50.1461,
+       "lng": -1.5158,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 3,
+       "km": 10.8,
+       "lat": 50.1461,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Brightwater Plumbing",
+       "top3": [
+        "Brightwater Plumbing",
+        "Fernley Gas & Boilers",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 3,
+       "c": -3,
+       "km": 12.7,
+       "lat": 50.11915,
+       "lng": -1.7263,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 3,
+       "c": -2,
+       "km": 10.8,
+       "lat": 50.11915,
+       "lng": -1.6842,
+       "rank": null,
+       "empty": false,
+       "first": "Oakway Drains",
+       "top3": [
+        "Oakway Drains",
+        "Fernley Gas & Boilers",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 3,
+       "c": -1,
+       "km": 9.5,
+       "lat": 50.11915,
+       "lng": -1.6421,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Oakway Drains",
+        "Swift Flow Plumbers"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 0,
+       "km": 9,
+       "lat": 50.11915,
+       "lng": -1.6,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Oakway Drains",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 1,
+       "km": 9.5,
+       "lat": 50.11915,
+       "lng": -1.5579,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Oakway Drains",
+        "Brightwater Plumbing"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 2,
+       "km": 10.8,
+       "lat": 50.11915,
+       "lng": -1.5158,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing",
+        "Oakway Drains"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 3,
+       "km": 12.7,
+       "lat": 50.11915,
+       "lng": -1.4737,
+       "rank": null,
+       "empty": false,
+       "first": "Fernley Gas & Boilers",
+       "top3": [
+        "Fernley Gas & Boilers",
+        "Brightwater Plumbing",
+        "Oakway Drains"
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "km": 0,
+       "points": 1,
+       "first": 1,
+       "top3": 1,
+       "found": 1
+      },
+      {
+       "km": 3,
+       "points": 4,
+       "first": 4,
+       "top3": 4,
+       "found": 4
+      },
+      {
+       "km": 4,
+       "points": 4,
+       "first": 2,
+       "top3": 3,
+       "found": 4
+      },
+      {
+       "km": 6,
+       "points": 4,
+       "first": 1,
+       "top3": 2,
+       "found": 4
+      },
+      {
+       "km": 7,
+       "points": 8,
+       "first": 0,
+       "top3": 0,
+       "found": 5
+      },
+      {
+       "km": 9,
+       "points": 8,
+       "first": 0,
+       "top3": 0,
+       "found": 0
+      },
+      {
+       "km": 10,
+       "points": 8,
+       "first": 0,
+       "top3": 0,
+       "found": 0
+      },
+      {
+       "km": 11,
+       "points": 8,
+       "first": 0,
+       "top3": 0,
+       "found": 0
+      },
+      {
+       "km": 13,
+       "points": 4,
+       "first": 0,
+       "top3": 0,
+       "found": 0
+      }
+     ],
+     "first": 8,
+     "top3": 10,
+     "found": 18,
+     "horizonKm": 3,
+     "lastFoundKm": 7,
+     "goneKm": 9,
+     "firstInstead": [
+      {
+       "name": "Swift Flow Plumbers",
+       "rating": 4.4,
+       "reviews": 57,
+       "points": 7
+      },
+      {
+       "name": "Brightwater Plumbing",
+       "rating": 4.6,
+       "reviews": 112,
+       "points": 7
+      },
+      {
+       "name": "Kingfisher Plumbing & Heating",
+       "rating": 4.9,
+       "reviews": 41,
+       "points": 6
+      },
+      {
+       "name": "Oakway Drains",
+       "rating": 4.3,
+       "reviews": 88,
+       "points": 6
+      },
+      {
+       "name": "Fernley Gas & Boilers",
+       "rating": 4.7,
+       "reviews": 29,
+       "points": 5
+      }
+     ],
+     "firstElsewhere": [
+      {
+       "name": "Brightwater Plumbing",
+       "rating": 4.6,
+       "reviews": 112,
+       "points": 10
+      },
+      {
+       "name": "Swift Flow Plumbers",
+       "rating": 4.4,
+       "reviews": 57,
+       "points": 9
+      },
+      {
+       "name": "Oakway Drains",
+       "rating": 4.3,
+       "reviews": 88,
+       "points": 8
+      },
+      {
+       "name": "Kingfisher Plumbing & Heating",
+       "rating": 4.9,
+       "reviews": 41,
+       "points": 7
+      },
+      {
+       "name": "Fernley Gas & Boilers",
+       "rating": 4.7,
+       "reviews": 29,
+       "points": 7
+      }
+     ],
+     "competitors": [
+      {
+       "name": "Example Plumbing Co.",
+       "isClient": true,
+       "points": 18,
+       "first": 8,
+       "top3": 10,
+       "avgRank": 5.7,
+       "rating": 4.8,
+       "reviews": 63
+      },
+      {
+       "name": "Brightwater Plumbing",
+       "isClient": false,
+       "points": 27,
+       "first": 10,
+       "top3": 25,
+       "avgRank": 4.6,
+       "rating": 4.6,
+       "reviews": 112
+      },
+      {
+       "name": "Swift Flow Plumbers",
+       "isClient": false,
+       "points": 28,
+       "first": 9,
+       "top3": 28,
+       "avgRank": 3.3,
+       "rating": 4.4,
+       "reviews": 57
+      },
+      {
+       "name": "Oakway Drains",
+       "isClient": false,
+       "points": 36,
+       "first": 8,
+       "top3": 31,
+       "avgRank": 2.2,
+       "rating": 4.3,
+       "reviews": 88
+      },
+      {
+       "name": "Kingfisher Plumbing & Heating",
+       "isClient": false,
+       "points": 28,
+       "first": 7,
+       "top3": 27,
+       "avgRank": 3.8,
+       "rating": 4.9,
+       "reviews": 41
+      },
+      {
+       "name": "Fernley Gas & Boilers",
+       "isClient": false,
+       "points": 30,
+       "first": 7,
+       "top3": 26,
+       "avgRank": 2.9,
+       "rating": 4.7,
+       "reviews": 29
+      }
+     ]
+    }
+   ]
+  },
+  "site": {
+   "status": "ok",
+   "asOf": "2026-11-30T07:00:00Z",
+   "domain": "example-plumbing.test",
+   "score": 81,
+   "summary": {
+    "pass": 5,
+    "warn": 2,
+    "fail": 1
+   },
+   "source": "Free website check (adaptprogressevolve.com/website-check)",
+   "checks": [
+    {
+     "id": "loads",
+     "name": "Loads for search engines and AI assistants",
+     "status": "pass",
+     "detail": "Home page returned 200 to a search crawler and to an AI crawler.",
+     "fix": "Nothing to do."
+    },
+    {
+     "id": "robots",
+     "name": "AI crawlers allowed in robots.txt",
+     "status": "fail",
+     "detail": "robots.txt blocks GPTBot and ClaudeBot.",
+     "fix": "Remove the Disallow lines for AI crawlers you want to be found by."
+    },
+    {
+     "id": "llms",
+     "name": "llms.txt",
+     "status": "warn",
+     "detail": "No /llms.txt found.",
+     "fix": "Add /llms.txt: a short plain-text summary of who you are, where you work and what you do."
+    },
+    {
+     "id": "sitemap",
+     "name": "Sitemap",
+     "status": "pass",
+     "detail": "sitemap.xml lists 14 pages.",
+     "fix": "Nothing to do."
+    },
+    {
+     "id": "meta",
+     "name": "Title and meta description on every page",
+     "status": "warn",
+     "detail": "3 of 14 pages have no meta description.",
+     "fix": "Write one sentence per page saying what it is for."
+    },
+    {
+     "id": "schema",
+     "name": "Structured data",
+     "status": "pass",
+     "detail": "Found Plumber (LocalBusiness), WebSite.",
+     "fix": "Nothing to do."
+    },
+    {
+     "id": "noindex",
+     "name": "Accidental noindex",
+     "status": "pass",
+     "detail": "No page is marked noindex.",
+     "fix": "Nothing to do."
+    },
+    {
+     "id": "nojs",
+     "name": "Text readable without JavaScript",
+     "status": "pass",
+     "detail": "Main text is in the HTML.",
+     "fix": "Nothing to do."
+    }
+   ]
+  },
+  "reviews": {
+   "status": "ok",
+   "asOf": "2026-11-30T07:00:00Z",
+   "source": "Google Business Profile",
+   "rating": 4.8,
+   "count": 63,
+   "gained30d": 4,
+   "rival": {
+    "name": "Brightwater Plumbing",
+    "rating": 4.6,
+    "reviews": 112,
+    "points": 6
+   }
+  },
+  "ai": {
+   "status": "ok",
+   "asOf": "2026-11-30T07:00:00Z",
+   "engines": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "perplexity"
+   ],
+   "source": "Each question asked once per assistant, web search on.",
+   "questions": [
+    {
+     "q": "Best plumber in Fernley Cross",
+     "results": {
+      "chatgpt": {
+       "named": true,
+       "position": 3,
+       "brands": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing"
+       ]
+      },
+      "claude": {
+       "named": true,
+       "position": 3,
+       "brands": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing"
+       ]
+      },
+      "gemini": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Brightwater Plumbing",
+        "Kingfisher Plumbing & Heating"
+       ]
+      },
+      "perplexity": {
+       "named": true,
+       "position": 1,
+       "brands": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing"
+       ]
+      }
+     }
+    },
+    {
+     "q": "Emergency plumber open now near Fernley Cross",
+     "results": {
+      "chatgpt": {
+       "named": true,
+       "position": 1,
+       "brands": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing"
+       ]
+      },
+      "claude": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      "gemini": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Brightwater Plumbing",
+        "Swift Flow Plumbers"
+       ]
+      },
+      "perplexity": {
+       "named": true,
+       "position": 2,
+       "brands": [
+        "Example Plumbing Co.",
+        "Brightwater Plumbing"
+       ]
+      }
+     }
+    },
+    {
+     "q": "Who can fix a leaking boiler today in Fernley Cross?",
+     "results": {
+      "chatgpt": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Fernley Gas & Boilers"
+       ]
+      },
+      "claude": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Fernley Gas & Boilers"
+       ]
+      },
+      "gemini": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Fernley Gas & Boilers"
+       ]
+      },
+      "perplexity": {
+       "named": true,
+       "position": 2,
+       "brands": [
+        "Example Plumbing Co.",
+        "Fernley Gas & Boilers"
+       ]
+      }
+     }
+    },
+    {
+     "q": "Affordable plumber for a dripping tap",
+     "results": {
+      "chatgpt": {
+       "named": true,
+       "position": 2,
+       "brands": [
+        "Example Plumbing Co.",
+        "Swift Flow Plumbers"
+       ]
+      },
+      "claude": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Swift Flow Plumbers"
+       ]
+      },
+      "gemini": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Swift Flow Plumbers"
+       ]
+      },
+      "perplexity": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Swift Flow Plumbers"
+       ]
+      }
+     }
+    },
+    {
+     "q": "Local plumber with good reviews for a bathroom refit",
+     "results": {
+      "chatgpt": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing"
+       ]
+      },
+      "claude": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing"
+       ]
+      },
+      "gemini": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing"
+       ]
+      },
+      "perplexity": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Kingfisher Plumbing & Heating",
+        "Brightwater Plumbing"
+       ]
+      }
+     }
+    },
+    {
+     "q": "Blocked drain, who should I call in Fernley Cross?",
+     "results": {
+      "chatgpt": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Oakway Drains"
+       ]
+      },
+      "claude": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Oakway Drains"
+       ]
+      },
+      "gemini": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Oakway Drains"
+       ]
+      },
+      "perplexity": {
+       "named": false,
+       "position": null,
+       "brands": [
+        "Oakway Drains"
+       ]
+      }
+     }
+    }
+   ],
+   "answers": 24,
+   "named": 7
+  },
+  "gsc": {
+   "status": "ok",
+   "property": "sc-domain:example-plumbing.test",
+   "days": 28,
+   "clicks": 361,
+   "impressions": 15986,
+   "ctr": 0.0226,
+   "position": 11.8,
+   "prev": {
+    "clicks": 303,
+    "impressions": 14387
+   },
+   "daily": [
+    {
+     "date": "2026-11-02",
+     "clicks": 14,
+     "impressions": 595
+    },
+    {
+     "date": "2026-11-03",
+     "clicks": 16,
+     "impressions": 691
+    },
+    {
+     "date": "2026-11-04",
+     "clicks": 16,
+     "impressions": 689
+    },
+    {
+     "date": "2026-11-05",
+     "clicks": 15,
+     "impressions": 678
+    },
+    {
+     "date": "2026-11-06",
+     "clicks": 15,
+     "impressions": 682
+    },
+    {
+     "date": "2026-11-07",
+     "clicks": 12,
+     "impressions": 569
+    },
+    {
+     "date": "2026-11-08",
+     "clicks": 9,
+     "impressions": 382
+    },
+    {
+     "date": "2026-11-09",
+     "clicks": 12,
+     "impressions": 556
+    },
+    {
+     "date": "2026-11-10",
+     "clicks": 12,
+     "impressions": 542
+    },
+    {
+     "date": "2026-11-11",
+     "clicks": 11,
+     "impressions": 517
+    },
+    {
+     "date": "2026-11-12",
+     "clicks": 11,
+     "impressions": 514
+    },
+    {
+     "date": "2026-11-13",
+     "clicks": 11,
+     "impressions": 512
+    },
+    {
+     "date": "2026-11-14",
+     "clicks": 7,
+     "impressions": 321
+    },
+    {
+     "date": "2026-11-15",
+     "clicks": 9,
+     "impressions": 374
+    },
+    {
+     "date": "2026-11-16",
+     "clicks": 12,
+     "impressions": 531
+    },
+    {
+     "date": "2026-11-17",
+     "clicks": 16,
+     "impressions": 713
+    },
+    {
+     "date": "2026-11-18",
+     "clicks": 14,
+     "impressions": 624
+    },
+    {
+     "date": "2026-11-19",
+     "clicks": 16,
+     "impressions": 711
+    },
+    {
+     "date": "2026-11-20",
+     "clicks": 15,
+     "impressions": 632
+    },
+    {
+     "date": "2026-11-21",
+     "clicks": 14,
+     "impressions": 588
+    },
+    {
+     "date": "2026-11-22",
+     "clicks": 13,
+     "impressions": 549
+    },
+    {
+     "date": "2026-11-23",
+     "clicks": 14,
+     "impressions": 597
+    },
+    {
+     "date": "2026-11-24",
+     "clicks": 16,
+     "impressions": 684
+    },
+    {
+     "date": "2026-11-25",
+     "clicks": 15,
+     "impressions": 616
+    },
+    {
+     "date": "2026-11-26",
+     "clicks": 14,
+     "impressions": 620
+    },
+    {
+     "date": "2026-11-27",
+     "clicks": 12,
+     "impressions": 541
+    },
+    {
+     "date": "2026-11-28",
+     "clicks": 10,
+     "impressions": 475
+    },
+    {
+     "date": "2026-11-29",
+     "clicks": 10,
+     "impressions": 483
+    }
+   ],
+   "topQueries": [
+    {
+     "query": "plumber fernley cross",
+     "clicks": 61,
+     "impressions": 840,
+     "position": 2.1
+    },
+    {
+     "query": "emergency plumber fernley cross",
+     "clicks": 33,
+     "impressions": 610,
+     "position": 3.4
+    },
+    {
+     "query": "boiler repair near me",
+     "clicks": 18,
+     "impressions": 1900,
+     "position": 9.6
+    },
+    {
+     "query": "blocked drain fernley",
+     "clicks": 9,
+     "impressions": 330,
+     "position": 6.2
+    },
+    {
+     "query": "bathroom fitter fernley cross",
+     "clicks": 6,
+     "impressions": 410,
+     "position": 12.8
+    }
+   ],
+   "topPages": [
+    {
+     "page": "https://example-plumbing.test/",
+     "clicks": 120,
+     "impressions": 3100
+    },
+    {
+     "page": "https://example-plumbing.test/emergency-plumber",
+     "clicks": 58,
+     "impressions": 1450
+    },
+    {
+     "page": "https://example-plumbing.test/boiler-repair",
+     "clicks": 31,
+     "impressions": 2200
+    },
+    {
+     "page": "https://example-plumbing.test/bathrooms",
+     "clicks": 12,
+     "impressions": 900
+    }
+   ]
+  },
+  "crawlers": {
+   "status": "ok",
+   "days": 30,
+   "total": 811,
+   "prevTotal": 697,
+   "byTier": {
+    "train": 333,
+    "search": 341,
+    "user": 137
+   },
+   "byBot": [
+    {
+     "bot": "GPTBot",
+     "tier": "train",
+     "reads": 200
+    },
+    {
+     "bot": "ClaudeBot",
+     "tier": "train",
+     "reads": 133
+    },
+    {
+     "bot": "OAI-SearchBot",
+     "tier": "search",
+     "reads": 171
+    },
+    {
+     "bot": "PerplexityBot",
+     "tier": "search",
+     "reads": 170
+    },
+    {
+     "bot": "ChatGPT-User",
+     "tier": "user",
+     "reads": 103
+    },
+    {
+     "bot": "Claude-User",
+     "tier": "user",
+     "reads": 34
+    }
+   ],
+   "daily": [
+    {
+     "date": "2026-11-01",
+     "reads": 31
+    },
+    {
+     "date": "2026-11-02",
+     "reads": 33
+    },
+    {
+     "date": "2026-11-03",
+     "reads": 28
+    },
+    {
+     "date": "2026-11-04",
+     "reads": 26
+    },
+    {
+     "date": "2026-11-05",
+     "reads": 24
+    },
+    {
+     "date": "2026-11-06",
+     "reads": 16
+    },
+    {
+     "date": "2026-11-07",
+     "reads": 15
+    },
+    {
+     "date": "2026-11-08",
+     "reads": 21
+    },
+    {
+     "date": "2026-11-09",
+     "reads": 19
+    },
+    {
+     "date": "2026-11-10",
+     "reads": 22
+    },
+    {
+     "date": "2026-11-11",
+     "reads": 26
+    },
+    {
+     "date": "2026-11-12",
+     "reads": 25
+    },
+    {
+     "date": "2026-11-13",
+     "reads": 25
+    },
+    {
+     "date": "2026-11-14",
+     "reads": 28
+    },
+    {
+     "date": "2026-11-15",
+     "reads": 34
+    },
+    {
+     "date": "2026-11-16",
+     "reads": 36
+    },
+    {
+     "date": "2026-11-17",
+     "reads": 39
+    },
+    {
+     "date": "2026-11-18",
+     "reads": 37
+    },
+    {
+     "date": "2026-11-19",
+     "reads": 35
+    },
+    {
+     "date": "2026-11-20",
+     "reads": 29
+    },
+    {
+     "date": "2026-11-21",
+     "reads": 26
+    },
+    {
+     "date": "2026-11-22",
+     "reads": 26
+    },
+    {
+     "date": "2026-11-23",
+     "reads": 28
+    },
+    {
+     "date": "2026-11-24",
+     "reads": 26
+    },
+    {
+     "date": "2026-11-25",
+     "reads": 22
+    },
+    {
+     "date": "2026-11-26",
+     "reads": 26
+    },
+    {
+     "date": "2026-11-27",
+     "reads": 19
+    },
+    {
+     "date": "2026-11-28",
+     "reads": 22
+    },
+    {
+     "date": "2026-11-29",
+     "reads": 33
+    },
+    {
+     "date": "2026-11-30",
+     "reads": 34
+    }
+   ],
+   "topPages": [
+    {
+     "path": "/",
+     "reads": 243
+    },
+    {
+     "path": "/emergency-plumber",
+     "reads": 146
+    },
+    {
+     "path": "/boiler-repair",
+     "reads": 97
+    },
+    {
+     "path": "/areas/fernley-cross",
+     "reads": 65
+    }
+   ]
+  },
+  "pages": {
+   "status": "ok",
+   "sitemap": "https://example-plumbing.test/sitemap.xml",
+   "total": 14,
+   "recent": [
+    {
+     "url": "https://example-plumbing.test/blog/when-to-replace-a-boiler",
+     "lastmod": "2026-11-21"
+    },
+    {
+     "url": "https://example-plumbing.test/areas/east-fernley",
+     "lastmod": "2026-11-12"
+    },
+    {
+     "url": "https://example-plumbing.test/emergency-plumber",
+     "lastmod": "2026-10-30"
+    }
+   ]
+  },
+  "keywords": {
+   "status": "ok",
+   "source": "Ranked keywords (UK)",
+   "total": 38,
+   "top3": 6,
+   "top10": 15,
+   "items": [
+    {
+     "keyword": "plumber fernley cross",
+     "volume": 170,
+     "position": 2,
+     "url": "https://example-plumbing.test/"
+    },
+    {
+     "keyword": "emergency plumber fernley cross",
+     "volume": 90,
+     "position": 3,
+     "url": "https://example-plumbing.test/emergency-plumber"
+    },
+    {
+     "keyword": "boiler repair fernley cross",
+     "volume": 70,
+     "position": 7,
+     "url": "https://example-plumbing.test/boiler-repair"
+    },
+    {
+     "keyword": "blocked drain fernley cross",
+     "volume": 40,
+     "position": 5,
+     "url": "https://example-plumbing.test/drains"
+    },
+    {
+     "keyword": "bathroom fitter fernley cross",
+     "volume": 50,
+     "position": 13,
+     "url": "https://example-plumbing.test/bathrooms"
+    },
+    {
+     "keyword": "plumber near me",
+     "volume": 4400,
+     "position": 18,
+     "url": "https://example-plumbing.test/"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,326 @@
+/* ============================================================================
+   status-badge — Status badge                              (taxonomy §D · core · S1)
+   Root: .ds-status-badge (<span>; put it INSIDE the <a>/<button> if it must be interactive — it is never one itself)
+   Parts: __glyph[data-shape="dot|check|ring|icon"] (ring: data-fill="dashed|empty|partial|filled") · __label
+   Axes:  data-tone="neutral|success|danger|warning|info|accent|accent-2|live"   which hue
+          data-emphasis="outlined|tint|filled|inverse|quiet"                   how loud
+          data-hue="1…8"                                                      an enum hue instead of a semantic one
+          data-size="sm|md|lg"                                                18 / 20 / 24
+   Variants: jstov (unmarked root — neutral OUTLINED for resting states, ONE semantic fill for live/active,
+     uppercase = the one caps lane) · manychat-live-filled-red · manychat-draft-quiet-outlined ·
+     clickup-group-status-pill · origin-inline-coloured-word · navattic-tonal-default · perplexity-pro-dark-caps ·
+     descript-new-tint-pill · elevenlabs-two-emphasis-levels · vercel-mono-boxed-new · attio-status-chip-vocabulary ·
+     plane-state-ring · oku-premium-accent-pill · manychat-trial-on-avatar
+   States: rest · aria-busy="true" (skeleton pill) — a badge has no hover/focus/disabled of its own
+   Private knobs: --_h --_pad-x --_radius --_fill --_ink --_edge --_hue --_glyph --_gap --_size --_weight --_case --_tracking
+   ========================================================================== */
+
+.ds-status-badge svg[fill="none"] { fill: none; stroke: currentColor; }
+
+.ds-status-badge {
+  --_h:        20px;                              /* 20–24 across the corpus; icon-row tall            */
+  --_pad-x:    var(--ds-space-2);
+  --_radius:   var(--ds-radius-xs);               /* r4 — manychat / clickup / oku; pills opt in         */
+  --_gap:      var(--ds-space-1);
+  --_size:     var(--ds-text-xs);
+  --_weight:   var(--ds-weight-medium);
+  --_case:     uppercase;                         /* R8: the badge is the one caps lane                  */
+  --_tracking: .04em;
+  /* hue set — the house resting badge is NEUTRAL OUTLINED */
+  --_hue:      var(--ds-ink-muted);
+  --_fill:     transparent;
+  --_ink:      var(--ds-ink-muted);
+  --_edge:     var(--ds-border);
+  --_glyph:    var(--_hue);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+  min-block-size: var(--_h);
+  padding-inline: var(--_pad-x);
+  border-radius: var(--_radius);
+  border: var(--ds-border-width) solid var(--_edge);
+  background: var(--_fill);
+  color: var(--_ink);
+  font-family: var(--ds-font-label);
+  font-size: var(--_size);
+  font-weight: var(--_weight);
+  line-height: 1;
+  letter-spacing: var(--_tracking);
+  text-transform: var(--_case);
+  white-space: nowrap;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+.ds-status-badge__label { overflow: hidden; text-overflow: ellipsis; }
+.ds-status-badge[data-size="sm"] { --_h: 18px; --_pad-x: var(--ds-space-1-5); }
+.ds-status-badge[data-size="lg"] { --_h: 24px; --_pad-x: var(--ds-space-3); --_size: var(--ds-text-sm); }
+
+/* -- tones: each sets the hue triplet; emphasis then decides which member paints what ------------- */
+.ds-status-badge[data-tone="success"]  { --_hue: var(--ds-success); --_fill: var(--ds-success-tint); --_ink: var(--ds-success-ink); --_edge: transparent; }
+.ds-status-badge[data-tone="danger"]   { --_hue: var(--ds-danger);  --_fill: var(--ds-danger-tint);  --_ink: var(--ds-danger-ink);  --_edge: transparent; }
+.ds-status-badge[data-tone="warning"]  { --_hue: var(--ds-warning); --_fill: var(--ds-warning-tint); --_ink: var(--ds-warning-ink); --_edge: transparent; }
+.ds-status-badge[data-tone="info"]     { --_hue: var(--ds-info);    --_fill: var(--ds-info-tint);    --_ink: var(--ds-info-ink);    --_edge: transparent; }
+.ds-status-badge[data-tone="accent"]   { --_hue: var(--ds-accent);  --_fill: var(--ds-accent-tint);  --_ink: var(--ds-accent-ink);  --_edge: transparent; }
+.ds-status-badge[data-tone="accent-2"] { --_hue: var(--ds-accent-2); --_fill: var(--ds-accent-2-tint); --_ink: var(--ds-accent-2-ink); --_edge: transparent; }
+/* live / on-air: the ONE filled badge (house). --ds-live derives from danger; --ds-ink-on-semantic pairs with it */
+.ds-status-badge[data-tone="live"]     { --_hue: var(--ds-live); --_fill: var(--ds-live); --_ink: var(--ds-ink-on-semantic); --_edge: transparent; --_glyph: currentColor; }
+.ds-status-badge[data-hue="1"] { --_hue: var(--ds-data-1); --_fill: var(--ds-data-1-tint); --_ink: var(--ds-data-1-ink); --_edge: transparent; }
+.ds-status-badge[data-hue="2"] { --_hue: var(--ds-data-2); --_fill: var(--ds-data-2-tint); --_ink: var(--ds-data-2-ink); --_edge: transparent; }
+.ds-status-badge[data-hue="3"] { --_hue: var(--ds-data-3); --_fill: var(--ds-data-3-tint); --_ink: var(--ds-data-3-ink); --_edge: transparent; }
+.ds-status-badge[data-hue="4"] { --_hue: var(--ds-data-4); --_fill: var(--ds-data-4-tint); --_ink: var(--ds-data-4-ink); --_edge: transparent; }
+.ds-status-badge[data-hue="5"] { --_hue: var(--ds-data-5); --_fill: var(--ds-data-5-tint); --_ink: var(--ds-data-5-ink); --_edge: transparent; }
+.ds-status-badge[data-hue="6"] { --_hue: var(--ds-data-6); --_fill: var(--ds-data-6-tint); --_ink: var(--ds-data-6-ink); --_edge: transparent; }
+.ds-status-badge[data-hue="7"] { --_hue: var(--ds-data-7); --_fill: var(--ds-data-7-tint); --_ink: var(--ds-data-7-ink); --_edge: transparent; }
+.ds-status-badge[data-hue="8"] { --_hue: var(--ds-data-8); --_fill: var(--ds-data-8-tint); --_ink: var(--ds-data-8-ink); --_edge: transparent; }
+
+/* -- emphasis ------------------------------------------------------------------------------------ */
+.ds-status-badge[data-emphasis="outlined"] { --_fill: transparent; --_edge: var(--ds-border); }
+.ds-status-badge[data-emphasis="outlined"]:not([data-tone]):not([data-hue]) { --_ink: var(--ds-ink-muted); }
+.ds-status-badge[data-emphasis="tint"]:not([data-tone]):not([data-hue]) { --_fill: var(--ds-surface-2); --_ink: var(--ds-ink-2); --_edge: transparent; }
+.ds-status-badge[data-emphasis="filled"]  { --_fill: var(--_hue); --_ink: var(--ds-ink-on-semantic); --_edge: transparent; --_glyph: currentColor; }
+.ds-status-badge[data-emphasis="filled"]:not([data-tone]):not([data-hue]) { --_fill: var(--ds-surface-inverse); --_ink: var(--ds-ink-inverse); }
+.ds-status-badge[data-emphasis="filled"][data-tone="accent"] { --_ink: var(--ds-ink-on-accent); }
+/* warning never fills: white fails on the light amber and the pair flips by mode — it stays tint (contract §4.5) */
+.ds-status-badge[data-emphasis="filled"][data-tone="warning"] { --_fill: var(--ds-warning-tint); --_ink: var(--ds-warning-ink); --_glyph: var(--_hue); }
+.ds-status-badge[data-emphasis="inverse"] { --_fill: var(--ds-surface-inverse); --_ink: var(--ds-ink-inverse); --_edge: transparent; --_glyph: currentColor; }
+.ds-status-badge[data-emphasis="quiet"]   { --_fill: transparent; --_edge: transparent; --_pad-x: 0px; }
+.ds-status-badge[data-emphasis="quiet"]:not([data-tone]):not([data-hue]) { --_ink: var(--ds-ink-muted); }
+.ds-status-badge[data-emphasis="quiet"][data-tone] { --_ink: var(--_hue); }
+.ds-status-badge[data-emphasis="quiet"][data-tone="success"] { --_ink: var(--ds-success-ink); }
+.ds-status-badge[data-emphasis="quiet"][data-tone="danger"]  { --_ink: var(--ds-danger-ink); }
+.ds-status-badge[data-emphasis="quiet"][data-tone="warning"] { --_ink: var(--ds-warning-ink); }
+.ds-status-badge[data-emphasis="quiet"][data-tone="info"]    { --_ink: var(--ds-info-ink); }
+
+/* -- glyph: dot (default) · check · ring (plane state vocabulary) · icon ------------------------- */
+.ds-status-badge__glyph {
+  flex: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--_glyph);
+  color: var(--_glyph);
+}
+.ds-status-badge__glyph[data-shape="check"] { inline-size: 12px; block-size: 12px; background: transparent; }
+.ds-status-badge__glyph[data-shape="check"]::before {
+  content: "";
+  inline-size: 3px; block-size: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+}
+.ds-status-badge__glyph[data-shape="icon"] { inline-size: 12px; block-size: 12px; background: transparent; border-radius: 0; }
+.ds-status-badge__glyph[data-shape="icon"] svg { inline-size: 100%; block-size: 100%; stroke-width: var(--ds-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+/* ring: stroke style encodes state — dashed (backlog) · empty (to do) · partial (in progress, amber) · filled (done) */
+.ds-status-badge__glyph[data-shape="ring"] {
+  inline-size: 14px;
+  block-size: 14px;
+  background: transparent;
+  border: 1.5px solid var(--_glyph);
+  box-sizing: border-box;
+}
+.ds-status-badge__glyph[data-shape="ring"][data-fill="dashed"]  { border-style: dashed; }
+.ds-status-badge__glyph[data-shape="ring"][data-fill="partial"]::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: conic-gradient(var(--_glyph) 50%, transparent 0);
+}
+.ds-status-badge__glyph[data-shape="ring"][data-fill="filled"] { background: var(--_glyph); }
+.ds-status-badge__glyph[data-shape="ring"][data-fill="filled"]::before {
+  content: "";
+  inline-size: 3px; block-size: 6px;
+  border-inline-end: 1.5px solid var(--ds-ink-on-semantic);
+  border-block-end: 1.5px solid var(--ds-ink-on-semantic);
+  transform: translateY(-1px) rotate(45deg);
+}
+/* live badges pulse the dot; collapses under reduced motion via --ds-motion-scale */
+.ds-status-badge[data-tone="live"] .ds-status-badge__glyph[data-shape="dot"] { animation: ds-status-badge-pulse calc(1.6s * var(--ds-motion-scale)) var(--ds-ease-standard) infinite; }
+@keyframes ds-status-badge-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* =========================================================================
+   VARIANTS
+   ========================================================================= */
+
+/* manychat: LIVE 41×22 r4 filled (their red collides with danger) vs STOPPED neutral tint r4 */
+.ds-status-badge[data-variant="manychat-live-filled-red"] {
+  --_h: 22px;
+  --_size: var(--ds-text-sm);
+  --_weight: var(--ds-weight-medium);
+  --_tracking: .02em;
+  --_fill: var(--ds-surface-2);
+  --_ink: var(--ds-ink-muted);
+  --_edge: transparent;
+}
+.ds-status-badge[data-variant="manychat-live-filled-red"][data-tone="live"] { --_weight: var(--ds-weight-semibold); --_fill: var(--ds-live); --_ink: var(--ds-ink-on-semantic); }
+
+/* manychat draft: uppercase tracked, 1px rule outline, 24 tall, r6, no fill; their #838383 (3.4:1) is raised to ink-muted */
+.ds-status-badge[data-variant="manychat-draft-quiet-outlined"] {
+  --_h: 24px;
+  --_radius: var(--ds-radius-sm);
+  --_size: var(--ds-text-sm);
+  --_tracking: .06em;
+  --_edge: var(--ds-rule);
+  --_fill: transparent;
+  --_ink: var(--ds-ink-muted);
+}
+
+/* clickup: "TO DO" 12/700 upper on the state's tint, r4 — a kanban group header token */
+.ds-status-badge[data-variant="clickup-group-status-pill"] {
+  --_size: var(--ds-text-sm);
+  --_weight: var(--ds-weight-bold);
+  --_tracking: .02em;
+  --_edge: transparent;
+}
+.ds-status-badge[data-variant="clickup-group-status-pill"]:not([data-tone]):not([data-hue]) { --_fill: var(--ds-surface-2); --_ink: var(--ds-ink-2); }
+
+/* origin: no box — the status is a coloured word in parentheses inside the meta line */
+.ds-status-badge[data-variant="origin-inline-coloured-word"] {
+  display: inline;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  color: var(--_ink);
+}
+.ds-status-badge[data-variant="origin-inline-coloured-word"]::before { content: "("; }
+.ds-status-badge[data-variant="origin-inline-coloured-word"]::after  { content: ")"; }
+.ds-status-badge[data-variant="origin-inline-coloured-word"] .ds-status-badge__glyph { display: none; }
+
+/* navattic: 81×20 r5 tonal, palette icon + 13/500 ink, sentence case, no border */
+.ds-status-badge[data-variant="navattic-tonal-default"] {
+  --_radius: var(--ds-radius-sm);
+  --_size: var(--ds-text-sm);
+  --_case: none;
+  --_tracking: 0;
+  --_fill: var(--ds-surface-2);
+  --_ink: var(--ds-ink);
+  --_edge: transparent;
+  --_glyph: var(--ds-ink-2);
+  --_gap: var(--ds-space-1-5);
+}
+
+/* perplexity: ~24×14 inverse rect, caps — the single uppercase token on the page (their 8px is raised to xs) */
+.ds-status-badge[data-variant="perplexity-pro-dark-caps"] {
+  --_h: 16px;
+  --_pad-x: var(--ds-space-1);
+  --_radius: var(--ds-radius-xs);
+  --_weight: var(--ds-weight-semibold);
+  --_tracking: .06em;
+  --_fill: var(--ds-surface-inverse);
+  --_ink: var(--ds-ink-inverse);
+  --_edge: transparent;
+}
+
+/* descript: "New" on the accent tint, pill, 12/500 sentence */
+.ds-status-badge[data-variant="descript-new-tint-pill"] {
+  --_radius: var(--ds-radius-pill);
+  --_size: var(--ds-text-sm);
+  --_case: none;
+  --_tracking: 0;
+  --_fill: var(--ds-accent-tint);
+  --_ink: var(--ds-accent-ink);
+  --_edge: transparent;
+}
+
+/* elevenlabs: two emphasis levels for one word — inverse pill "New" (the look) vs grey tag "New" (the note) */
+.ds-status-badge[data-variant="elevenlabs-two-emphasis-levels"] {
+  --_h: 22px;
+  --_radius: var(--ds-radius-pill);
+  --_size: var(--ds-text-sm);
+  --_case: none;
+  --_tracking: 0;
+  --_pad-x: var(--ds-space-2);
+  --_fill: var(--ds-surface-2);
+  --_ink: var(--ds-ink-2);
+  --_edge: transparent;
+}
+.ds-status-badge[data-variant="elevenlabs-two-emphasis-levels"][data-emphasis="inverse"] { --_fill: var(--ds-surface-inverse); --_ink: var(--ds-ink-inverse); }
+
+/* vercel: 10px mono caps in a 1px INK box, r3, 2×4 padding, surface fill; inline after link text */
+.ds-status-badge[data-variant="vercel-mono-boxed-new"] {
+  --_h: 16px;
+  --_pad-x: var(--ds-space-1);
+  --_radius: var(--ds-radius-xs);
+  --_tracking: .06em;
+  --_fill: var(--ds-surface);
+  --_ink: var(--ds-ink);
+  --_edge: var(--ds-ink);
+  font-family: var(--ds-font-mono);
+  margin-inline-start: var(--ds-space-2);
+}
+
+/* attio: hairline capsule with a leading glyph — Completed / Triggered (check) · Running / Live (dot) */
+.ds-status-badge[data-variant="attio-status-chip-vocabulary"] {
+  --_h: 22px;
+  --_radius: var(--ds-radius-pill);
+  --_size: var(--ds-text-sm);
+  --_case: none;
+  --_tracking: 0;
+  --_gap: var(--ds-space-1-5);
+  --_pad-x: var(--ds-space-2);
+  --_fill: var(--ds-surface);
+  --_ink: var(--ds-ink-2);
+  --_edge: var(--ds-rule);
+}
+
+/* plane: no box; a 14px ring glyph whose stroke style is the state + a 14px sentence-case label */
+.ds-status-badge[data-variant="plane-state-ring"] {
+  --_h: 20px;
+  --_pad-x: 0px;
+  --_size: var(--ds-text-md);
+  --_weight: var(--ds-weight-medium);
+  --_case: none;
+  --_tracking: 0;
+  --_gap: var(--ds-space-2);
+  --_fill: transparent;
+  --_edge: transparent;
+  --_ink: var(--ds-ink);
+  --_glyph: var(--ds-ink-muted);
+}
+.ds-status-badge[data-variant="plane-state-ring"][data-tone="warning"] { --_glyph: var(--ds-warning); }
+.ds-status-badge[data-variant="plane-state-ring"][data-tone="success"] { --_glyph: var(--ds-success); }
+
+/* oku: 64×24 r4 ACCENT fill, 11px bold caps +.05em, 12px padding — the page's only accent use */
+.ds-status-badge[data-variant="oku-premium-accent-pill"] {
+  --_h: 24px;
+  --_pad-x: var(--ds-space-3);
+  --_weight: var(--ds-weight-bold);
+  --_tracking: .05em;
+  --_fill: var(--ds-accent);
+  --_ink: var(--ds-ink-on-accent);
+  --_edge: transparent;
+}
+
+/* manychat: 10px accent pill overlapping the avatar with a 2px surface ring (place it in avatar's __badge slot) */
+.ds-status-badge[data-variant="manychat-trial-on-avatar"] {
+  --_h: 16px;
+  --_pad-x: var(--ds-space-1-5);
+  --_radius: var(--ds-radius-pill);
+  --_weight: var(--ds-weight-bold);
+  --_tracking: .04em;
+  --_fill: var(--ds-accent);
+  --_ink: var(--ds-ink-on-accent);
+  --_edge: var(--ds-surface);
+  border-width: 2px;
+}
+
+/* =========================================================================
+   STATES
+   ========================================================================= */
+/* loading: a skeleton pill of the label's width (or 48px when empty); label hidden, no edge */
+.ds-status-badge[aria-busy="true"] {
+  --_fill: var(--ds-skeleton);
+  --_edge: transparent;
+  color: transparent;
+  min-inline-size: 48px;
+}
+.ds-status-badge[aria-busy="true"] > * { visibility: hidden; }

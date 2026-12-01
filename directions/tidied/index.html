@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daylight, tidied</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2a1b14; --ink-2:#6a5a50; --ink-3:#93847a;
+  --a1:#f0601f; --a2:#ffb469; --a-ink:#b3430f;
+  --grad:linear-gradient(135deg,var(--a1),var(--a2));
+  --shadow:0 1px 0 rgba(255,255,255,.95) inset,0 22px 44px -24px rgba(110,60,30,.34),0 2px 6px rgba(110,60,30,.05);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-size:13.5px;line-height:1.38;min-height:100vh;
+  background:radial-gradient(900px 600px at 100% 100%,#fbd9c2 0,transparent 62%),radial-gradient(700px 500px at 0 0,#fff 0,transparent 60%),linear-gradient(150deg,#f3efec,#f6ece4 55%,#f9e2d2);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{padding:18px 24px 22px;display:flex;flex-direction:column;gap:13px;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:42px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.mark{width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center;letter-spacing:.02em}
+.nav{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav a{padding:8px 16px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-size:13px}
+.nav a.on{background:var(--ink);color:#fff}
+.acct{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+.acct i{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-style:normal;font-size:11px;font-weight:600;color:var(--ink);display:grid;place-items:center}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.crumb{font-size:12px;color:var(--ink-3)}
+h1{font-weight:300;font-size:36px;letter-spacing:-.02em;line-height:1.08;margin-top:2px}
+h1 em{font-style:normal;color:var(--ink-3)}
+.filters{display:flex;gap:8px;align-items:center}
+.pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.85);font-size:12.5px;color:var(--ink-2);box-shadow:var(--shadow);white-space:nowrap}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:var(--shadow)}
+.seg button{padding:7px 14px;border-radius:999px;font-size:12.5px;color:var(--ink-2)}
+.seg button.on{background:var(--ink);color:#fff}
+.tag{font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px dashed currentColor;white-space:nowrap;color:var(--ink-2)}
+.big{font-weight:200;letter-spacing:-.03em;line-height:.88;font-variant-numeric:lining-nums}
+.lab{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.lab .ic{width:26px;height:26px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
+.lab .ic svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lab .tag{margin-left:auto}
+.main{flex:1;display:grid;grid-template-columns:330px minmax(0,1fr) 322px;gap:16px;min-height:0}
+/* hero */
+.hero{border-radius:30px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;padding:16px;
+  background:#2a140c url(../shared/img/rooftops-golden.jpg) 50% 0/auto 470px no-repeat;box-shadow:0 34px 54px -32px rgba(90,40,10,.75)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(80,36,14,.28) 0,rgba(80,36,14,0) 110px,rgba(42,20,12,0) 250px,rgba(42,20,12,.7) 370px,#2a140c 460px)}
+.hero>*{position:relative}
+.hero .lab{color:#fff}.hero .lab .ic{background:#fff}.hero .lab .ic svg{stroke:var(--ink)}
+.chip-g{display:inline-flex;gap:7px;align-self:flex-start;margin-top:auto;padding:5px 11px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip-g span{opacity:.75}
+.hero .big{font-size:138px;display:flex;align-items:baseline;margin:6px 0 0 -4px;text-shadow:0 2px 30px rgba(60,20,0,.4)}
+.hero .big small{font-size:18px;font-weight:300;letter-spacing:0;margin-left:8px}
+.hero .cap{font-size:13px;opacity:.92;margin:4px 0 12px;max-width:270px}
+.rank{border-radius:22px;padding:13px 9px 9px;background:rgba(52,24,12,.5);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.18) inset}
+.rank .lab{padding:0 6px;font-size:14.5px}
+.rank .sub{font-size:11.5px;opacity:.7;padding:4px 6px 8px}
+.rank ol{list-style:none;padding:0;display:grid;gap:2px}
+.rank li{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:center;padding:7px 10px;border-radius:13px;font-size:13px}
+.rank li.you{background:#fff;color:var(--ink);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.rank li i{font-style:normal;font-size:12px;opacity:.6;text-align:center}
+.rank li b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank li.you b{font-weight:500}
+.rank li small{font-size:10.5px;opacity:.7;margin-left:6px}
+.rank li em{font-style:normal;font-size:12px;white-space:nowrap}
+.rank li em.s{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16)}
+/* map */
+.mapc{border-radius:30px;position:relative;overflow:hidden;background:#f7f2ed;box-shadow:var(--shadow);min-height:420px}
+#m{position:absolute;inset:0}
+.glass{position:absolute;border-radius:20px;padding:12px 15px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 34px -20px rgba(110,60,30,.5),0 1px 0 #fff inset}
+.g-tl{top:14px;left:14px}.g-tl b{font-weight:500;font-size:14px;display:block}.g-tl span{font-size:12px;color:var(--ink-2)}
+.g-tr{top:14px;right:14px;padding:8px 13px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:8px}
+.g-tr u{width:18px;height:0;border-top:3px solid var(--a1);border-radius:2px;box-shadow:0 0 8px var(--a1)}
+.g-bl{left:14px;bottom:14px;width:264px;padding:14px 15px}
+.g-bl .row{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.g-bl .big{font-size:50px}.g-bl .row span{font-size:12.5px;color:var(--ink-2);line-height:1.25}
+.g-bl .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.g-bl .chips span{font-size:11px;padding:3px 9px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(110,60,30,.15)}
+.g-br{right:14px;bottom:14px;padding:8px 12px;border-radius:14px;font-size:11px;color:var(--ink-2);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 310px)}
+.g-br i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.g-br a{color:inherit}
+/* right */
+.col{display:grid;grid-template-rows:auto auto 1fr;gap:16px;min-height:0}
+.card{border-radius:26px;padding:17px;background:rgba(255,255,255,.76);box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);position:relative;display:flex;flex-direction:column;min-width:0}
+.card.warm{background:linear-gradient(165deg,#ff9f66 0,#ffc592 55%,#ffe3c4 100%);color:#3b1a0a}
+.card.warm .lab,.card.warm .tag{color:#3b1a0a}
+.num{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.num .big{font-size:60px}.num span{font-size:13px;color:var(--ink-2)}
+.card.warm .num span{color:#6b3518}
+.bars{display:grid;grid-template-columns:repeat(27,1fr);gap:3px;align-items:end;height:56px;margin-top:10px}
+.bars i{border-radius:999px;background:rgba(255,255,255,.4);height:42%}
+.bars i.on{background:#fff;height:100%;box-shadow:0 0 14px rgba(255,255,255,.95)}
+.note{font-size:12px;color:var(--ink-2);margin-top:9px}.note b{color:var(--ink);font-weight:500}
+.card.warm .note{color:#6b3518}.card.warm .note b{color:#3b1a0a}
+.prog{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px}
+.prog i{height:8px;border-radius:999px;background:var(--grad)}
+.prog i.off{background:repeating-linear-gradient(135deg,#eadfd7 0 3px,#f7f1ec 3px 6px)}
+.miss{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.miss span{font-size:11px;padding:3px 9px;border-radius:999px;background:#fbe9de;color:var(--a-ink);font-weight:500;white-space:nowrap}
+.pace{display:grid;gap:6px;margin-top:16px;font-size:12.5px;color:var(--ink-2)}
+.pace div{display:grid;grid-template-columns:104px 1fr auto;gap:8px;align-items:center}
+.pace .b{height:8px;border-radius:999px;background:repeating-linear-gradient(135deg,#eadfd7 0 3px,#f7f1ec 3px 6px)}
+.pace .b i{display:block;height:100%;border-radius:999px;background:var(--ink)}
+.pace div:first-child .b i{background:var(--grad)}
+.pace b{font-weight:500;color:var(--ink)}
+.hero>.illus{position:absolute;right:14px;top:52px;font-size:9px;letter-spacing:.04em;opacity:.7}
+.miss span{white-space:normal}
+.prog{grid-template-columns:repeat(var(--n,6),1fr)}
+.bars{grid-template-columns:repeat(var(--n,24),1fr)}
+.g-bl .chips span{white-space:nowrap}
+.foot{display:none;font-size:11.5px;color:var(--ink-3);text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.still) .card,html:not(.still) .hero,html:not(.still) .glass{animation:in .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}}
+}
+@media (max-width:1100px){.main{grid-template-columns:1fr}.nav{display:none}}
+@media (max-width:640px){
+  .app{padding:14px 14px 26px}
+  .acct span{display:none}
+  .head{flex-direction:column;align-items:flex-start;gap:10px}h1{font-size:28px}
+  .filters .pill{display:none}
+  .mapc{height:440px;min-height:0;border-radius:26px}
+  .g-tr{display:none}
+  .g-bl{left:10px;right:10px;bottom:10px;width:auto;padding:11px 13px}
+  .g-bl .big{font-size:40px}
+  .g-br{position:static;max-width:none;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:center;padding:0}
+  .mapc{overflow:visible;margin-bottom:52px}
+  .hero{background-size:auto 340px;background-position:40% 0}
+  .hero::before{background:linear-gradient(180deg,rgba(80,36,14,.28) 0,rgba(80,36,14,0) 110px,rgba(42,20,12,0) 220px,#2a140c 326px)}
+  .hero .chip-g{margin-top:236px}
+  #m{border-radius:26px;overflow:hidden}
+  .g-br{position:absolute;top:100%;left:0;right:0;bottom:auto;margin-top:8px}
+  .foot{display:block}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark">hub</span>Dashboard hub</div>
+    <nav class="nav" aria-label="Sections"><a class="on" href="#">Overview</a><a href="#">Maps</a><a href="#">AI answers</a><a href="#">Website</a><a href="#">Reviews</a><a href="#">Reports</a></nav>
+    <div class="acct"><span id="acctName"></span><i id="initials"></i></div>
+  </header>
+  <div class="head">
+    <div>
+      <div class="crumb" id="crumb"></div>
+      <h1 id="h1"></h1>
+    </div>
+    <div class="filters">
+      <div class="seg" id="seg"></div>
+      <span class="pill" id="pillPts"></span>
+    </div>
+  </div>
+  <main class="main">
+    <section class="hero" aria-label="Google Maps">
+      <span class="illus" style="color:#fff">Illustrative photo</span>
+      <div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Google Maps, still to win</div>
+      <span class="chip-g"><b id="chipArea" style="font-weight:500"></b><span id="chipKm"></span></span>
+      <div class="big"><span id="lost"></span><small id="lostOf"></small></div>
+      <p class="cap" id="cap"></p>
+      <div class="rank">
+        <div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21v-8"/></svg></span>Who shows up on Maps</div>
+        <div class="sub" id="rankSub"></div>
+        <ol id="rank"></ol>
+      </div>
+    </section>
+    <section class="mapc" aria-label="Map of your area">
+      <div id="m" data-map></div>
+      <div class="glass g-tl"><b id="qTitle"></b><span id="qSub"></span></div>
+      <div class="glass g-tr"><u></u><span id="ringTxt"></span></div>
+      <div class="glass g-bl">
+        <div class="lab" style="color:var(--ink)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span><span id="fixTitle"></span></div>
+        <div class="row"><div class="big" id="play"></div><span id="playTxt"></span></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="glass g-br"><span><i style="background:var(--a1)"></i>You are #1</span><span><i style="background:#ffc27a"></i>#2 or #3</span><span><i style="background:#fff;box-shadow:0 0 0 1px #d8cbc0"></i>Not in the top 20</span><span>Map: fictional town (demo data)</span></div>
+    </section>
+    <aside class="col">
+      <div class="card warm">
+        <div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>AI answers</div>
+        <div id="aiBox"></div>
+      </div>
+      <div class="card">
+        <div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></span>Website check</div>
+        <div id="siteBox"></div>
+      </div>
+      <div class="card">
+        <div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6L3.2 9.4l6.1-.8z"/></svg></span>Reviews</div>
+        <div id="revBox" style="display:flex;flex-direction:column;flex:1"></div>
+      </div>
+    </aside>
+  </main>
+  <p class="foot" id="foot"></p>
+</div>
+<script src="../../data/hub-data.js"></script>
+<script src="../shared/legacy.js"></script>
+<script src="../../data/example-plumbing.town.js"></script>
+<script>
+const DATA = HubData.v2(HubData.brand());
+const B = HubData.brand();
+if(new URLSearchParams(location.search).has('still'))document.documentElement.classList.add('still');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap1=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const dfmt=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o));
+const NOT_CONNECTED='Not connected yet';
+const QS=Object.keys(DATA.q);
+const AREA=DATA.client.area||DATA.client.name;
+const SPACING=DATA.spacingKm||0;
+const kmOf=(r,c)=>Math.round(SPACING*Math.hypot(r,c));
+const short=n=>String(n).replace(/ (Ltd|Limited)$/,'');
+function headline(d){
+  const T=d.cells.length;
+  if(d.horizonKm==null)return d.found?`Not first anywhere yet. <em>Here is where you show up.</em>`:`Not found yet. <em>Here is where to start.</em>`;
+  return`Easy to find near ${esc(AREA)}. <em>Here is where you are not.</em>`;
+}
+function draw(q){
+  const d=DATA.q[q],T=d.cells.length;
+  $('h1').innerHTML=headline(d);
+  $('lost').textContent=T-d.found;$('lostOf').textContent=`of ${T}`;
+  $('cap').textContent=`search points where you are not found. ${d.first?`You are first at ${d.first}${d.horizonKm!=null?`, all within ${d.horizonKm} km of home`:''}.`:'You are not first at any of them.'}`;
+  $('chipKm').textContent=d.horizonKm==null?'no first places yet':`${d.horizonKm} km reach`;
+  $('qTitle').textContent=`“${cap1(q)}” across your area`;
+  $('ringTxt').textContent=d.horizonKm==null?'No reach ring yet':`Your reach today, about ${d.horizonKm} km`;
+  $('rankSub').textContent=`Points in the map pack, out of ${T}`;
+  $('rank').innerHTML=d.competitors.slice(0,5).map((c,i)=>`<li class="${c.isClient?'you':''}"><i>${i+1}</i><b>${c.isClient?'You':esc(short(c.name))}${c.rating?`<small>★ ${c.rating.toFixed(1)} · ${c.reviews}</small>`:''}</b><em>${c.points} pts</em></li>`).join('');
+  // fix next: points in play beyond the horizon
+  const play=d.horizonKm==null?d.cells.filter(c=>c[2]!=null).length:d.cells.filter(c=>c[2]!=null&&c[2]>1&&kmOf(c[0],c[1])>d.horizonKm).length;
+  $('fixTitle').textContent=d.horizonKm==null?'Fix next: get into the top 20':'Fix next: the dashed ring';
+  $('play').textContent=play;
+  $('playTxt').innerHTML=d.horizonKm==null?'points where you are found<br>but not first':(d.lastFoundKm!=null?`points in play between<br>${d.horizonKm} and ${d.lastFoundKm} km out`:`points in play beyond<br>${d.horizonKm} km`);
+  $('chips').innerHTML=(d.bands||[]).filter(b=>d.horizonKm==null||b.km>d.horizonKm).filter(b=>b.points&&b.found).slice(0,4).map(b=>`<span>${b.km} km: ${b.found} of ${b.points}</span>`).join('');
+  if(window.__setMapQuery)window.__setMapQuery(q);
+}
+document.title=`Daylight, tidied · ${DATA.client.name}`;
+$('initials').textContent=DATA.client.initials;$('acctName').textContent=DATA.client.name;
+$('crumb').textContent=`${dfmt(DATA.date,{weekday:'long',day:'numeric',month:'long'})} · Report for ${DATA.client.name}`;
+$('chipArea').textContent=AREA;
+$('pillPts').textContent=`${DATA.q[QS[0]].cells.length} points · ${SPACING} km apart`;
+$('foot').textContent=`${DATA.source} · ${dfmt(DATA.date,{day:'numeric',month:'short',year:'numeric'})}`;
+$('seg').innerHTML=QS.map((q,i)=>`<button class="${i?'':'on'}" data-q="${esc(q)}">${esc(cap1(q))}</button>`).join('');
+(function(){
+  const ai=DATA.ai,box=$('aiBox');
+  if(!ai){box.innerHTML=`<div class="num"><div class="big">–</div><span>${NOT_CONNECTED}</span></div>`;return}
+  const flat=[];ai.questions.forEach(q=>ai.engines.forEach(e=>flat.push(!!(q.results[e]&&q.results[e].named))));
+  box.innerHTML=`<div class="num"><div class="big">${ai.named}</div><span>of ${ai.answers} name you</span></div>
+    <div class="bars" style="--n:${Math.min(flat.length,30)}" aria-hidden="true">${flat.map(v=>`<i class="${v?'on':''}"></i>`).join('')}</div>
+    <p class="note"><b>${ai.answers-ai.named} answers go to someone else.</b> ${ai.engines.length} assistants, ${ai.questions.length} questions.</p>`;
+})();
+(function(){
+  const w=DATA.websiteCheck,box=$('siteBox'),s=B.snapshot.site;
+  if(w.score==null){box.innerHTML=`<div class="num"><div class="big">–</div><span>${NOT_CONNECTED}</span></div>`;return}
+  const segs=(s&&s.checks||[]).map(c=>c.status==='pass');
+  box.innerHTML=`<div class="num"><div class="big">${w.score}</div><span>/ 100 · ${w.open.length} to fix</span></div>
+    <div class="prog" style="--n:${Math.max(segs.length,1)}">${segs.map(p=>`<i class="${p?'':'off'}"></i>`).join('')}</div>
+    <div class="miss">${w.open.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+})();
+(function(){
+  const r=DATA.reviews,box=$('revBox');
+  if(!r){box.innerHTML=`<div class="num"><div class="big">–</div><span>${NOT_CONNECTED}</span></div>`;return}
+  let h=`<div class="num"><div class="big">${r.count}</div><span>at ${r.rating.toFixed(1)} ★</span></div>`;
+  const v=r.rival;
+  if(v){const mx=Math.max(r.count,v.reviews);
+    h+=`<div class="pace"><div><span>You</span><div class="b"><i style="width:${r.count/mx*100}%"></i></div><b>${r.count}</b></div>
+      <div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(short(v.name))}</span><div class="b"><i style="width:${v.reviews/mx*100}%"></i></div><b>${v.reviews}</b></div></div>`;}
+  if(typeof r.gained30d==='number')h+=`<p class="note" style="margin-top:auto;padding-top:10px">Last 30 days: you +${r.gained30d}</p>`;
+  box.innerHTML=h;
+})();
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.q)});
+draw(QS[0]);
+</script>
+<script type="module">
+import { mountClayMap } from '../shared/claymap.js';
+const DATA = HubData.v2(HubData.brand());
+const B = HubData.brand();
+const q0 = Object.keys(DATA.q)[0];
+const phone=matchMedia('(max-width:640px)').matches;
+try{
+  const town=HubData.town(B), data=HubData.v1(B);
+  const d=DATA.q[q0], sp=DATA.spacingKm||0;
+  const ks=[...new Set(data.grid.queries[q0].cells.map(c=>Math.round(sp*Math.hypot(c.r,c.c))))].sort((a,b)=>a-b);
+  const mid=(a,b)=>(a+b)/2*1000;
+  const nextAfter=k=>ks.find(x=>x>k);
+  const reachRingM=d.horizonKm!=null&&nextAfter(d.horizonKm)!=null?mid(d.horizonKm,nextAfter(d.horizonKm)):0;
+  const nextRingM=d.lastFoundKm!=null&&d.goneKm!=null?mid(d.lastFoundKm,d.goneKm):0;
+  const map=mountClayMap(document.getElementById('m'),{town,data,query:q0,theme:{orbit:false,lostHeat:0,lostDots:true,lostDisc:'#ffffff',reachRingM,nextRingM,
+    ground:'#f7f2ed',fog:'#f7f2ed',building:'#ffffff',road:'#d9cfc5',roadMajor:'#cdbfb1',glowTop:'#ff8a4a',glowMid:'#ffc27a',client:'#f0601f',ringColor:'#f0601f',
+    tilt:50,distance:phone?60000:52000,yaw:-14,fov:30,heightScale:16,look:phone?[-800,0,5200]:[-800,0,3200],exposure:1.5,amb:1.6,heatScale:.8}});
+  window.__setMapQuery=map.setQuery;
+}catch(e){document.getElementById('m').dataset.ready='1';console.error(e)}
+document.body.dataset.ready='1';
+</script>
+</body>
+</html>

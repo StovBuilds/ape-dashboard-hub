@@ -1,0 +1,172 @@
+
+/* ============================================================================
+   Theme: seeded — preset D (Luma class). P4 hue-seeded tint plane + S4 tinted
+   plane (no borders; surfaces DARKER than ground) + T5 theme-owned display lane.
+   Every plane token is oklch() computed from two knobs:
+       --ds-seed-h  (hue, 0–360)      --ds-seed-c  (chroma, 0–.05 for tints)
+   Set them on the SAME element as data-theme, e.g.
+       <html data-theme="seeded" style="--ds-seed-h: 300">
+   Ink is black-at-alpha so its cast follows the ground automatically; overlays
+   (popover, modal, system pages) drop the tint and go neutral (§7.14.6).
+   Evidence: [luma-creating-an-event-00-03] … [luma-creating-an-event-24-27]
+   (all 8 chunks); lighter cousins [braintrust-web-13] [perplexity-asking-a-question-00-04].
+
+   PAGE ATTRIBUTES this theme expects:
+     data-theme="seeded" data-depth="tint" data-selection="tint" data-buttons="sm"
+     data-labels="sentence" data-controls="title" data-accent-scope="all"
+     data-hover="tint" data-density="comfortable" data-illustration="generated"
+   Differences from base: depth=tint, controls=title, density=comfortable —
+   all three have CSS-only fallbacks below.
+
+   NOTE for tools/contrast-check.mjs: since batch 12 the checker resolves oklch()
+   statically (gamut clipping is a linear clamp, flagged per row), so every pair
+   here is audited — ink-muted rgba(0,0,0,.6) over L94 = 5.62:1, matching the hand
+   figure. Keep --ds-seed-c ≤ .05 or the L97 ground clips out of sRGB gamut.
+
+   ISLANDS (batch-12): light block also written for a descendant [data-mode=
+   "light"], dark block for a descendant [data-mode="dark"] and [data-band=
+   "dark"]; data-band="tint|accent" come from base — the accent band reads the
+   seed-hue primary + white ink through the --ds-band-* snapshots (oklch resolves
+   before the snapshot, so the band follows --ds-seed-h).
+
+   Sets ONLY what differs from base.css.
+   ========================================================================== */
+
+[data-theme="seeded"],
+[data-theme="seeded"] [data-mode="light"] {
+  --ds-seed-h: 195;
+  --ds-seed-c: .035;
+
+  /* -- surfaces: one hue, lightness ladder; polarity -1 (pressed-into-paper) */
+  --ds-surface-polarity:  -1;
+  --ds-ground:            oklch(97% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-ground-2:          oklch(95% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface:           oklch(94% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface-2:         oklch(91% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface-3:         oklch(88% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface-hover:     oklch(92% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface-pressed:   oklch(90% var(--ds-seed-c) var(--ds-seed-h));   /* L 94 → 92 hover → 90 pressed → 89 selected */
+  --ds-surface-selected:  oklch(89% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface-raised:    #ffffff;                       /* overlays go NEUTRAL */
+  --ds-surface-inverse:   oklch(18% .02 var(--ds-seed-h));
+  --ds-scrim:             rgba(0, 0, 0, .15);            /* lighten-and-blur recipe */
+  --ds-scrim-filter:      blur(6px);
+
+  /* -- ink: black at alpha, so the cast follows the ground */
+  --ds-ink:               rgba(0, 0, 0, .92);
+  --ds-ink-2:             rgba(0, 0, 0, .75);
+  --ds-ink-muted:         rgba(0, 0, 0, .60);
+  --ds-ink-faint:         rgba(0, 0, 0, .40);
+  --ds-ink-inverse:       rgba(255, 255, 255, .95);
+  --ds-ink-on-primary:    #ffffff;
+  --ds-ink-on-accent:     #ffffff;
+
+  /* -- lines: in-hue, one step below the surface they sit on */
+  --ds-rule-soft:         oklch(92% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-rule:              oklch(89% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-rule-strong:       oklch(84% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-border:            oklch(86% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-border-strong:     oklch(78% var(--ds-seed-c) var(--ds-seed-h));
+
+  /* -- action: the seed hue at 48% L is both primary and accent (accent-scope all);
+        accent-2 (magenta) means SELECTED — the do/chosen split [luma-08-11] */
+  --ds-primary-fill:        oklch(48% .13 var(--ds-seed-h));
+  --ds-primary-fill-hover:  oklch(43% .13 var(--ds-seed-h));
+  --ds-accent:              var(--ds-primary-fill);
+  --ds-accent-hover:        var(--ds-primary-fill-hover);
+  --ds-accent-ink:          oklch(40% .13 var(--ds-seed-h));
+  --ds-accent-tint:         oklch(90% .05 var(--ds-seed-h));
+  --ds-accent-soft:         oklch(72% .10 var(--ds-seed-h));
+  --ds-accent-2:            #e5348b;
+  --ds-accent-2-ink:        #b4206a;
+  --ds-accent-2-tint:       #fbe4ee;
+
+  /* -- data: base's hues, four of them darkened 3–5 % L — the planes here sit at L 91–97, so a base
+        mark that is 3:1 on white is 2.5–2.7 on surface-2; every mark is ≥ 3:1 on ground, surface AND
+        surface-2 at seed 195 / .035 (batch-12). Dark mode keeps base's dark set (surface L 18). */
+  --ds-data-3: #009263;  --ds-data-4: #ce6129;  --ds-data-6: #a27b01;  --ds-data-7: #008e9b;
+
+  /* -- depth: tint only; float shadow carries a faint in-hue tint */
+  --ds-shadow-float:  0 8px 24px oklch(30% .05 var(--ds-seed-h) / .14), 0 0 0 1px oklch(30% .05 var(--ds-seed-h) / .06);
+  --ds-shadow-modal:  0 24px 80px oklch(30% .05 var(--ds-seed-h) / .20);
+
+  /* -- shape: 5 / 7.5 / 10 / 15 / 25 */
+  --ds-radius-scale:  1.25;
+
+  /* -- type: UI stays in the grotesk; ONLY the display lane takes the theme family */
+  --ds-font-display:   var(--ds-font-mono);   /* Luma "Minimal" — swap per skin */
+  --ds-text-base:      16px;
+  --ds-display-weight: 500;
+  --ds-control-case:   capitalize;            /* fallback for data-controls="title" */
+
+  /* -- space: 8px unit, comfortable density (44 px controls, 50 px rows) */
+  --ds-space-unit:     8px;
+  --ds-density-scale:  1.2;
+
+  /* -- CSS-only fallbacks */
+  --ds-card-bg:        var(--ds-surface);   /* data-depth="tint" */
+  --ds-card-border:    transparent;
+  --ds-card-shadow:    0 0 0 0 transparent;   /* composable none (CONTRACT §11) */
+  --ds-selected-bg:    var(--ds-surface-selected);
+  --ds-selected-ink:   var(--ds-ink);
+  --ds-selected-line:  transparent;
+}
+
+/* -- CSS-only fallbacks restated for every host ISLAND under the theme root (batch-12) ---------
+   A host (a data-mode / data-density / data-band … section) re-derives base's DEFAULTS for the
+   derived tokens, so the fallbacks the light block sets on the theme root never reached a dark
+   chapter, a tint band or a compact toolbar (cards grew hairlines). (0,1,0) through
+   :where() — later than base's host rule, so it wins; below every explicit (0,2,0) attribute, so a
+   page's own data-depth / data-buttons / data-selection still wins on the element that carries it. */
+:where([data-theme="seeded"]) :is([data-mode], [data-density], [data-depth], [data-selection], [data-buttons],
+      [data-labels], [data-controls], [data-accent-scope], [data-hover], [data-band="tint"], [data-band="dark"], [data-band="accent"]) {
+  --ds-card-border: transparent;   /* data-depth="tint" — the plane step IS the edge */
+}
+
+/* ---- dark. Restates EVERY colour the light block sets (contract rule D-3);
+   the guarded media form below is byte-identical (generated from one source).
+   Also written for a descendant data-mode="dark" island and data-band="dark" (batch-12). */
+[data-theme="seeded"][data-mode="dark"],
+[data-theme="seeded"] [data-mode="dark"],
+[data-theme="seeded"] [data-band="dark"] {
+  --ds-ground: oklch(14% var(--ds-seed-c) var(--ds-seed-h)); --ds-ground-2: oklch(16% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface: oklch(18% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-2: oklch(22% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface-3: oklch(26% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-hover: oklch(21% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-pressed: oklch(23% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-surface-selected: oklch(25% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-raised: #1f1f22;
+  --ds-surface-inverse: oklch(96% .01 var(--ds-seed-h)); --ds-scrim: rgba(0, 0, 0, .50); --ds-scrim-filter: blur(6px);
+  --ds-ink: rgba(255, 255, 255, .93); --ds-ink-2: rgba(255, 255, 255, .76); --ds-ink-muted: rgba(255, 255, 255, .64);
+  --ds-ink-faint: rgba(255, 255, 255, .40); --ds-ink-inverse: rgba(0, 0, 0, .92);
+  --ds-ink-on-primary: oklch(12% .02 var(--ds-seed-h)); --ds-ink-on-accent: oklch(12% .02 var(--ds-seed-h));
+  --ds-rule-soft: oklch(21% var(--ds-seed-c) var(--ds-seed-h)); --ds-rule: oklch(25% var(--ds-seed-c) var(--ds-seed-h));   /* L 24 was 1.14:1 on the L 18 surface (R2) */
+  --ds-rule-strong: oklch(30% var(--ds-seed-c) var(--ds-seed-h)); --ds-border: oklch(28% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-border-strong: oklch(36% var(--ds-seed-c) var(--ds-seed-h));
+  --ds-primary-fill: oklch(74% .13 var(--ds-seed-h)); --ds-primary-fill-hover: oklch(79% .13 var(--ds-seed-h));
+  --ds-accent: var(--ds-primary-fill); --ds-accent-hover: var(--ds-primary-fill-hover);
+  --ds-accent-ink: oklch(84% .10 var(--ds-seed-h)); --ds-accent-tint: oklch(28% .06 var(--ds-seed-h)); --ds-accent-soft: oklch(50% .11 var(--ds-seed-h));
+  --ds-accent-2: #f06fa4; --ds-accent-2-ink: #f596bd; --ds-accent-2-tint: #432936;
+  --ds-shadow-float: 0 8px 24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+  --ds-shadow-modal: 0 24px 80px rgba(0, 0, 0, .65);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="seeded"]:not([data-mode="light"]),
+  :root:not([data-mode="light"]) [data-theme="seeded"]:not([data-mode="light"]) {
+    --ds-ground: oklch(14% var(--ds-seed-c) var(--ds-seed-h)); --ds-ground-2: oklch(16% var(--ds-seed-c) var(--ds-seed-h));
+    --ds-surface: oklch(18% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-2: oklch(22% var(--ds-seed-c) var(--ds-seed-h));
+    --ds-surface-3: oklch(26% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-hover: oklch(21% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-pressed: oklch(23% var(--ds-seed-c) var(--ds-seed-h));
+    --ds-surface-selected: oklch(25% var(--ds-seed-c) var(--ds-seed-h)); --ds-surface-raised: #1f1f22;
+    --ds-surface-inverse: oklch(96% .01 var(--ds-seed-h)); --ds-scrim: rgba(0, 0, 0, .50); --ds-scrim-filter: blur(6px);
+    --ds-ink: rgba(255, 255, 255, .93); --ds-ink-2: rgba(255, 255, 255, .76); --ds-ink-muted: rgba(255, 255, 255, .64);
+    --ds-ink-faint: rgba(255, 255, 255, .40); --ds-ink-inverse: rgba(0, 0, 0, .92);
+    --ds-ink-on-primary: oklch(12% .02 var(--ds-seed-h)); --ds-ink-on-accent: oklch(12% .02 var(--ds-seed-h));
+    --ds-rule-soft: oklch(21% var(--ds-seed-c) var(--ds-seed-h)); --ds-rule: oklch(25% var(--ds-seed-c) var(--ds-seed-h));   /* L 24 was 1.14:1 on the L 18 surface (R2) */
+    --ds-rule-strong: oklch(30% var(--ds-seed-c) var(--ds-seed-h)); --ds-border: oklch(28% var(--ds-seed-c) var(--ds-seed-h));
+    --ds-border-strong: oklch(36% var(--ds-seed-c) var(--ds-seed-h));
+    --ds-primary-fill: oklch(74% .13 var(--ds-seed-h)); --ds-primary-fill-hover: oklch(79% .13 var(--ds-seed-h));
+    --ds-accent: var(--ds-primary-fill); --ds-accent-hover: var(--ds-primary-fill-hover);
+    --ds-accent-ink: oklch(84% .10 var(--ds-seed-h)); --ds-accent-tint: oklch(28% .06 var(--ds-seed-h)); --ds-accent-soft: oklch(50% .11 var(--ds-seed-h));
+    --ds-accent-2: #f06fa4; --ds-accent-2-ink: #f596bd; --ds-accent-2-tint: #432936;
+    --ds-shadow-float: 0 8px 24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+    --ds-shadow-modal: 0 24px 80px rgba(0, 0, 0, .65);
+  }
+}

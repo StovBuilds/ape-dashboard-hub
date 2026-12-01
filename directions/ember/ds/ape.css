@@ -1,0 +1,228 @@
+/* ============================================================================
+   Theme: ape — Adapt Progress Evolve (the holding company).   data-theme="ape"
+   A committed-dark studio theme (P5 class: Rox / Klarna / Legend) with ONE
+   information accent: the studio's violet, rationed to links, live state and
+   the proof figures; the teal (accent-2) is the data / AI lane. Action = white.
+   Structure is the house doctrine (rails frame, mono metadata lane in caps,
+   regular-weight grotesk display, hairline cells — no cards-as-shadows).
+   Evidence: [rox-section] (engineering grid, drawn joins) [legend-section]
+   (utility footer, mono colophon) [klarna-section] (white-ink tiers on near-black)
+   + the studio's own prior identity (240° near-black, violet 262°, teal 174°).
+
+   MODES: committed dark — [data-mode="dark"] and the OS-dark media form set the
+   SAME values with the ground one step deeper; [data-mode="light"] on an ape
+   page is ALSO dark by design (a light island points at these values).
+   color-scheme is forced to dark so native controls match.
+
+   PAGE ATTRIBUTES this theme expects:
+     data-theme="ape" data-depth="hairline" data-selection="tint" data-buttons="sm"
+     data-labels="upper" data-controls="sentence" data-accent-scope="state"
+     data-hover="tint" data-density="default" data-illustration="line"
+     data-texture="none" data-ornament="rails"
+   Differences from base: depth=hairline, labels=upper, font lanes — all with
+   CSS-only fallbacks below, so the theme renders correctly with NO attributes.
+
+   ISLANDS (batch-12 contract): light block also written for a descendant
+   [data-mode="light"]; dark block for a descendant [data-mode="dark"] and
+   [data-band="dark"]; data-band="tint|accent" come from base — the accent band
+   reads the violet + white ink through the --ds-band-* snapshots.
+
+   GENERATED from scratchpad/ape/gen-theme.py so the dark block and the guarded
+   media form are byte-identical. Sets ONLY what differs from base.css.
+   ========================================================================== */
+
+[data-theme="ape"],
+[data-theme="ape"] [data-mode="light"] {
+  color-scheme: dark;
+  /* -- surfaces: cool near-black (the studio’s 240° cast), in-hue step UP; cards are hairline cells on the ground */
+  --ds-ground: #121218;
+  --ds-ground-2: #16161d;
+  --ds-surface: #1a1a22;
+  --ds-surface-2: #22222b;
+  --ds-surface-3: #2a2a34;
+  --ds-surface-raised: #22222b;
+  --ds-surface-hover: #201f29;
+  --ds-surface-pressed: #262531;
+  --ds-surface-selected: #2c2b38;
+  --ds-surface-inverse: #f5f4f8;
+  --ds-surface-inverse-hover: #e5e3ec;
+  --ds-skeleton: #282733;
+  --ds-scrim: rgba(0, 0, 0, .60);
+  /* -- ink: white tiers (muted ≥ 6:1 on surface-2) */
+  --ds-ink: #ffffff;
+  --ds-ink-2: #ebeaf0;
+  --ds-ink-muted: #a8a6b4;
+  --ds-ink-faint: #605e6c;
+  --ds-ink-inverse: #121218;
+  --ds-ink-on-primary: #121218;
+  --ds-ink-on-accent: #ffffff;
+  --ds-ink-code: #ebeaf0;
+  /* -- lines: ~12 % white on ground */
+  --ds-rule-faint: #1e1d26;
+  --ds-rule-soft: #232230;
+  --ds-rule: #2e2d3a;
+  --ds-rule-strong: #3b3a48;
+  --ds-border: #363544;
+  --ds-border-strong: #4c4b5b;
+  /* -- action: white primary (the ONE fill); accent = the studio violet, INFORMATION only (links, live state, figures); accent-2 = the teal, data/AI lane */
+  --ds-primary-fill: #ffffff;
+  --ds-primary-fill-hover: #e6e4ee;
+  --ds-accent: #6c4bea;
+  --ds-accent-hover: #8a70f3;
+  --ds-accent-ink: #b9a8ff;
+  --ds-accent-tint: #2a2440;
+  --ds-accent-soft: #5a48a8;
+  --ds-accent-2: #35c9b3;
+  --ds-accent-2-ink: #7fe0d1;
+  --ds-accent-2-tint: #1d3a36;
+  /* -- semantic + data: base dark set, restated so the committed-dark rendering is complete */
+  --ds-success: #34c57f;
+  --ds-success-tint: #1e3b2e;
+  --ds-success-ink: #5fd79b;
+  --ds-danger: #f26a6a;
+  --ds-danger-tint: #44282a;
+  --ds-danger-ink: #f58d8d;
+  --ds-warning: #f2b04a;
+  --ds-warning-tint: #443624;
+  --ds-warning-ink: #f6c473;
+  --ds-info: #4fb3f0;
+  --ds-info-tint: #233745;
+  --ds-info-ink: #7ec8f5;
+  --ds-ink-on-semantic: #0b0b0c;
+  --ds-data-1: #6b9cff;
+  --ds-data-1-tint: #293248;
+  --ds-data-1-ink: #9dbcff;
+  --ds-data-2: #a48cf5;
+  --ds-data-2-tint: #342f46;
+  --ds-data-2-ink: #c1b1f8;
+  --ds-data-3: #3ecf95;
+  --ds-data-3-tint: #203d33;
+  --ds-data-3-ink: #6fdcb2;
+  --ds-data-4: #f5915b;
+  --ds-data-4-tint: #443027;
+  --ds-data-4-ink: #f8ac84;
+  --ds-data-5: #f06fa4;
+  --ds-data-5-tint: #432936;
+  --ds-data-5-ink: #f596bd;
+  --ds-data-6: #e2c04e;
+  --ds-data-6-tint: #403a24;
+  --ds-data-6-ink: #ebd07e;
+  --ds-data-7: #3fc7d4;
+  --ds-data-7-tint: #203b3f;
+  --ds-data-7-ink: #7cdae3;
+  --ds-data-8: #c3a184;
+  --ds-data-8-tint: #3a332f;
+  --ds-data-8-ink: #d6bda8;
+  --ds-chart-ramp-1: #b9a8ff;
+  --ds-chart-ramp-2: #6c4bea;
+  --ds-chart-ramp-3: #5a48a8;
+  /* -- depth: zero resting shadows; floats separate by a light edge + deep drop */
+  --ds-shadow-lift: 0 0 0 0 transparent;
+  --ds-shadow-card: 0 0 0 0 transparent;
+  --ds-shadow-float: 0 16px 40px rgba(0, 0, 0, .60), 0 0 0 1px rgba(255, 255, 255, .10);
+  --ds-shadow-modal: 0 32px 96px rgba(0, 0, 0, .70), 0 0 0 1px rgba(255, 255, 255, .10);
+  --ds-shadow-object: 0 8px 24px rgba(0, 0, 0, .60);
+  --ds-overlay-fill: rgba(0, 0, 0, .65);
+  --ds-glass-fill: rgba(26, 26, 34, .55);
+  --ds-glass-border: rgba(255, 255, 255, .14);
+  --ds-texture-color: rgba(255, 255, 255, .06);
+  --ds-illustration-ground: #1a1a22;
+
+  /* -- shape: tool radius (base scale 1); pills untouched */
+  --ds-radius-scale: 1;
+  /* -- type: Space Grotesk display (the wordmark face) at regular weight, Inter body, JetBrains Mono metadata lane in caps */
+  --ds-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ds-font-display: "Space Grotesk", var(--ds-font-sans);
+  --ds-font-label: var(--ds-font-mono);
+  /* signage lane (city signage layer, 2026-10-11): the city's condensed caps. The host self-hosts Barlow Condensed 600/700. */
+  --ds-font-sign: "Barlow Condensed", "Space Grotesk", "Arial Narrow", sans-serif;
+  --ds-text-base: 16px;
+  --ds-display-weight: 500;
+  --ds-display-tracking: -0.03em;
+  --ds-heading-weight: 500;
+  --ds-label-case: uppercase;
+  --ds-label-tracking-upper: .06em;
+  --ds-label-tracking: var(--ds-label-tracking-upper);
+  /* -- space: 4 px unit, default density, 112 px between marketing regions (80 under 640 — media rule below) */
+  --ds-space-unit: 4px;
+  --ds-density-scale: 1;
+  --ds-section-gap-units: 28;
+  --ds-container-max: 1184px;
+  /* -- CSS-only fallbacks for the attributes in the header */
+  --ds-card-bg: var(--ds-ground);
+  --ds-card-border: var(--ds-rule);
+  --ds-card-shadow: 0 0 0 0 transparent;
+  --ds-ink-link: var(--ds-accent-ink);
+  --ds-ring: var(--ds-accent-ink);
+  --ds-accent-line: var(--ds-accent);
+  --ds-border-selected: var(--ds-accent);
+  --ds-selection-graph: var(--ds-accent);
+  --ds-selected-bg: var(--ds-surface-selected);
+  --ds-selected-ink: var(--ds-ink);
+  --ds-selected-line: transparent;
+}
+
+/* -- responsive rhythm: marketing chapter gap 112 → 80 under 640 px (one rule scales every recipe). */
+@media (max-width: 639px) {
+  [data-theme="ape"] { --ds-section-gap-units: 20; }
+}
+
+/* -- CSS-only fallbacks restated for every host ISLAND under the theme root (CONTRACT §2.1) */
+:where([data-theme="ape"]) :is([data-mode], [data-density], [data-depth], [data-selection], [data-buttons],
+      [data-labels], [data-controls], [data-accent-scope], [data-hover], [data-band="tint"], [data-band="dark"], [data-band="accent"]) {
+  --ds-card-bg: var(--ds-ground);           /* data-depth="hairline" */
+  --ds-ink-link: var(--ds-accent-ink);      /* links read at AA on the near-black; the accent itself is a mark/fill colour */
+  --ds-ring: var(--ds-accent-ink);          /* the focus ring must clear 3:1 on every plane incl. the tint band (R15) */
+}
+:where([data-theme="ape"]) [data-band="accent"] { --ds-ink-link: var(--ds-ink); }
+
+/* ---- dark. Restates EVERY colour the light block sets (contract rule D-3), ground one step
+   deeper; the guarded media form below is byte-identical (generated from one source).
+   Also written for a descendant data-mode="dark" island and data-band="dark". */
+[data-theme="ape"][data-mode="dark"],
+[data-theme="ape"] [data-mode="dark"],
+[data-theme="ape"] [data-band="dark"] {
+  color-scheme: dark;
+  --ds-ground: #0e0e13; --ds-ground-2: #121218; --ds-surface: #1a1a22; --ds-surface-2: #22222b; --ds-surface-3: #2a2a34; --ds-surface-raised: #22222b;
+  --ds-surface-hover: #201f29; --ds-surface-pressed: #262531; --ds-surface-selected: #2c2b38; --ds-surface-inverse: #f5f4f8; --ds-surface-inverse-hover: #e5e3ec;
+  --ds-skeleton: #282733; --ds-scrim: rgba(0, 0, 0, .60); --ds-ink: #ffffff; --ds-ink-2: #ebeaf0; --ds-ink-muted: #a8a6b4; --ds-ink-faint: #605e6c;
+  --ds-ink-inverse: #121218; --ds-ink-on-primary: #121218; --ds-ink-on-accent: #ffffff; --ds-ink-code: #ebeaf0; --ds-rule-faint: #1e1d26; --ds-rule-soft: #232230;
+  --ds-rule: #2e2d3a; --ds-rule-strong: #3b3a48; --ds-border: #363544; --ds-border-strong: #4c4b5b; --ds-primary-fill: #ffffff; --ds-primary-fill-hover: #e6e4ee;
+  --ds-accent: #6c4bea; --ds-accent-hover: #8a70f3; --ds-accent-ink: #b9a8ff; --ds-accent-tint: #2a2440; --ds-accent-soft: #5a48a8; --ds-accent-2: #35c9b3;
+  --ds-accent-2-ink: #7fe0d1; --ds-accent-2-tint: #1d3a36; --ds-success: #34c57f; --ds-success-tint: #1e3b2e; --ds-success-ink: #5fd79b; --ds-danger: #f26a6a;
+  --ds-danger-tint: #44282a; --ds-danger-ink: #f58d8d; --ds-warning: #f2b04a; --ds-warning-tint: #443624; --ds-warning-ink: #f6c473; --ds-info: #4fb3f0;
+  --ds-info-tint: #233745; --ds-info-ink: #7ec8f5; --ds-ink-on-semantic: #0b0b0c; --ds-data-1: #6b9cff; --ds-data-1-tint: #293248; --ds-data-1-ink: #9dbcff;
+  --ds-data-2: #a48cf5; --ds-data-2-tint: #342f46; --ds-data-2-ink: #c1b1f8; --ds-data-3: #3ecf95; --ds-data-3-tint: #203d33; --ds-data-3-ink: #6fdcb2;
+  --ds-data-4: #f5915b; --ds-data-4-tint: #443027; --ds-data-4-ink: #f8ac84; --ds-data-5: #f06fa4; --ds-data-5-tint: #432936; --ds-data-5-ink: #f596bd;
+  --ds-data-6: #e2c04e; --ds-data-6-tint: #403a24; --ds-data-6-ink: #ebd07e; --ds-data-7: #3fc7d4; --ds-data-7-tint: #203b3f; --ds-data-7-ink: #7cdae3;
+  --ds-data-8: #c3a184; --ds-data-8-tint: #3a332f; --ds-data-8-ink: #d6bda8; --ds-chart-ramp-1: #b9a8ff; --ds-chart-ramp-2: #6c4bea; --ds-chart-ramp-3: #5a48a8;
+  --ds-shadow-lift: 0 0 0 0 transparent; --ds-shadow-card: 0 0 0 0 transparent; --ds-shadow-float: 0 16px 40px rgba(0, 0, 0, .60), 0 0 0 1px rgba(255, 255, 255, .10);
+  --ds-shadow-modal: 0 32px 96px rgba(0, 0, 0, .70), 0 0 0 1px rgba(255, 255, 255, .10); --ds-shadow-object: 0 8px 24px rgba(0, 0, 0, .60);
+  --ds-overlay-fill: rgba(0, 0, 0, .65); --ds-glass-fill: rgba(26, 26, 34, .55); --ds-glass-border: rgba(255, 255, 255, .14); --ds-texture-color: rgba(255, 255, 255, .06);
+  --ds-illustration-ground: #1a1a22;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="ape"]:not([data-mode="light"]),
+  :root:not([data-mode="light"]) [data-theme="ape"]:not([data-mode="light"]) {
+    color-scheme: dark;
+    --ds-ground: #0e0e13; --ds-ground-2: #121218; --ds-surface: #1a1a22; --ds-surface-2: #22222b; --ds-surface-3: #2a2a34; --ds-surface-raised: #22222b;
+    --ds-surface-hover: #201f29; --ds-surface-pressed: #262531; --ds-surface-selected: #2c2b38; --ds-surface-inverse: #f5f4f8; --ds-surface-inverse-hover: #e5e3ec;
+    --ds-skeleton: #282733; --ds-scrim: rgba(0, 0, 0, .60); --ds-ink: #ffffff; --ds-ink-2: #ebeaf0; --ds-ink-muted: #a8a6b4; --ds-ink-faint: #605e6c;
+    --ds-ink-inverse: #121218; --ds-ink-on-primary: #121218; --ds-ink-on-accent: #ffffff; --ds-ink-code: #ebeaf0; --ds-rule-faint: #1e1d26; --ds-rule-soft: #232230;
+    --ds-rule: #2e2d3a; --ds-rule-strong: #3b3a48; --ds-border: #363544; --ds-border-strong: #4c4b5b; --ds-primary-fill: #ffffff; --ds-primary-fill-hover: #e6e4ee;
+    --ds-accent: #6c4bea; --ds-accent-hover: #8a70f3; --ds-accent-ink: #b9a8ff; --ds-accent-tint: #2a2440; --ds-accent-soft: #5a48a8; --ds-accent-2: #35c9b3;
+    --ds-accent-2-ink: #7fe0d1; --ds-accent-2-tint: #1d3a36; --ds-success: #34c57f; --ds-success-tint: #1e3b2e; --ds-success-ink: #5fd79b; --ds-danger: #f26a6a;
+    --ds-danger-tint: #44282a; --ds-danger-ink: #f58d8d; --ds-warning: #f2b04a; --ds-warning-tint: #443624; --ds-warning-ink: #f6c473; --ds-info: #4fb3f0;
+    --ds-info-tint: #233745; --ds-info-ink: #7ec8f5; --ds-ink-on-semantic: #0b0b0c; --ds-data-1: #6b9cff; --ds-data-1-tint: #293248; --ds-data-1-ink: #9dbcff;
+    --ds-data-2: #a48cf5; --ds-data-2-tint: #342f46; --ds-data-2-ink: #c1b1f8; --ds-data-3: #3ecf95; --ds-data-3-tint: #203d33; --ds-data-3-ink: #6fdcb2;
+    --ds-data-4: #f5915b; --ds-data-4-tint: #443027; --ds-data-4-ink: #f8ac84; --ds-data-5: #f06fa4; --ds-data-5-tint: #432936; --ds-data-5-ink: #f596bd;
+    --ds-data-6: #e2c04e; --ds-data-6-tint: #403a24; --ds-data-6-ink: #ebd07e; --ds-data-7: #3fc7d4; --ds-data-7-tint: #203b3f; --ds-data-7-ink: #7cdae3;
+    --ds-data-8: #c3a184; --ds-data-8-tint: #3a332f; --ds-data-8-ink: #d6bda8; --ds-chart-ramp-1: #b9a8ff; --ds-chart-ramp-2: #6c4bea; --ds-chart-ramp-3: #5a48a8;
+    --ds-shadow-lift: 0 0 0 0 transparent; --ds-shadow-card: 0 0 0 0 transparent; --ds-shadow-float: 0 16px 40px rgba(0, 0, 0, .60), 0 0 0 1px rgba(255, 255, 255, .10);
+    --ds-shadow-modal: 0 32px 96px rgba(0, 0, 0, .70), 0 0 0 1px rgba(255, 255, 255, .10); --ds-shadow-object: 0 8px 24px rgba(0, 0, 0, .60);
+    --ds-overlay-fill: rgba(0, 0, 0, .65); --ds-glass-fill: rgba(26, 26, 34, .55); --ds-glass-border: rgba(255, 255, 255, .14); --ds-texture-color: rgba(255, 255, 255, .06);
+    --ds-illustration-ground: #1a1a22;
+  }
+}
