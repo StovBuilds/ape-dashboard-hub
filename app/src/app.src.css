@@ -438,3 +438,13 @@ button.client[aria-expanded="true"] .client__chev { transform: rotate(180deg); }
   .hz-stack{grid-template-rows:auto;grid-template-columns:1fr 1fr}
   .hz-stack .hz-num .hz-big{font-size:40px}
 }
+
+/* ── multi-series charts, rank lists (own-site graphs, Dec 2026) ── */
+.chart .enddot { fill: var(--_c); stroke: var(--ds-card-bg); stroke-width: 2; }
+.legend + .chart { margin-block-start: var(--ds-space-3); }
+.ranklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-space-2-5, 10px); }
+.ranklist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--ds-space-3); align-items: baseline; }
+.ranklist__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ds-ink); font-size: var(--ds-text-sm); }
+.ranklist__val { font-variant-numeric: tabular-nums; color: var(--ds-ink-2); font-size: var(--ds-text-sm); }
+.ranklist__bar { grid-column: 1 / -1; block-size: 6px; border-radius: var(--ds-radius-pill); background: var(--ds-rule-soft); position: relative; overflow: hidden; }
+.ranklist__bar::before { content: ''; position: absolute; inset: 0 auto 0 0; inline-size: var(--_v); border-radius: inherit; background: var(--viz-accent); }

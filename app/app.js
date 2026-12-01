@@ -49,6 +49,8 @@
     chev: [P('m6 9 6 6 6-6')],
     sun: [['circle', { cx: 12, cy: 12, r: 4 }], P('M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4')],
     moon: [P('M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z')],
+    globe: [['circle', { cx: 12, cy: 12, r: 8.5 }], P('M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5Z')],
+    shield: [P('M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-2.5Z'), P('m9 12 2.2 2.2L15.5 10')],
   };
   const ic = (name, cls = 'ico') => s('svg', { class: cls, viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor' }, ICON[name].map(([t, a]) => s(t, a)));
 
@@ -96,11 +98,37 @@
   const HUB = () => (window.HUB_DATA && Array.isArray(window.HUB_DATA.brands) ? window.HUB_DATA.brands : []);
   const HUB_ORG = { id: 'hub', name: 'Your businesses' };
   const isOk = (x) => x && x.status === 'ok';
-  const brandRow = (b) => ({ brand: { id: b.brand.id, slug: b.brand.id, name: b.brand.name, domain: b.brand.domain || '' }, snapshot: b.snapshot || null });
+  const brandRow = (b) => ({ brand: { id: b.brand.id, slug: b.brand.id, name: b.brand.name, domain: b.brand.domain || '' }, snapshot: b.snapshot ? derive(b.snapshot) : null });
+  // SCHEMA.md: `traffic` and `search` may be written directly; if not, they are derived here from the
+  // sections the scripts write today (`analytics` from ga4.mjs, `bing` beside `gsc`). Nothing is invented.
+  function derive(sn) {
+    const out = { ...sn };
+    const an = sn.analytics;
+    if (!sn.traffic && isOk(an)) {
+      const daily = (Array.isArray(an.daily) ? an.daily : []).map((d) => ({ date: d.date, sessions: d.sessions, pageviews: d.pageviews ?? null }));
+      out.traffic = { status: 'ok', days: an.days || daily.length, source: an.source, sessions: an.total && typeof an.total === 'object' ? an.total.sessions : an.total, pageviews: null, prev: null, daily, topPages: [], referrers: [], devices: [], aiReferrals: null, signups: null };
+    }
+    const g = sn.gsc, bg = sn.bing;
+    if (!sn.search && (isOk(g) || isOk(bg))) {
+      const engines = [isOk(g) ? 'gsc' : null, isOk(bg) ? 'bing' : null].filter(Boolean);
+      const days = new Map();
+      for (const e of engines) for (const d of (Array.isArray(sn[e].daily) ? sn[e].daily : [])) {
+        const row = days.get(d.date) || { date: d.date, gscClicks: null, gscImpressions: null, bingClicks: null, bingImpressions: null };
+        row[e + 'Clicks'] = d.clicks; row[e + 'Impressions'] = d.impressions; days.set(d.date, row);
+      }
+      const tot = (x) => ({ clicks: x.clicks, impressions: x.impressions });
+      out.search = { status: 'ok', engines, days: sn.gsc && sn.gsc.days || 28, daily: [...days.values()].sort((a, z) => String(a.date).localeCompare(String(z.date))),
+        totals28: Object.fromEntries(engines.map((e) => [e, tot(sn[e])])), prev28: Object.fromEntries(engines.map((e) => [e, sn[e].prev ? tot(sn[e].prev) : null])),
+        bingQueries: isOk(bg) && Array.isArray(bg.topQueries) ? bg.topQueries : [], note: 'Search Console and Bing Webmaster Tools.' };
+    }
+    return out;
+  }
   function hubTotals(rows) {
-    const t = { gscClicks: 0, gscClicksPrev: 0, gscImpressions: 0, aiReads: 0, aiReadsPrev: 0, keywordsTop10: 0, keywordsTotal: 0, pages: 0, aiNamed: 0, aiAnswers: 0 };
+    const t = { visits: 0, visitsCmp: 0, visitsPrev: 0, bingClicks: 0, bingClicksPrev: 0, gscClicks: 0, gscClicksPrev: 0, gscImpressions: 0, aiReads: 0, aiReadsPrev: 0, keywordsTop10: 0, keywordsTotal: 0, pages: 0, aiNamed: 0, aiAnswers: 0 };
     for (const { snapshot: s } of rows) {
       if (!s) continue;
+      if (isOk(s.traffic)) { t.visits += s.traffic.sessions || 0; if (s.traffic.prev && s.traffic.last30) { t.visitsCmp += s.traffic.last30.sessions || 0; t.visitsPrev += s.traffic.prev.sessions || 0; } }
+      if (isOk(s.search) && s.search.totals28 && s.search.totals28.bing) { t.bingClicks += s.search.totals28.bing.clicks || 0; t.bingClicksPrev += (s.search.prev28 && s.search.prev28.bing && s.search.prev28.bing.clicks) || 0; }
       if (isOk(s.gsc)) { t.gscClicks += s.gsc.clicks || 0; t.gscClicksPrev += (s.gsc.prev && s.gsc.prev.clicks) || 0; t.gscImpressions += s.gsc.impressions || 0; }
       if (isOk(s.crawlers)) { t.aiReads += s.crawlers.total || 0; t.aiReadsPrev += s.crawlers.prevTotal || 0; }
       if (isOk(s.keywords)) { t.keywordsTop10 += s.keywords.top10 || 0; t.keywordsTotal += s.keywords.total || 0; }
@@ -138,8 +166,8 @@
 
   // ── ROUTES ────────────────────────────────────────────────────────────────────────────────────
   const NAV = [
-    ['Insights', [['overview', 'Overview', 'home'], ['ai', 'AI visibility', 'spark'], ['seo', 'SEO & keywords', 'search'], ['crawlers', 'AI crawler visits', 'bot']]],
-    ['Content', [['opps', 'Page opportunities', 'bulb'], ['pages', 'Published pages', 'doc']]],
+    ['Insights', [['overview', 'Overview', 'home'], ['traffic', 'Website traffic', 'globe'], ['ai', 'AI visibility', 'spark'], ['seo', 'SEO & keywords', 'search'], ['crawlers', 'AI crawler visits', 'bot']]],
+    ['Content', [['opps', 'Page opportunities', 'bulb'], ['site', 'Website check', 'shield'], ['pages', 'Published pages', 'doc']]],
     ['Reporting', [['reports', 'Reports', 'report']]],
   ];
   const TITLES = Object.fromEntries(NAV.flatMap((g) => g[1]).map((i) => [i[0], i[1]]));
@@ -217,7 +245,7 @@
     h('span', { class: 'meter', 'aria-hidden': 'true', style: { '--_v': (max > 0 ? Math.round((v / max) * 100) : 0) + '%' } }, h('i')), h('span', null, label));
 
   // ── HONEST STATES (docs/API.md: never numbers unless status is "ok") ──────────────────────────
-  const SOURCE = { gsc: 'Google Search Console', crawlers: 'AI crawler tracking', pages: 'The sitemap', keywords: 'Keyword rank tracking', ai: 'AI answer checks' };
+  const SOURCE = { traffic: 'Site analytics', search: 'Search engine tracking', site: 'The website check', gsc: 'Google Search Console', crawlers: 'AI crawler tracking', pages: 'The sitemap', keywords: 'Keyword rank tracking', ai: 'AI answer checks' };
   const stateTitle = (sec) => (sec && sec.status === 'error' ? 'Could not update' : 'Not connected yet');
   function stateText(sec, key) {
     if (sec && sec.status === 'error') return str(sec.message) || 'The last data pull failed.';
@@ -269,6 +297,9 @@
   const kpiReads = (c) => kpi({ label: `AI crawler reads, ${daysOf(c, 30)} days`, icon: 'bot', hue: '4', sec: c, value: fmt(c && c.total),
     meta: ok(c) ? deltaNode(c.total, c.prevTotal, `on previous ${daysOf(c, 30)} days`) : null,
     spark: ok(c) ? sparkline(arr(c.daily).map((d) => d.reads)) : null });
+  const kpiVisits = (t) => kpi({ label: `Visits, ${daysOf(t, 30)} days`, icon: 'globe', hue: '2', sec: t, value: fmt(t && t.sessions),
+    meta: ok(t) ? (t.prev && t.last30 ? deltaNode(t.last30.sessions, t.prev.sessions, `on previous ${daysOf(t, 30)} days`) : muted(`${fmt(t.pageviews)} page views`)) : null,
+    spark: ok(t) ? sparkline(arr(t.daily).slice(-30).map((d) => d.sessions)) : null });
   const kpiTop10 = (k) => kpi({ label: 'Keywords in top 10', icon: 'search', hue: '1', sec: k, value: fmt(k && k.top10),
     unit: ok(k) && isNum(k.total) ? `of ${fmt(k.total)} ranked` : null, meta: ok(k) && isNum(k.top3) ? muted(`${fmt(k.top3)} in the top 3`) : null });
   const kpiPages = (p) => kpi({ label: 'Pages in sitemap', icon: 'doc', hue: '7', sec: p, value: fmt(p && p.total),
@@ -342,6 +373,60 @@
     }, '', 'sparkbox');
     box.removeAttribute('role'); box.removeAttribute('aria-label'); box.setAttribute('aria-hidden', 'true');
     return box;
+  }
+  /** Several series on ONE axis (same unit), e.g. Google vs Bing clicks. series: [{ name, color, values }] aligned to
+   *  labels; a null value is a day that series has not reported (gap, not zero). Legend above; ≤4 series also get an
+   *  end label; one hover target per day lists every series. */
+  function multiChart(labels, series, { unit, height = 220, label }) {
+    const all = series.flatMap((x) => x.values.filter(isNum));
+    if (!all.length) return note('No daily figures for this period yet.');
+    const legend = h('ul', { class: 'legend' }, series.map((x) => {
+      const tot = x.values.filter(isNum).reduce((a, v) => a + v, 0);
+      return h('li', null, h('i', { style: { '--_c': x.color } }), x.name, h('b', null, fmt(tot)));
+    }));
+    const aria = `${label}. ${series.map((x) => `${x.name} total ${fmt(x.values.filter(isNum).reduce((a, v) => a + v, 0))} ${unit}`).join('; ')}.`;
+    const box = chartBox(height, (W, H) => {
+      const tk = ticks(Math.max(...all)), top = tk[tk.length - 1], n = labels.length;
+      const endLab = series.length <= 4 && W >= 420;
+      const pad = { l: fmt(top).length * 7 + 14, r: endLab ? 62 : 10, t: 10, b: 24 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const slot = pw / n, x = (i) => pad.l + slot * i + slot / 2, y = (v) => pad.t + ph - (v / top) * ph;
+      const out = [];
+      for (const v of tk) out.push(s('line', { class: 'gridline', x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v) }), s('text', { x: pad.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, fmt(v)));
+      const every = Math.max(1, Math.ceil(64 / slot));
+      labels.forEach((l, i) => { if ((n - 1 - i) % every === 0) out.push(s('text', { x: x(i), y: H - 6, 'text-anchor': i === n - 1 ? 'end' : 'middle', dx: i === n - 1 ? slot / 2 : 0 }, l)); });
+      const ends = [];
+      for (const ser of series) {
+        let d = '', pen = false, lastI = -1;
+        ser.values.forEach((v, i) => { if (!isNum(v)) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; pen = true; lastI = i; });
+        out.push(s('path', { class: 'line', d, style: { '--_c': ser.color } }));
+        if (endLab && lastI >= 0) ends.push({ ser, i: lastI, y: y(ser.values[lastI]) });
+      }
+      // end labels: nudge apart so two lines ending close together stay readable
+      ends.sort((a, z) => a.y - z.y);
+      for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 13) ends[k].y = ends[k - 1].y + 13;
+      for (const e of ends) out.push(s('circle', { class: 'enddot', cx: x(e.i), cy: y(e.ser.values[e.i]), r: 3, style: { '--_c': e.ser.color } }),
+        s('text', { x: W - pad.r + 8, y: e.y + 4 }, e.ser.name));
+      labels.forEach((l, i) => {
+        const pt = s('g', { class: 'pt' });
+        pt.append(s('line', { class: 'rule', x1: x(i), x2: x(i), y1: pad.t, y2: y(0) }));
+        for (const ser of series) if (isNum(ser.values[i])) pt.append(s('circle', { class: 'dot', cx: x(i), cy: y(ser.values[i]), r: 4, style: { '--_c': ser.color } }));
+        pt.append(s('rect', { class: 'hit', x: pad.l + slot * i, y: pad.t, width: slot, height: ph, 'data-tip-title': l,
+          'data-tip': series.map((ser) => `${ser.name} ${isNum(ser.values[i]) ? fmt(ser.values[i]) : 'not reported yet'}`).join(' · ') + ` ${unit}` }));
+        out.push(pt);
+      });
+      return out;
+    }, aria);
+    return [legend, box];
+  }
+  /** Horizontal share bars for a short ranked list (top pages, referrers). rows: [{ name, value, mono }] */
+  function rankList(rows, { unit, empty }) {
+    const rs = rows.filter((r) => r && isNum(r.value) && str(r.name));
+    if (!rs.length) return note(empty);
+    const max = Math.max(...rs.map((r) => r.value), 1);
+    return h('ol', { class: 'ranklist' }, rs.map((r) => h('li', { 'data-tip-title': r.name, 'data-tip': `${fmt(r.value)} ${unit}` },
+      h('span', { class: 'ranklist__name' + (r.mono ? ' mono' : '') }, r.name), h('span', { class: 'ranklist__val' }, fmt(r.value)),
+      h('span', { class: 'ranklist__bar', style: { '--_v': (r.value / max * 100).toFixed(1) + '%' } }))));
   }
   const dailyPoints = (list, field) => arr(list).map((d) => ({ label: fmtDay(d.date) || str(d.date), value: d[field] }));
 
@@ -532,10 +617,13 @@
       const g = sn.gsc, c = sn.crawlers;
       return [
         phead('Overview', brandSub(b), asOfBadge(sn.asOf)),
-        grid('g4', kpiClicks(g), kpiReads(c), kpiTop10(sn.keywords), kpiPages(sn.pages)),
+        grid('g4', kpiVisits(sn.traffic), kpiClicks(g), kpiReads(c), kpiTop10(sn.keywords)),
         grid('g21',
-          gated(g, 'gsc', 'Google clicks per day', () => seriesChart(dailyPoints(g.daily, 'clicks'), { unit: 'clicks', label: 'Google clicks per day' }),
-            { sub: `Search Console, last ${daysOf(g, 28)} days`, acts: h('a', { class: 'ds-text-link', href: hrefBrand(b.id, 'seo') }, 'See SEO & keywords') }),
+          ok(sn.traffic)
+            ? panel('Visits per day', seriesChart(dailyPoints(arr(sn.traffic.daily).slice(-30), 'sessions'), { unit: 'visits', label: 'Visits per day' }),
+              { sub: 'Our own analytics, last 30 days', acts: h('a', { class: 'ds-text-link', href: hrefBrand(b.id, 'traffic') }, 'See website traffic') })
+            : gated(g, 'gsc', 'Google clicks per day', () => seriesChart(dailyPoints(g.daily, 'clicks'), { unit: 'clicks', label: 'Google clicks per day' }),
+              { sub: `Search Console, last ${daysOf(g, 28)} days`, acts: h('a', { class: 'ds-text-link', href: hrefBrand(b.id, 'seo') }, 'See SEO & keywords') }),
           gated(c, 'crawlers', 'AI crawler reads by tier', () => [
             h('div', { class: 'hero-num' }, fmt(c.total), h('small', null, `page reads, ${daysOf(c, 30)} days`)),
             tierMix(c.byTier), link(hrefBrand(b.id, 'crawlers'), 'See crawler visits')])),
@@ -590,6 +678,7 @@
         grid('g2',
           gated(g, 'gsc', 'Clicks per day', () => seriesChart(dailyPoints(g.daily, 'clicks'), { unit: 'clicks', label: 'Google clicks per day' }), { sub: `Search Console, last ${days} days` }),
           gated(g, 'gsc', 'Impressions per day', () => seriesChart(dailyPoints(g.daily, 'impressions'), { unit: 'impressions', label: 'Google impressions per day', color: 'var(--viz-1)' }), { sub: `Search Console, last ${days} days` })),
+        searchEngines(sn.search),
         grid('g2',
           gated(g, 'gsc', 'Top queries', () => emptyRows(g.topQueries, 'No queries recorded in this period.') || queriesTable(g, 25), { sub: `Last ${days} days`, flush: arr(g && g.topQueries).length > 0 }),
           gated(g, 'gsc', 'Top pages', () => emptyRows(g.topPages, 'No pages recorded in this period.') || table(['Page', '#Clicks', '#Impressions'],
@@ -659,6 +748,92 @@
         url ? fact('Page to improve', extLink(url.href, pathOf(url.href), 'ds-text-link mono')) : null));
   }
   const oppsNote = () => h('p', { class: 'note oppsnote' }, ic('spark'), h('span', null, OPPS_NOTE));
+  // ── GOOGLE vs BING (snapshot.search, docs/API.md) ─────────────────────────────────────────────
+  const ENG = { gsc: ['Google', 'var(--viz-1)'], bing: ['Bing', 'var(--viz-3)'] };
+  function searchEngines(se) {
+    if (!ok(se)) return panel('Google and Bing compared', stateNode(se, 'search'));
+    const engines = arr(se.engines).filter((e) => ENG[e]);
+    const daily = arr(se.daily), labels = daily.map((d) => fmtDay(d.date) || str(d.date));
+    const ser = (field) => engines.map((e) => ({ name: ENG[e][0], color: ENG[e][1], values: daily.map((d) => (isNum(d[e + field]) ? d[e + field] : null)) }));
+    const t = se.totals28 || {}, p = se.prev28 || {};
+    // Google's own tiles sit above (Search Console API); here only Bing gets tiles, so the page never shows two Google totals
+    const bt = t.bing, bp = p.bing;
+    const tiles = engines.includes('bing') ? grid('g2',
+      kpi({ label: 'Bing clicks, 28 days', icon: 'click', hue: '3', sec: true, value: fmt(bt && bt.clicks), meta: bt && bp ? deltaNode(bt.clicks, bp.clicks, 'on previous 28 days') : muted('No earlier period yet') }),
+      kpi({ label: 'Bing impressions, 28 days', icon: 'eye', hue: '3', sec: true, value: fmt(bt && bt.impressions), meta: bt && bp ? deltaNode(bt.impressions, bp.impressions, 'on previous 28 days') : muted('No earlier period yet') })) : null;
+    const bq = arr(se.bingQueries);
+    return [
+      tiles,
+      grid('g2',
+        panel('Clicks per day, Google and Bing', multiChart(labels, ser('Clicks'), { unit: 'clicks', label: 'Clicks per day from Google and Bing' }), { sub: str(se.note) || `Last ${daysOf(se, 90)} days` }),
+        panel('Impressions per day, Google and Bing', multiChart(labels, ser('Impressions'), { unit: 'impressions', label: 'Impressions per day from Google and Bing' }), { sub: `How often you appeared in results, last ${daysOf(se, 90)} days` })),
+      engines.includes('bing') ? panel('Top Bing queries', emptyRows(bq, 'Bing has not shown you for any query in the last 28 days.') || table(['Query', '#Clicks', '#Impressions', '#Avg position'],
+        bq.map((q) => [primary(str(q.query)), fmt(q.clicks), fmt(q.impressions), isNum(q.position) ? fmtDec(q.position) : '']), { minw: 400 }),
+        { sub: 'Bing Webmaster Tools, last 28 days', flush: bq.length > 0 }) : null,
+    ];
+  }
+
+  V.traffic = (b, sn) => {
+    const t = sn.traffic, days = daysOf(t, 30);
+    const head = phead('Website traffic', 'People visiting your site, from our own cookie-free analytics.', asOfBadge(sn.asOf));
+    if (!ok(t)) return [head, panel('Website traffic', stateNode(t, 'traffic'))];
+    const daily = arr(t.daily), labels = daily.map((d) => fmtDay(d.date) || str(d.date));
+    const ai = t.aiReferrals;
+    const devTotal = arr(t.devices).reduce((a, d) => a + (isNum(d.pageviews) ? d.pageviews : 0), 0);
+    const DEV = ['var(--viz-1)', 'var(--viz-3)', 'var(--viz-4)', 'var(--viz-2)'];
+    return [
+      head,
+      grid('g4',
+        kpiVisits(t),
+        kpi({ label: `Page views, ${days} days`, icon: 'doc', hue: '1', sec: isNum(t.pageviews) ? t : { status: 'not_connected' }, value: fmt(t.pageviews), meta: t.prev && t.last30 ? deltaNode(t.last30.pageviews, t.prev.pageviews, `on previous ${days} days`) : muted('No earlier period yet') }),
+        kpi({ label: 'Visits from AI assistants', icon: 'spark', hue: '4', sec: true, value: ai ? fmt(ai.total) : '', unit: ai ? `in ${days} days` : null,
+          meta: ai ? muted(arr(ai.byAssistant).slice(0, 3).map((x) => `${x.assistant} ${fmt(x.visits)}`).join(' · ') || 'None yet') : muted('This site does not record them yet') }),
+        kpi({ label: 'Sign-ups', icon: 'check', hue: '3', sec: true, value: isNum(t.signups) ? fmt(t.signups) : '', unit: isNum(t.signups) ? `in ${days} days` : null,
+          meta: muted(isNum(t.signups) ? 'Real accounts created' : 'This site does not report sign-ups') })),
+      panel('Visits and page views per day', multiChart(labels, [
+        { name: 'Page views', color: 'var(--viz-1)', values: daily.map((d) => d.pageviews) },
+        { name: 'Visits', color: 'var(--viz-accent)', values: daily.map((d) => d.sessions) }].filter((x) => x.values.some(isNum)), { unit: '', label: 'Visits and page views per day', height: 240 }),
+        { sub: `Last ${fmt(daily.length)} days` }),
+      grid('g21',
+        panel('Most-viewed pages', rankList(arr(t.topPages).map((p) => ({ name: str(p.path), value: p.pageviews, mono: true })), { unit: 'page views', empty: 'No page views in this period.' }), { sub: `Last ${days} days` }),
+        panel('Where visitors came from', rankList(arr(t.referrers).map((r) => ({ name: str(r.referrer), value: r.pageviews })), { unit: 'page views', empty: 'No referrers recorded. Most visits came direct.' }), { sub: `Other sites that sent visitors, last ${days} days` })),
+      grid('g2',
+        panel('AI assistants that sent visitors', ai ? rankList(arr(ai.byAssistant).map((x) => ({ name: str(x.assistant), value: x.visits })), { unit: 'visits', empty: 'No visits from AI assistants in this period yet.' }) : note('This site does not record AI-assistant visits yet.'),
+          { sub: 'Someone clicked through from an assistant\'s answer' }),
+        panel('Devices', devTotal ? [
+          h('div', { class: 'mix', role: 'img', 'aria-label': arr(t.devices).map((d) => `${str(d.device)} ${fmt(d.pageviews)}`).join(', ') },
+            arr(t.devices).filter((d) => d.pageviews > 0).slice(0, 4).map((d, i) => h('span', { style: { '--_v': d.pageviews, '--_c': DEV[i] }, 'data-tip-title': str(d.device), 'data-tip': `${fmt(d.pageviews)} page views · ${PCT0.format(d.pageviews / devTotal)}` }))),
+          h('ul', { class: 'legend' }, arr(t.devices).filter((d) => d.pageviews > 0).slice(0, 4).map((d, i) => h('li', null, h('i', { style: { '--_c': DEV[i] } }), str(d.device), h('b', null, PCT0.format(d.pageviews / devTotal)))))]
+          : note('No device data in this period.'), { sub: `Share of page views, last ${days} days` })),
+    ];
+  };
+
+  V.site = (b, sn) => {
+    const st = sn.site;
+    const head = phead('Website check', 'Can search engines and AI assistants read your site? Checked weekly.', [ok(st) ? asOfBadge(st.asOf, 'Checked') : null]);
+    if (!ok(st)) return [head, panel('Website check', stateNode(st, 'site'))];
+    const sm = st.summary || {};
+    const TONE = { pass: ['Pass', 'success'], warn: ['Worth fixing', 'warning'], fail: ['Fix this', 'danger'] };
+    const order = { fail: 0, warn: 1, pass: 2 };
+    const checks = arr(st.checks).filter((c) => c && TONE[c.status]).sort((a, z) => order[a.status] - order[z.status]);
+    const BOT = { browser: 'A normal browser', google: 'Googlebot', chatgpt: 'ChatGPT', claude: 'Claude', perplexity: 'Perplexity' };
+    const cr = st.crawlers && typeof st.crawlers === 'object' ? Object.entries(st.crawlers) : [];
+    return [
+      head,
+      grid('g4',
+        kpi({ label: 'Score', icon: 'shield', hue: '3', sec: true, value: fmt(st.score), unit: '/ 100', meta: muted(st.pagesChecked ? `${fmt(st.pagesChecked)} pages checked` : str(st.domain)) }),
+        kpi({ label: 'Passed', icon: 'check', hue: '3', sec: true, value: fmt(sm.pass) }),
+        kpi({ label: 'Worth fixing', icon: 'warn', hue: '4', sec: true, value: fmt(sm.warn) }),
+        kpi({ label: 'Fix this', icon: 'warn', hue: '2', sec: true, value: fmt(sm.fail) })),
+      grid('g21',
+        panel('What we checked', emptyRows(checks, 'No checks recorded.') || table(['Check', 'Result', 'What we found'],
+          checks.map((c) => [primary(str(c.name)), badge(TONE[c.status][0], TONE[c.status][1]), [h('span', null, str(c.detail)), c.status !== 'pass' && str(c.fix) ? h('span', { class: 'cellsub' }, 'Fix: ' + str(c.fix)) : null]]), { minw: 560 }),
+          { flush: checks.length > 0 }),
+        panel('Who can open the home page', cr.length ? table(['Visitor', 'Answer'], cr.map(([k, code]) => [primary(BOT[k] || k), code === 200 ? badge('Opens (200)', 'success') : badge(`Blocked or failed (${str(code)})`, 'danger')]), { minw: 260 }) : note('Not recorded on this check.'),
+          { sub: 'The same page fetched as each of these', flush: cr.length > 0 })),
+    ];
+  };
+
   V.opps = (b, sn) => {
     const ins = insOf(sn), list = oppPages(ins);
     const head = phead('Page opportunities', 'Pages worth writing or improving, picked from your own search data.', ins ? asOfBadge(ins.asOf, 'Updated') : null);
@@ -790,28 +965,29 @@
     return [
       phead('All brands', `${str(org.name)} · ${m} ${m === 1 ? 'brand' : 'brands'}`, asOfBadge(latest)),
       grid('g3',
+        total({ label: 'Visits, 30 days', icon: 'globe', hue: '2', key: 'traffic', value: fmt(t.visits), delta: deltaNode(t.visitsCmp, t.visitsPrev, 'on previous 30 days') }),
         total({ label: 'Google clicks, 28 days', icon: 'click', hue: '3', key: 'gsc', value: fmt(t.gscClicks), delta: deltaNode(t.gscClicks, t.gscClicksPrev, 'on previous 28 days') }),
-        total({ label: 'Google impressions, 28 days', icon: 'eye', hue: '1', key: 'gsc', value: fmt(t.gscImpressions) }),
+        total({ label: 'Bing clicks, 28 days', icon: 'click', hue: '1', key: 'search', value: fmt(t.bingClicks), delta: deltaNode(t.bingClicks, t.bingClicksPrev, 'on previous 28 days') }),
         total({ label: 'AI crawler reads, 30 days', icon: 'bot', hue: '4', key: 'crawlers', value: fmt(t.aiReads), delta: deltaNode(t.aiReads, t.aiReadsPrev, 'on previous 30 days') }),
         total({ label: 'Keywords in top 10', icon: 'search', hue: '1', key: 'keywords', value: fmt(t.keywordsTop10), unit: isNum(t.keywordsTotal) ? `of ${fmt(t.keywordsTotal)} ranked` : null }),
-        total({ label: 'Pages in sitemaps', icon: 'doc', hue: '7', key: 'pages', value: fmt(t.pages) }),
         total({ label: 'AI answers naming you', icon: 'spark', key: 'ai', value: fmt(t.aiNamed), unit: `/ ${fmt(t.aiAnswers)}` })),
-      panel('Brand by brand', m ? table(['Brand', '#Google clicks', '#vs previous', '#AI crawler reads', '#Top-10 keywords', '#Pages', '#AI named', '#Data as of'],
+      panel('Brand by brand', m ? table(['Brand', '#Visits', '#Google clicks', '#vs previous', '#Bing clicks', '#AI crawler reads', '#Top-10 keywords', '#AI named', '#Data as of'],
         rows.map((r, i) => {
           const sn = r.snapshot, b = r.brand;
           return [
             h('span', { class: 'brandcell' }, avatar(b.name, hueOf(i), 'square'), h('span', null, h('a', { href: hrefBrand(b.id) }, str(b.name)), h('small', null, str(b.domain)))),
+            val(sn, 'traffic', (x) => fmt(x.sessions)),
             val(sn, 'gsc', (g) => fmt(g.clicks)),
             sn && ok(sn.gsc) ? dPct(sn.gsc.clicks, sn.gsc.prev && sn.gsc.prev.clicks) : '',
+            val(sn, 'search', (x) => (x.totals28 && x.totals28.bing ? fmt(x.totals28.bing.clicks) : muted('n/a'))),
             val(sn, 'crawlers', (c) => fmt(c.total)),
             val(sn, 'keywords', (k) => fmt(k.top10)),
-            val(sn, 'pages', (p) => fmt(p.total)),
             val(sn, 'ai', (a) => `${fmt(a.named)} / ${fmt(a.answers)}`),
             sn && fmtAsOf(sn.asOf) ? h('span', { class: 'nw muted' }, fmtAsOf(sn.asOf)) : '',
           ];
-        }), { minw: 860, rowAttrs: (i) => ({ class: 'ds-data-table__row rowlink', 'data-href': hrefBrand(rows[i].brand.id) }) })
+        }), { minw: 940, rowAttrs: (i) => ({ class: 'ds-data-table__row rowlink', 'data-href': hrefBrand(rows[i].brand.id) }) })
         : note('This organisation has no brands yet.'),
-        { sub: 'Select a brand to open it. Google clicks cover 28 days, AI crawler reads 30 days.', flush: m > 0 }),
+        { sub: 'Select a brand to open it. Visits and AI crawler reads cover 30 days, Google and Bing clicks 28 days.', flush: m > 0 }),
     ];
   }
 
