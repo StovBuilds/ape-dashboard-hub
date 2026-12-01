@@ -5670,3 +5670,20 @@ button.client[aria-expanded="true"] .client__chev { transform: rotate(180deg); }
 .ranklist__val { font-variant-numeric: tabular-nums; color: var(--ds-ink-2); font-size: var(--ds-text-sm); }
 .ranklist__bar { grid-column: 1 / -1; block-size: 6px; border-radius: var(--ds-radius-pill); background: var(--ds-rule-soft); position: relative; overflow: hidden; }
 .ranklist__bar::before { content: ''; position: absolute; inset: 0 auto 0 0; inline-size: var(--_v); border-radius: inherit; background: var(--viz-accent); }
+
+/* ── quick wins ── */
+.wins { list-style: none; margin: 0; padding: 0; display: grid; }
+.win { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ds-space-3); padding-block: var(--ds-space-3); border-block-start: 1px solid var(--ds-rule-soft); }
+.win:first-child { border-block-start: 0; padding-block-start: 0; }
+.win__n { font-variant-numeric: tabular-nums; color: var(--ds-ink-muted); font-size: var(--ds-text-sm); padding-block-start: 2px; }
+.win__body { grid-column: span 1; min-width: 0; display: grid; gap: 4px; }
+.win:not(:has(.win__n)) .win__body { grid-column: 1 / -1; }
+.win__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); }
+.win__q { font-weight: 600; color: var(--ds-ink); overflow-wrap: anywhere; }
+.win__pot { margin-inline-start: auto; font-size: var(--ds-text-sm); color: var(--ds-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.win__facts { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-ink-muted); overflow-wrap: anywhere; }
+.win__act { margin: 0; display: flex; gap: var(--ds-space-1-5, 6px); align-items: flex-start; font-size: var(--ds-text-sm); color: var(--ds-ink-2); }
+.win__act .ico { inline-size: 14px; block-size: 14px; flex: none; margin-block-start: 3px; color: var(--viz-accent); }
+.wins__more { margin-block-start: var(--ds-space-2); }
+.wins__more summary { cursor: pointer; font-size: var(--ds-text-sm); color: var(--ds-accent, var(--viz-accent)); padding-block: var(--ds-space-2); }
+.wins__more summary:focus-visible { outline: 2px solid var(--ds-focus-ring, var(--viz-accent)); outline-offset: 2px; border-radius: 4px; }

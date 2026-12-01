@@ -10,6 +10,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { analyse, weekly } from "../scripts/lib/quickwins.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "data");
@@ -164,6 +165,31 @@ const bing = { status: "ok", asOf: AS_OF, property: "https://example-plumbing.te
   daily: bClicks.map((v, i) => ({ date: day("2026-11-02", i), clicks: v, impressions: Math.round(imps[i] * 0.08) })),
   topQueries: [["plumber fernley cross", 3, 64, 3.1], ["emergency plumber near me", 1, 40, 8.2]].map(([query, c, i, position]) => ({ query, clicks: c, impressions: i, position })) };
 
+// Quick wins (Dec 2026): invented searches run through the real analyser (scripts/lib/quickwins.mjs).
+const qwRows = [
+  ["boiler repair fernley cross", "/boiler-repair", 420, 4, 9.6], ["emergency plumber east fernley", "/emergency-plumber", 310, 2, 11.4],
+  ["combi boiler service cost", "/boiler-repair", 260, 0, 13.2], ["blocked drain fernley cross", "/drains", 180, 1, 5.2],
+  ["plumber fernley cross", "/", 520, 31, 2.1], ["example plumbing", "/", 140, 60, 1.0],
+  ["how much does a plumber charge per hour in fernley cross", "/prices", 95, 0, 7.8], ["why is my boiler losing pressure", "/blog/boiler-pressure", 210, 1, 14.1],
+  ["what to do if a pipe bursts at night", "/emergency-plumber", 120, 0, 18.4], ["can a plumber fix a radiator that is cold at the top", "/blog/cold-radiator", 70, 0, 9.1],
+  ["is a power flush worth it", "/blog/power-flush", 88, 0, 22.5], ["bathroom fitter fernley cross", "/bathrooms", 150, 0, 6.3],
+].map(([query, p, impressions, clicks, position]) => ({ query, page: "https://example-plumbing.test" + p, impressions, clicks, position }));
+const qa = analyse({ rows: qwRows, days: 90, brandRe: /example plumbing/i });
+let seed3 = 777;
+const rnd3 = () => ((seed3 = (seed3 * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+const qwDays = Array.from({ length: 238 }, (_, i) => ({ date: day("2026-04-06", i), b: Math.round(rnd3() * 2 + i / 120), n: Math.round(1 + i / 40 + rnd3() * 3), h: Math.round(3 + i / 25 + rnd3() * 4) }));
+const qwWeeks = weekly({
+  total: qwDays.map((d) => ({ date: d.date, clicks: d.b + d.n + d.h, impressions: (d.b + d.n + d.h) * 30 })),
+  branded: qwDays.map((d) => ({ date: d.date, clicks: d.b, impressions: d.b * 6 })),
+  nonBranded: qwDays.map((d) => ({ date: d.date, clicks: d.n, impressions: d.n * 34 })),
+}, "2026-11-30");
+const qwL4 = qwWeeks.slice(-4), qwSum = (k) => qwL4.reduce((t, w) => t + w[k], 0);
+const quickWins = { status: "ok", asOf: AS_OF, property: "sc-domain:example-plumbing.test", from: "2026-08-31", to: "2026-11-28", days: 90, weekOf: "2026-11-30",
+  counts: { striking: qa.striking.length, unanswered: qa.unanswered.length, questions: qa.questions.length, queries: qwRows.length },
+  top: qa.top, striking: qa.striking, unanswered: qa.unanswered, questions: qa.questions,
+  branded: { terms: ["example plumbing"], from: qwWeeks[0].week, weeks: qwWeeks, last4: { branded: qwSum("brandedClicks"), nonBranded: qwSum("nonBrandedClicks"), hidden: qwSum("hiddenClicks") } },
+  note: "Searches from the last 90 days of Search Console, branded searches left out. Potential is an estimate: extra clicks a month at a typical click rate." };
+
 const demo = {
   schema: 1,
   brand: { id: "example-plumbing", name: NAME, short: "Example Plumbing", domain: "example-plumbing.test", category: "Plumber", area: "Fernley Cross",
@@ -171,7 +197,7 @@ const demo = {
   snapshot: {
     asOf: AS_OF,
     reach: { status: "ok", asOf: AS_OF, source: "Google Maps top 20 at each point (demo data)", centre: "Fernley Cross", lat: CENTRE.lat, lng: CENTRE.lng, spacingKm: SPACING, points: 49, queries },
-    site, reviews, ai, gsc, bing, traffic, crawlers, pages, keywords,
+    site, reviews, ai, gsc, bing, traffic, crawlers, pages, keywords, quickWins,
   },
 };
 writeFileSync(join(OUT, "example-plumbing.json"), JSON.stringify(demo, null, 1) + "\n");

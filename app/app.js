@@ -49,6 +49,7 @@
     chev: [P('m6 9 6 6 6-6')],
     sun: [['circle', { cx: 12, cy: 12, r: 4 }], P('M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4')],
     moon: [P('M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z')],
+    bolt: [P('M13 3 5 14h6l-1 7 8-11h-6z')],
     globe: [['circle', { cx: 12, cy: 12, r: 8.5 }], P('M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5Z')],
     shield: [P('M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-2.5Z'), P('m9 12 2.2 2.2L15.5 10')],
   };
@@ -167,7 +168,7 @@
   // ── ROUTES ────────────────────────────────────────────────────────────────────────────────────
   const NAV = [
     ['Insights', [['overview', 'Overview', 'home'], ['traffic', 'Website traffic', 'globe'], ['ai', 'AI visibility', 'spark'], ['seo', 'SEO & keywords', 'search'], ['crawlers', 'AI crawler visits', 'bot']]],
-    ['Content', [['opps', 'Page opportunities', 'bulb'], ['site', 'Website check', 'shield'], ['pages', 'Published pages', 'doc']]],
+    ['Content', [['wins', 'Quick wins', 'bolt'], ['opps', 'Page opportunities', 'bulb'], ['site', 'Website check', 'shield'], ['pages', 'Published pages', 'doc']]],
     ['Reporting', [['reports', 'Reports', 'report']]],
   ];
   const TITLES = Object.fromEntries(NAV.flatMap((g) => g[1]).map((i) => [i[0], i[1]]));
@@ -245,7 +246,7 @@
     h('span', { class: 'meter', 'aria-hidden': 'true', style: { '--_v': (max > 0 ? Math.round((v / max) * 100) : 0) + '%' } }, h('i')), h('span', null, label));
 
   // ── HONEST STATES (docs/API.md: never numbers unless status is "ok") ──────────────────────────
-  const SOURCE = { traffic: 'Site analytics', search: 'Search engine tracking', site: 'The website check', gsc: 'Google Search Console', crawlers: 'AI crawler tracking', pages: 'The sitemap', keywords: 'Keyword rank tracking', ai: 'AI answer checks' };
+  const SOURCE = { quickWins: 'Search Console quick wins', traffic: 'Site analytics', search: 'Search engine tracking', site: 'The website check', gsc: 'Google Search Console', crawlers: 'AI crawler tracking', pages: 'The sitemap', keywords: 'Keyword rank tracking', ai: 'AI answer checks' };
   const stateTitle = (sec) => (sec && sec.status === 'error' ? 'Could not update' : 'Not connected yet');
   function stateText(sec, key) {
     if (sec && sec.status === 'error') return str(sec.message) || 'The last data pull failed.';
@@ -387,8 +388,8 @@
     const aria = `${label}. ${series.map((x) => `${x.name} total ${fmt(x.values.filter(isNum).reduce((a, v) => a + v, 0))} ${unit}`).join('; ')}.`;
     const box = chartBox(height, (W, H) => {
       const tk = ticks(Math.max(...all)), top = tk[tk.length - 1], n = labels.length;
-      const endLab = series.length <= 4 && W >= 420;
-      const pad = { l: fmt(top).length * 7 + 14, r: endLab ? 62 : 10, t: 10, b: 24 };
+      const endLab = series.length <= 4 && W >= 420 + Math.max(0, ...series.map((x) => x.name.length - 8)) * 6;
+      const pad = { l: fmt(top).length * 7 + 14, r: endLab ? Math.max(...series.map((x) => x.name.length)) * 6.2 + 14 : 10, t: 10, b: 24 };
       const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
       const slot = pw / n, x = (i) => pad.l + slot * i + slot / 2, y = (v) => pad.t + ph - (v / top) * ph;
       const out = [];
@@ -606,6 +607,7 @@
           aiCard,
           h('div', { class: 'hz-stack' }, siteCard, revCard)),
         h('p', { class: 'hz-foot' }, `${str(r.source) || 'Google Maps'}: ${fmt(arr(q.cells).length)} search points ${kmTxt(r.spacingKm)} km apart around ${str(r.centre) || 'your base'}. Backdrop photo is illustrative.`)),
+      winsDigest(b, sn.quickWins),
     ];
   }
 
@@ -618,6 +620,7 @@
       return [
         phead('Overview', brandSub(b), asOfBadge(sn.asOf)),
         grid('g4', kpiVisits(sn.traffic), kpiClicks(g), kpiReads(c), kpiTop10(sn.keywords)),
+        winsDigest(b, sn.quickWins),
         grid('g21',
           ok(sn.traffic)
             ? panel('Visits per day', seriesChart(dailyPoints(arr(sn.traffic.daily).slice(-30), 'sessions'), { unit: 'visits', label: 'Visits per day' }),
@@ -831,6 +834,67 @@
           { flush: checks.length > 0 }),
         panel('Who can open the home page', cr.length ? table(['Visitor', 'Answer'], cr.map(([k, code]) => [primary(BOT[k] || k), code === 200 ? badge('Opens (200)', 'success') : badge(`Blocked or failed (${str(code)})`, 'danger')]), { minw: 260 }) : note('Not recorded on this check.'),
           { sub: 'The same page fetched as each of these', flush: cr.length > 0 })),
+    ];
+  };
+
+  // ── QUICK WINS (SCHEMA.md `quickWins`): Search Console searches you nearly win ─────────────
+  const WIN_KIND = { striking: ['Almost page one', 'info'], unanswered: ['Seen, not clicked', 'warning'], question: ['Question', 'accent'] };
+  function winItem(x, i, { numbered, kind } = {}) {
+    const url = safeUrl(x.page);
+    const facts = [isNum(x.position) ? `Position ${fmtDec(x.position)}` : null, `${fmt(x.impressions)} ${x.impressions === 1 ? 'view' : 'views'}`, `${fmt(x.clicks)} ${x.clicks === 1 ? 'click' : 'clicks'}`,
+      x.otherPages > 0 ? `${fmt(x.otherPages)} other ${x.otherPages === 1 ? 'page' : 'pages'} also show` : null].filter(Boolean).join(' · ');
+    return h('li', { class: 'win' },
+      numbered ? h('span', { class: 'win__n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')) : null,
+      h('div', { class: 'win__body' },
+        h('div', { class: 'win__head' }, h('span', { class: 'win__q' }, str(x.query)), kind && WIN_KIND[x.kind] ? badge(WIN_KIND[x.kind][0], WIN_KIND[x.kind][1]) : null,
+          isNum(x.potential) && x.potential > 0 ? h('span', { class: 'win__pot', title: 'Estimate: extra clicks a month at a typical click rate' }, `+${fmt(x.potential)} ${x.potential === 1 ? 'click' : 'clicks'}/mo`) : null),
+        h('p', { class: 'win__facts' }, facts, url ? [' · ', extLink(url.href, pathOf(url.href), 'ds-text-link mono')] : null),
+        h('p', { class: 'win__act' }, ic('bolt'), h('span', null, str(x.action)))));
+  }
+  function winList(list, opts = {}) {
+    const rows = arr(list).filter((x) => x && str(x.query));
+    if (!rows.length) return note(opts.empty || 'Nothing here this week.');
+    const show = opts.show || rows.length;
+    const first = h('ol', { class: 'wins' }, rows.slice(0, show).map((x, i) => winItem(x, i, opts)));
+    if (rows.length <= show) return first;
+    return [first, h('details', { class: 'wins__more' }, h('summary', null, `Show ${fmt(rows.length - show)} more`),
+      h('ol', { class: 'wins', start: show + 1 }, rows.slice(show).map((x, i) => winItem(x, i + show, opts))))];
+  }
+  function winsDigest(b, q) {
+    if (!ok(q) || !arr(q.top).length) return null;
+    return panel('Quick wins this week', winList(q.top, { numbered: true, kind: true }),
+      { sub: `From Search Console, week of ${fmtDay(q.weekOf) || str(q.weekOf)}`, acts: h('a', { class: 'ds-text-link', href: hrefBrand(b.id, 'wins') }, 'See all quick wins') });
+  }
+
+  V.wins = (b, sn) => {
+    const q = sn.quickWins;
+    const head = phead('Quick wins', 'Searches you nearly win on Google, and the one thing to do about each.', [ok(q) && fmtDay(q.weekOf) ? badge(`Week of ${fmtDay(q.weekOf)}`, null, ic('cal')) : null, asOfBadge(sn.asOf)]);
+    if (!ok(q)) return [head, panel('Quick wins', stateNode(q, 'quickWins'))];
+    const br = q.branded, last4 = br && br.last4;
+    const known = last4 ? last4.branded + last4.nonBranded : 0;
+    const weeks = arr(br && br.weeks), labels = weeks.map((w) => fmtDay(w.week) || str(w.week));
+    const BR = [['Branded', 'var(--viz-accent)', 'branded'], ['Non-branded', 'var(--viz-1)', 'nonBranded'], ['Not shown by Google', 'var(--ds-rule-strong)', 'hidden']];
+    const ser = (unit) => BR.map(([name, color, k]) => ({ name, color, values: weeks.map((w) => w[k + unit]) }));
+    const c = q.counts || {};
+    return [
+      head,
+      grid('g4',
+        kpi({ label: 'Almost on page one', icon: 'search', hue: '1', sec: true, value: fmt(c.striking), meta: muted('Position 8 to 15') }),
+        kpi({ label: 'Seen but not clicked', icon: 'eye', hue: '4', sec: true, value: fmt(c.unanswered), meta: muted('Click rate well under the usual') }),
+        kpi({ label: 'Question searches', icon: 'bulb', hue: '3', sec: true, value: fmt(c.questions), meta: muted('Exactly as people typed them') }),
+        kpi({ label: 'Branded share of clicks', icon: 'click', hue: '2', sec: true, value: known ? PCT0.format(last4.branded / known) : '', unit: known ? 'last 4 weeks' : null,
+          meta: muted(last4 && (last4.hidden + known) ? `${PCT0.format(last4.hidden / (last4.hidden + known))} of clicks Google doesn't attribute to a search` : 'No attributed clicks yet') })),
+      panel("This week's top 5", winList(q.top, { numbered: true, kind: true, empty: 'No quick wins this week.' }), { sub: 'The most extra clicks on the table. Potential is an estimate at a typical click rate.' }),
+      grid('g2',
+        panel('Almost on page one', winList(q.striking, { show: 6, empty: 'No searches at position 8 to 15 with real views yet.' }), { sub: 'Average position 8 to 15 over 90 days, most seen first' }),
+        panel('Seen but not clicked', winList(q.unanswered, { show: 6, empty: 'Nothing here: where you show, people click about as often as usual.' }), { sub: 'You show near the top but few people click. The page probably does not answer the search.' })),
+      panel('Questions people ask', winList(q.questions, { show: 8, empty: 'No question searches yet.' }), { sub: 'Searches of eight words or more, or starting with how, what, why, can or is, exactly as typed' }),
+      br && weeks.length ? grid('g2',
+        panel('Clicks per week: branded and not', multiChart(labels, ser('Clicks'), { unit: 'clicks', label: 'Branded, non-branded and unattributed clicks per week' }),
+          { sub: `Branded means the search contained ${arr(br.terms).map((t) => `"${str(t)}"`).join(', ')}. Google keeps many searches private; those show as "Not shown by Google".` }),
+        panel('Views per week: branded and not', multiChart(labels, ser('Impressions'), { unit: 'views', label: 'Branded, non-branded and unattributed impressions per week' }),
+          { sub: `Weekly, since ${fmtDay(br.from) || str(br.from)}` })) : null,
+      note(str(q.note)),
     ];
   };
 

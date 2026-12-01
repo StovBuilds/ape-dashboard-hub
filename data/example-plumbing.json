@@ -3375,6 +3375,657 @@
      "url": "https://example-plumbing.test/"
     }
    ]
+  },
+  "quickWins": {
+   "status": "ok",
+   "asOf": "2026-11-30T07:00:00Z",
+   "property": "sc-domain:example-plumbing.test",
+   "from": "2026-08-31",
+   "to": "2026-11-28",
+   "days": 90,
+   "weekOf": "2026-11-30",
+   "counts": {
+    "striking": 6,
+    "unanswered": 4,
+    "questions": 5,
+    "queries": 12
+   },
+   "top": [
+    {
+     "kind": "striking",
+     "query": "boiler repair fernley cross",
+     "page": "https://example-plumbing.test/boiler-repair",
+     "otherPages": 0,
+     "clicks": 4,
+     "impressions": 420,
+     "ctr": 0.0095,
+     "position": 9.6,
+     "potential": 14,
+     "action": "Push /boiler-repair: link to it from your related pages with \"boiler repair fernley cross\" in the link text, and work \"boiler repair fernley cross\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "emergency plumber east fernley",
+     "page": "https://example-plumbing.test/emergency-plumber",
+     "otherPages": 0,
+     "clicks": 2,
+     "impressions": 310,
+     "ctr": 0.0065,
+     "position": 11.4,
+     "potential": 11,
+     "action": "Push /emergency-plumber: link to it from your related pages with \"emergency plumber east fernley\" in the link text, and work \"emergency plumber east fernley\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "combi boiler service cost",
+     "page": "https://example-plumbing.test/boiler-repair",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 260,
+     "ctr": 0,
+     "position": 13.2,
+     "potential": 10,
+     "action": "Push /boiler-repair: link to it from your related pages with \"combi boiler service cost\" in the link text, and work \"combi boiler service cost\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "why is my boiler losing pressure",
+     "page": "https://example-plumbing.test/blog/boiler-pressure",
+     "otherPages": 0,
+     "clicks": 1,
+     "impressions": 210,
+     "ctr": 0.0048,
+     "position": 14.1,
+     "potential": 7,
+     "action": "Push /blog/boiler-pressure: link to it from your related pages with \"why is my boiler losing pressure\" in the link text, and work \"why is my boiler losing pressure\" into its title."
+    },
+    {
+     "kind": "question",
+     "query": "what to do if a pipe bursts at night",
+     "page": "https://example-plumbing.test/emergency-plumber",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 120,
+     "ctr": 0,
+     "position": 18.4,
+     "potential": 4,
+     "action": "Add a section to /emergency-plumber with this question as its heading and a direct answer under it."
+    }
+   ],
+   "striking": [
+    {
+     "kind": "striking",
+     "query": "boiler repair fernley cross",
+     "page": "https://example-plumbing.test/boiler-repair",
+     "otherPages": 0,
+     "clicks": 4,
+     "impressions": 420,
+     "ctr": 0.0095,
+     "position": 9.6,
+     "potential": 14,
+     "action": "Push /boiler-repair: link to it from your related pages with \"boiler repair fernley cross\" in the link text, and work \"boiler repair fernley cross\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "emergency plumber east fernley",
+     "page": "https://example-plumbing.test/emergency-plumber",
+     "otherPages": 0,
+     "clicks": 2,
+     "impressions": 310,
+     "ctr": 0.0065,
+     "position": 11.4,
+     "potential": 11,
+     "action": "Push /emergency-plumber: link to it from your related pages with \"emergency plumber east fernley\" in the link text, and work \"emergency plumber east fernley\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "combi boiler service cost",
+     "page": "https://example-plumbing.test/boiler-repair",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 260,
+     "ctr": 0,
+     "position": 13.2,
+     "potential": 10,
+     "action": "Push /boiler-repair: link to it from your related pages with \"combi boiler service cost\" in the link text, and work \"combi boiler service cost\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "why is my boiler losing pressure",
+     "page": "https://example-plumbing.test/blog/boiler-pressure",
+     "otherPages": 0,
+     "clicks": 1,
+     "impressions": 210,
+     "ctr": 0.0048,
+     "position": 14.1,
+     "potential": 7,
+     "action": "Push /blog/boiler-pressure: link to it from your related pages with \"why is my boiler losing pressure\" in the link text, and work \"why is my boiler losing pressure\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "how much does a plumber charge per hour in fernley cross",
+     "page": "https://example-plumbing.test/prices",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 95,
+     "ctr": 0,
+     "position": 7.8,
+     "potential": 3,
+     "action": "Push /prices: link to it from your related pages with \"how much does a plumber charge per hour in fernley cross\" in the link text, and work \"how much does a plumber charge per hour in fernley cross\" into its title."
+    },
+    {
+     "kind": "striking",
+     "query": "can a plumber fix a radiator that is cold at the top",
+     "page": "https://example-plumbing.test/blog/cold-radiator",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 70,
+     "ctr": 0,
+     "position": 9.1,
+     "potential": 3,
+     "action": "Push /blog/cold-radiator: link to it from your related pages with \"can a plumber fix a radiator that is cold at the top\" in the link text, and work \"can a plumber fix a radiator that is cold at the top\" into its title."
+    }
+   ],
+   "unanswered": [
+    {
+     "kind": "unanswered",
+     "query": "blocked drain fernley cross",
+     "page": "https://example-plumbing.test/drains",
+     "otherPages": 0,
+     "clicks": 1,
+     "impressions": 180,
+     "ctr": 0.0056,
+     "position": 5.2,
+     "potential": 3,
+     "action": "Answer \"blocked drain fernley cross\" in the first lines of /drains, then make its title and description promise that answer."
+    },
+    {
+     "kind": "unanswered",
+     "query": "bathroom fitter fernley cross",
+     "page": "https://example-plumbing.test/bathrooms",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 150,
+     "ctr": 0,
+     "position": 6.3,
+     "potential": 2,
+     "action": "Answer \"bathroom fitter fernley cross\" in the first lines of /bathrooms, then make its title and description promise that answer."
+    },
+    {
+     "kind": "unanswered",
+     "query": "how much does a plumber charge per hour in fernley cross",
+     "page": "https://example-plumbing.test/prices",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 95,
+     "ctr": 0,
+     "position": 7.8,
+     "potential": 1,
+     "action": "Answer \"how much does a plumber charge per hour in fernley cross\" in the first lines of /prices, then make its title and description promise that answer."
+    },
+    {
+     "kind": "unanswered",
+     "query": "can a plumber fix a radiator that is cold at the top",
+     "page": "https://example-plumbing.test/blog/cold-radiator",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 70,
+     "ctr": 0,
+     "position": 9.1,
+     "potential": 1,
+     "action": "Answer \"can a plumber fix a radiator that is cold at the top\" in the first lines of /blog/cold-radiator, then make its title and description promise that answer."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "question",
+     "query": "why is my boiler losing pressure",
+     "page": "https://example-plumbing.test/blog/boiler-pressure",
+     "otherPages": 0,
+     "clicks": 1,
+     "impressions": 210,
+     "ctr": 0.0048,
+     "position": 14.1,
+     "potential": 7,
+     "action": "Add a section to /blog/boiler-pressure with this question as its heading and a direct answer under it."
+    },
+    {
+     "kind": "question",
+     "query": "what to do if a pipe bursts at night",
+     "page": "https://example-plumbing.test/emergency-plumber",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 120,
+     "ctr": 0,
+     "position": 18.4,
+     "potential": 4,
+     "action": "Add a section to /emergency-plumber with this question as its heading and a direct answer under it."
+    },
+    {
+     "kind": "question",
+     "query": "how much does a plumber charge per hour in fernley cross",
+     "page": "https://example-plumbing.test/prices",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 95,
+     "ctr": 0,
+     "position": 7.8,
+     "potential": 3,
+     "action": "Answer it word for word in the first lines of /prices."
+    },
+    {
+     "kind": "question",
+     "query": "is a power flush worth it",
+     "page": "https://example-plumbing.test/blog/power-flush",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 88,
+     "ctr": 0,
+     "position": 22.5,
+     "potential": 3,
+     "action": "Add a section to /blog/power-flush with this question as its heading and a direct answer under it."
+    },
+    {
+     "kind": "question",
+     "query": "can a plumber fix a radiator that is cold at the top",
+     "page": "https://example-plumbing.test/blog/cold-radiator",
+     "otherPages": 0,
+     "clicks": 0,
+     "impressions": 70,
+     "ctr": 0,
+     "position": 9.1,
+     "potential": 3,
+     "action": "Answer it word for word in the first lines of /blog/cold-radiator."
+    }
+   ],
+   "branded": {
+    "terms": [
+     "example plumbing"
+    ],
+    "from": "2026-04-06",
+    "weeks": [
+     {
+      "week": "2026-04-06",
+      "brandedClicks": 6,
+      "nonBrandedClicks": 18,
+      "totalClicks": 61,
+      "brandedImpressions": 36,
+      "nonBrandedImpressions": 612,
+      "totalImpressions": 1830,
+      "hiddenClicks": 37,
+      "hiddenImpressions": 1182
+     },
+     {
+      "week": "2026-04-13",
+      "brandedClicks": 8,
+      "nonBrandedClicks": 21,
+      "totalClicks": 71,
+      "brandedImpressions": 48,
+      "nonBrandedImpressions": 714,
+      "totalImpressions": 2130,
+      "hiddenClicks": 42,
+      "hiddenImpressions": 1368
+     },
+     {
+      "week": "2026-04-20",
+      "brandedClicks": 9,
+      "nonBrandedClicks": 19,
+      "totalClicks": 72,
+      "brandedImpressions": 54,
+      "nonBrandedImpressions": 646,
+      "totalImpressions": 2160,
+      "hiddenClicks": 44,
+      "hiddenImpressions": 1460
+     },
+     {
+      "week": "2026-04-27",
+      "brandedClicks": 7,
+      "nonBrandedClicks": 20,
+      "totalClicks": 65,
+      "brandedImpressions": 42,
+      "nonBrandedImpressions": 680,
+      "totalImpressions": 1950,
+      "hiddenClicks": 38,
+      "hiddenImpressions": 1228
+     },
+     {
+      "week": "2026-05-04",
+      "brandedClicks": 12,
+      "nonBrandedClicks": 23,
+      "totalClicks": 76,
+      "brandedImpressions": 72,
+      "nonBrandedImpressions": 782,
+      "totalImpressions": 2280,
+      "hiddenClicks": 41,
+      "hiddenImpressions": 1426
+     },
+     {
+      "week": "2026-05-11",
+      "brandedClicks": 10,
+      "nonBrandedClicks": 30,
+      "totalClicks": 83,
+      "brandedImpressions": 60,
+      "nonBrandedImpressions": 1020,
+      "totalImpressions": 2490,
+      "hiddenClicks": 43,
+      "hiddenImpressions": 1410
+     },
+     {
+      "week": "2026-05-18",
+      "brandedClicks": 12,
+      "nonBrandedClicks": 24,
+      "totalClicks": 78,
+      "brandedImpressions": 72,
+      "nonBrandedImpressions": 816,
+      "totalImpressions": 2340,
+      "hiddenClicks": 42,
+      "hiddenImpressions": 1452
+     },
+     {
+      "week": "2026-05-25",
+      "brandedClicks": 11,
+      "nonBrandedClicks": 25,
+      "totalClicks": 81,
+      "brandedImpressions": 66,
+      "nonBrandedImpressions": 850,
+      "totalImpressions": 2430,
+      "hiddenClicks": 45,
+      "hiddenImpressions": 1514
+     },
+     {
+      "week": "2026-06-01",
+      "brandedClicks": 11,
+      "nonBrandedClicks": 29,
+      "totalClicks": 88,
+      "brandedImpressions": 66,
+      "nonBrandedImpressions": 986,
+      "totalImpressions": 2640,
+      "hiddenClicks": 48,
+      "hiddenImpressions": 1588
+     },
+     {
+      "week": "2026-06-08",
+      "brandedClicks": 10,
+      "nonBrandedClicks": 28,
+      "totalClicks": 89,
+      "brandedImpressions": 60,
+      "nonBrandedImpressions": 952,
+      "totalImpressions": 2670,
+      "hiddenClicks": 51,
+      "hiddenImpressions": 1658
+     },
+     {
+      "week": "2026-06-15",
+      "brandedClicks": 11,
+      "nonBrandedClicks": 32,
+      "totalClicks": 99,
+      "brandedImpressions": 66,
+      "nonBrandedImpressions": 1088,
+      "totalImpressions": 2970,
+      "hiddenClicks": 56,
+      "hiddenImpressions": 1816
+     },
+     {
+      "week": "2026-06-22",
+      "brandedClicks": 10,
+      "nonBrandedClicks": 32,
+      "totalClicks": 99,
+      "brandedImpressions": 60,
+      "nonBrandedImpressions": 1088,
+      "totalImpressions": 2970,
+      "hiddenClicks": 57,
+      "hiddenImpressions": 1822
+     },
+     {
+      "week": "2026-06-29",
+      "brandedClicks": 9,
+      "nonBrandedClicks": 30,
+      "totalClicks": 98,
+      "brandedImpressions": 54,
+      "nonBrandedImpressions": 1020,
+      "totalImpressions": 2940,
+      "hiddenClicks": 59,
+      "hiddenImpressions": 1866
+     },
+     {
+      "week": "2026-07-06",
+      "brandedClicks": 15,
+      "nonBrandedClicks": 36,
+      "totalClicks": 110,
+      "brandedImpressions": 90,
+      "nonBrandedImpressions": 1224,
+      "totalImpressions": 3300,
+      "hiddenClicks": 59,
+      "hiddenImpressions": 1986
+     },
+     {
+      "week": "2026-07-13",
+      "brandedClicks": 13,
+      "nonBrandedClicks": 38,
+      "totalClicks": 112,
+      "brandedImpressions": 78,
+      "nonBrandedImpressions": 1292,
+      "totalImpressions": 3360,
+      "hiddenClicks": 61,
+      "hiddenImpressions": 1990
+     },
+     {
+      "week": "2026-07-20",
+      "brandedClicks": 10,
+      "nonBrandedClicks": 36,
+      "totalClicks": 117,
+      "brandedImpressions": 60,
+      "nonBrandedImpressions": 1224,
+      "totalImpressions": 3510,
+      "hiddenClicks": 71,
+      "hiddenImpressions": 2226
+     },
+     {
+      "week": "2026-07-27",
+      "brandedClicks": 14,
+      "nonBrandedClicks": 40,
+      "totalClicks": 116,
+      "brandedImpressions": 84,
+      "nonBrandedImpressions": 1360,
+      "totalImpressions": 3480,
+      "hiddenClicks": 62,
+      "hiddenImpressions": 2036
+     },
+     {
+      "week": "2026-08-03",
+      "brandedClicks": 15,
+      "nonBrandedClicks": 41,
+      "totalClicks": 126,
+      "brandedImpressions": 90,
+      "nonBrandedImpressions": 1394,
+      "totalImpressions": 3780,
+      "hiddenClicks": 70,
+      "hiddenImpressions": 2296
+     },
+     {
+      "week": "2026-08-10",
+      "brandedClicks": 16,
+      "nonBrandedClicks": 37,
+      "totalClicks": 122,
+      "brandedImpressions": 96,
+      "nonBrandedImpressions": 1258,
+      "totalImpressions": 3660,
+      "hiddenClicks": 69,
+      "hiddenImpressions": 2306
+     },
+     {
+      "week": "2026-08-17",
+      "brandedClicks": 15,
+      "nonBrandedClicks": 42,
+      "totalClicks": 129,
+      "brandedImpressions": 90,
+      "nonBrandedImpressions": 1428,
+      "totalImpressions": 3870,
+      "hiddenClicks": 72,
+      "hiddenImpressions": 2352
+     },
+     {
+      "week": "2026-08-24",
+      "brandedClicks": 13,
+      "nonBrandedClicks": 47,
+      "totalClicks": 134,
+      "brandedImpressions": 78,
+      "nonBrandedImpressions": 1598,
+      "totalImpressions": 4020,
+      "hiddenClicks": 74,
+      "hiddenImpressions": 2344
+     },
+     {
+      "week": "2026-08-31",
+      "brandedClicks": 14,
+      "nonBrandedClicks": 41,
+      "totalClicks": 130,
+      "brandedImpressions": 84,
+      "nonBrandedImpressions": 1394,
+      "totalImpressions": 3900,
+      "hiddenClicks": 75,
+      "hiddenImpressions": 2422
+     },
+     {
+      "week": "2026-09-07",
+      "brandedClicks": 13,
+      "nonBrandedClicks": 44,
+      "totalClicks": 134,
+      "brandedImpressions": 78,
+      "nonBrandedImpressions": 1496,
+      "totalImpressions": 4020,
+      "hiddenClicks": 77,
+      "hiddenImpressions": 2446
+     },
+     {
+      "week": "2026-09-14",
+      "brandedClicks": 19,
+      "nonBrandedClicks": 45,
+      "totalClicks": 147,
+      "brandedImpressions": 114,
+      "nonBrandedImpressions": 1530,
+      "totalImpressions": 4410,
+      "hiddenClicks": 83,
+      "hiddenImpressions": 2766
+     },
+     {
+      "week": "2026-09-21",
+      "brandedClicks": 17,
+      "nonBrandedClicks": 52,
+      "totalClicks": 150,
+      "brandedImpressions": 102,
+      "nonBrandedImpressions": 1768,
+      "totalImpressions": 4500,
+      "hiddenClicks": 81,
+      "hiddenImpressions": 2630
+     },
+     {
+      "week": "2026-09-28",
+      "brandedClicks": 17,
+      "nonBrandedClicks": 46,
+      "totalClicks": 146,
+      "brandedImpressions": 102,
+      "nonBrandedImpressions": 1564,
+      "totalImpressions": 4380,
+      "hiddenClicks": 83,
+      "hiddenImpressions": 2714
+     },
+     {
+      "week": "2026-10-05",
+      "brandedClicks": 19,
+      "nonBrandedClicks": 51,
+      "totalClicks": 158,
+      "brandedImpressions": 114,
+      "nonBrandedImpressions": 1734,
+      "totalImpressions": 4740,
+      "hiddenClicks": 88,
+      "hiddenImpressions": 2892
+     },
+     {
+      "week": "2026-10-12",
+      "brandedClicks": 19,
+      "nonBrandedClicks": 50,
+      "totalClicks": 157,
+      "brandedImpressions": 114,
+      "nonBrandedImpressions": 1700,
+      "totalImpressions": 4710,
+      "hiddenClicks": 88,
+      "hiddenImpressions": 2896
+     },
+     {
+      "week": "2026-10-19",
+      "brandedClicks": 19,
+      "nonBrandedClicks": 49,
+      "totalClicks": 158,
+      "brandedImpressions": 114,
+      "nonBrandedImpressions": 1666,
+      "totalImpressions": 4740,
+      "hiddenClicks": 90,
+      "hiddenImpressions": 2960
+     },
+     {
+      "week": "2026-10-26",
+      "brandedClicks": 19,
+      "nonBrandedClicks": 54,
+      "totalClicks": 162,
+      "brandedImpressions": 114,
+      "nonBrandedImpressions": 1836,
+      "totalImpressions": 4860,
+      "hiddenClicks": 89,
+      "hiddenImpressions": 2910
+     },
+     {
+      "week": "2026-11-02",
+      "brandedClicks": 19,
+      "nonBrandedClicks": 58,
+      "totalClicks": 171,
+      "brandedImpressions": 114,
+      "nonBrandedImpressions": 1972,
+      "totalImpressions": 5130,
+      "hiddenClicks": 94,
+      "hiddenImpressions": 3044
+     },
+     {
+      "week": "2026-11-09",
+      "brandedClicks": 22,
+      "nonBrandedClicks": 60,
+      "totalClicks": 183,
+      "brandedImpressions": 132,
+      "nonBrandedImpressions": 2040,
+      "totalImpressions": 5490,
+      "hiddenClicks": 101,
+      "hiddenImpressions": 3318
+     },
+     {
+      "week": "2026-11-16",
+      "brandedClicks": 19,
+      "nonBrandedClicks": 57,
+      "totalClicks": 174,
+      "brandedImpressions": 114,
+      "nonBrandedImpressions": 1938,
+      "totalImpressions": 5220,
+      "hiddenClicks": 98,
+      "hiddenImpressions": 3168
+     },
+     {
+      "week": "2026-11-23",
+      "brandedClicks": 20,
+      "nonBrandedClicks": 59,
+      "totalClicks": 182,
+      "brandedImpressions": 120,
+      "nonBrandedImpressions": 2006,
+      "totalImpressions": 5460,
+      "hiddenClicks": 103,
+      "hiddenImpressions": 3334
+     }
+    ],
+    "last4": {
+     "branded": 80,
+     "nonBranded": 234,
+     "hidden": 396
+    }
+   },
+   "note": "Searches from the last 90 days of Search Console, branded searches left out. Potential is an estimate: extra clicks a month at a typical click rate."
   }
  }
 }
