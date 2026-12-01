@@ -2417,6 +2417,718 @@
     }
    ]
   },
+  "bing": {
+   "status": "ok",
+   "asOf": "2026-11-30T07:00:00Z",
+   "property": "https://example-plumbing.test/",
+   "days": 28,
+   "clicks": 51,
+   "impressions": 1280,
+   "prev": {
+    "clicks": 49,
+    "impressions": 1119
+   },
+   "daily": [
+    {
+     "date": "2026-11-02",
+     "clicks": 2,
+     "impressions": 48
+    },
+    {
+     "date": "2026-11-03",
+     "clicks": 2,
+     "impressions": 55
+    },
+    {
+     "date": "2026-11-04",
+     "clicks": 3,
+     "impressions": 55
+    },
+    {
+     "date": "2026-11-05",
+     "clicks": 2,
+     "impressions": 54
+    },
+    {
+     "date": "2026-11-06",
+     "clicks": 3,
+     "impressions": 55
+    },
+    {
+     "date": "2026-11-07",
+     "clicks": 1,
+     "impressions": 46
+    },
+    {
+     "date": "2026-11-08",
+     "clicks": 1,
+     "impressions": 31
+    },
+    {
+     "date": "2026-11-09",
+     "clicks": 1,
+     "impressions": 44
+    },
+    {
+     "date": "2026-11-10",
+     "clicks": 2,
+     "impressions": 43
+    },
+    {
+     "date": "2026-11-11",
+     "clicks": 1,
+     "impressions": 41
+    },
+    {
+     "date": "2026-11-12",
+     "clicks": 1,
+     "impressions": 41
+    },
+    {
+     "date": "2026-11-13",
+     "clicks": 2,
+     "impressions": 41
+    },
+    {
+     "date": "2026-11-14",
+     "clicks": 2,
+     "impressions": 26
+    },
+    {
+     "date": "2026-11-15",
+     "clicks": 2,
+     "impressions": 30
+    },
+    {
+     "date": "2026-11-16",
+     "clicks": 1,
+     "impressions": 42
+    },
+    {
+     "date": "2026-11-17",
+     "clicks": 2,
+     "impressions": 57
+    },
+    {
+     "date": "2026-11-18",
+     "clicks": 2,
+     "impressions": 50
+    },
+    {
+     "date": "2026-11-19",
+     "clicks": 2,
+     "impressions": 57
+    },
+    {
+     "date": "2026-11-20",
+     "clicks": 2,
+     "impressions": 51
+    },
+    {
+     "date": "2026-11-21",
+     "clicks": 2,
+     "impressions": 47
+    },
+    {
+     "date": "2026-11-22",
+     "clicks": 2,
+     "impressions": 44
+    },
+    {
+     "date": "2026-11-23",
+     "clicks": 2,
+     "impressions": 48
+    },
+    {
+     "date": "2026-11-24",
+     "clicks": 3,
+     "impressions": 55
+    },
+    {
+     "date": "2026-11-25",
+     "clicks": 2,
+     "impressions": 49
+    },
+    {
+     "date": "2026-11-26",
+     "clicks": 2,
+     "impressions": 50
+    },
+    {
+     "date": "2026-11-27",
+     "clicks": 1,
+     "impressions": 43
+    },
+    {
+     "date": "2026-11-28",
+     "clicks": 1,
+     "impressions": 38
+    },
+    {
+     "date": "2026-11-29",
+     "clicks": 2,
+     "impressions": 39
+    }
+   ],
+   "topQueries": [
+    {
+     "query": "plumber fernley cross",
+     "clicks": 3,
+     "impressions": 64,
+     "position": 3.1
+    },
+    {
+     "query": "emergency plumber near me",
+     "clicks": 1,
+     "impressions": 40,
+     "position": 8.2
+    }
+   ]
+  },
+  "traffic": {
+   "status": "ok",
+   "asOf": "2026-11-30T07:00:00Z",
+   "days": 30,
+   "source": "First-party analytics (demo data)",
+   "pageviews": 1328,
+   "sessions": 775,
+   "last30": {
+    "pageviews": 1328,
+    "sessions": 775
+   },
+   "prev": {
+    "pageviews": 1045,
+    "sessions": 623
+   },
+   "signups": null,
+   "daily": [
+    {
+     "date": "2026-09-01",
+     "sessions": 20,
+     "pageviews": 32
+    },
+    {
+     "date": "2026-09-02",
+     "sessions": 18,
+     "pageviews": 32
+    },
+    {
+     "date": "2026-09-03",
+     "sessions": 21,
+     "pageviews": 36
+    },
+    {
+     "date": "2026-09-04",
+     "sessions": 23,
+     "pageviews": 43
+    },
+    {
+     "date": "2026-09-05",
+     "sessions": 23,
+     "pageviews": 43
+    },
+    {
+     "date": "2026-09-06",
+     "sessions": 16,
+     "pageviews": 30
+    },
+    {
+     "date": "2026-09-07",
+     "sessions": 18,
+     "pageviews": 31
+    },
+    {
+     "date": "2026-09-08",
+     "sessions": 25,
+     "pageviews": 43
+    },
+    {
+     "date": "2026-09-09",
+     "sessions": 22,
+     "pageviews": 38
+    },
+    {
+     "date": "2026-09-10",
+     "sessions": 19,
+     "pageviews": 31
+    },
+    {
+     "date": "2026-09-11",
+     "sessions": 19,
+     "pageviews": 30
+    },
+    {
+     "date": "2026-09-12",
+     "sessions": 18,
+     "pageviews": 34
+    },
+    {
+     "date": "2026-09-13",
+     "sessions": 9,
+     "pageviews": 17
+    },
+    {
+     "date": "2026-09-14",
+     "sessions": 8,
+     "pageviews": 14
+    },
+    {
+     "date": "2026-09-15",
+     "sessions": 15,
+     "pageviews": 26
+    },
+    {
+     "date": "2026-09-16",
+     "sessions": 16,
+     "pageviews": 26
+    },
+    {
+     "date": "2026-09-17",
+     "sessions": 15,
+     "pageviews": 25
+    },
+    {
+     "date": "2026-09-18",
+     "sessions": 18,
+     "pageviews": 32
+    },
+    {
+     "date": "2026-09-19",
+     "sessions": 20,
+     "pageviews": 35
+    },
+    {
+     "date": "2026-09-20",
+     "sessions": 12,
+     "pageviews": 20
+    },
+    {
+     "date": "2026-09-21",
+     "sessions": 13,
+     "pageviews": 21
+    },
+    {
+     "date": "2026-09-22",
+     "sessions": 21,
+     "pageviews": 37
+    },
+    {
+     "date": "2026-09-23",
+     "sessions": 24,
+     "pageviews": 44
+    },
+    {
+     "date": "2026-09-24",
+     "sessions": 25,
+     "pageviews": 43
+    },
+    {
+     "date": "2026-09-25",
+     "sessions": 24,
+     "pageviews": 45
+    },
+    {
+     "date": "2026-09-26",
+     "sessions": 26,
+     "pageviews": 41
+    },
+    {
+     "date": "2026-09-27",
+     "sessions": 18,
+     "pageviews": 31
+    },
+    {
+     "date": "2026-09-28",
+     "sessions": 18,
+     "pageviews": 31
+    },
+    {
+     "date": "2026-09-29",
+     "sessions": 25,
+     "pageviews": 45
+    },
+    {
+     "date": "2026-09-30",
+     "sessions": 23,
+     "pageviews": 38
+    },
+    {
+     "date": "2026-10-01",
+     "sessions": 22,
+     "pageviews": 40
+    },
+    {
+     "date": "2026-10-02",
+     "sessions": 17,
+     "pageviews": 29
+    },
+    {
+     "date": "2026-10-03",
+     "sessions": 19,
+     "pageviews": 29
+    },
+    {
+     "date": "2026-10-04",
+     "sessions": 11,
+     "pageviews": 18
+    },
+    {
+     "date": "2026-10-05",
+     "sessions": 11,
+     "pageviews": 19
+    },
+    {
+     "date": "2026-10-06",
+     "sessions": 19,
+     "pageviews": 33
+    },
+    {
+     "date": "2026-10-07",
+     "sessions": 17,
+     "pageviews": 31
+    },
+    {
+     "date": "2026-10-08",
+     "sessions": 18,
+     "pageviews": 30
+    },
+    {
+     "date": "2026-10-09",
+     "sessions": 20,
+     "pageviews": 32
+    },
+    {
+     "date": "2026-10-10",
+     "sessions": 21,
+     "pageviews": 36
+    },
+    {
+     "date": "2026-10-11",
+     "sessions": 17,
+     "pageviews": 31
+    },
+    {
+     "date": "2026-10-12",
+     "sessions": 21,
+     "pageviews": 33
+    },
+    {
+     "date": "2026-10-13",
+     "sessions": 27,
+     "pageviews": 49
+    },
+    {
+     "date": "2026-10-14",
+     "sessions": 29,
+     "pageviews": 45
+    },
+    {
+     "date": "2026-10-15",
+     "sessions": 30,
+     "pageviews": 46
+    },
+    {
+     "date": "2026-10-16",
+     "sessions": 28,
+     "pageviews": 43
+    },
+    {
+     "date": "2026-10-17",
+     "sessions": 26,
+     "pageviews": 39
+    },
+    {
+     "date": "2026-10-18",
+     "sessions": 20,
+     "pageviews": 36
+    },
+    {
+     "date": "2026-10-19",
+     "sessions": 19,
+     "pageviews": 35
+    },
+    {
+     "date": "2026-10-20",
+     "sessions": 24,
+     "pageviews": 39
+    },
+    {
+     "date": "2026-10-21",
+     "sessions": 24,
+     "pageviews": 37
+    },
+    {
+     "date": "2026-10-22",
+     "sessions": 21,
+     "pageviews": 38
+    },
+    {
+     "date": "2026-10-23",
+     "sessions": 21,
+     "pageviews": 37
+    },
+    {
+     "date": "2026-10-24",
+     "sessions": 18,
+     "pageviews": 31
+    },
+    {
+     "date": "2026-10-25",
+     "sessions": 14,
+     "pageviews": 26
+    },
+    {
+     "date": "2026-10-26",
+     "sessions": 14,
+     "pageviews": 22
+    },
+    {
+     "date": "2026-10-27",
+     "sessions": 22,
+     "pageviews": 35
+    },
+    {
+     "date": "2026-10-28",
+     "sessions": 22,
+     "pageviews": 41
+    },
+    {
+     "date": "2026-10-29",
+     "sessions": 26,
+     "pageviews": 39
+    },
+    {
+     "date": "2026-10-30",
+     "sessions": 25,
+     "pageviews": 46
+    },
+    {
+     "date": "2026-10-31",
+     "sessions": 29,
+     "pageviews": 44
+    },
+    {
+     "date": "2026-11-01",
+     "sessions": 23,
+     "pageviews": 35
+    },
+    {
+     "date": "2026-11-02",
+     "sessions": 22,
+     "pageviews": 34
+    },
+    {
+     "date": "2026-11-03",
+     "sessions": 30,
+     "pageviews": 52
+    },
+    {
+     "date": "2026-11-04",
+     "sessions": 30,
+     "pageviews": 55
+    },
+    {
+     "date": "2026-11-05",
+     "sessions": 30,
+     "pageviews": 52
+    },
+    {
+     "date": "2026-11-06",
+     "sessions": 31,
+     "pageviews": 54
+    },
+    {
+     "date": "2026-11-07",
+     "sessions": 28,
+     "pageviews": 53
+    },
+    {
+     "date": "2026-11-08",
+     "sessions": 19,
+     "pageviews": 29
+    },
+    {
+     "date": "2026-11-09",
+     "sessions": 19,
+     "pageviews": 34
+    },
+    {
+     "date": "2026-11-10",
+     "sessions": 25,
+     "pageviews": 45
+    },
+    {
+     "date": "2026-11-11",
+     "sessions": 24,
+     "pageviews": 42
+    },
+    {
+     "date": "2026-11-12",
+     "sessions": 24,
+     "pageviews": 38
+    },
+    {
+     "date": "2026-11-13",
+     "sessions": 22,
+     "pageviews": 42
+    },
+    {
+     "date": "2026-11-14",
+     "sessions": 21,
+     "pageviews": 38
+    },
+    {
+     "date": "2026-11-15",
+     "sessions": 15,
+     "pageviews": 27
+    },
+    {
+     "date": "2026-11-16",
+     "sessions": 17,
+     "pageviews": 26
+    },
+    {
+     "date": "2026-11-17",
+     "sessions": 24,
+     "pageviews": 43
+    },
+    {
+     "date": "2026-11-18",
+     "sessions": 28,
+     "pageviews": 53
+    },
+    {
+     "date": "2026-11-19",
+     "sessions": 28,
+     "pageviews": 52
+    },
+    {
+     "date": "2026-11-20",
+     "sessions": 31,
+     "pageviews": 47
+    },
+    {
+     "date": "2026-11-21",
+     "sessions": 32,
+     "pageviews": 49
+    },
+    {
+     "date": "2026-11-22",
+     "sessions": 24,
+     "pageviews": 42
+    },
+    {
+     "date": "2026-11-23",
+     "sessions": 26,
+     "pageviews": 46
+    },
+    {
+     "date": "2026-11-24",
+     "sessions": 32,
+     "pageviews": 57
+    },
+    {
+     "date": "2026-11-25",
+     "sessions": 31,
+     "pageviews": 52
+    },
+    {
+     "date": "2026-11-26",
+     "sessions": 30,
+     "pageviews": 55
+    },
+    {
+     "date": "2026-11-27",
+     "sessions": 30,
+     "pageviews": 50
+    },
+    {
+     "date": "2026-11-28",
+     "sessions": 29,
+     "pageviews": 50
+    },
+    {
+     "date": "2026-11-29",
+     "sessions": 21,
+     "pageviews": 32
+    }
+   ],
+   "topPages": [
+    {
+     "path": "/",
+     "pageviews": 452
+    },
+    {
+     "path": "/emergency-plumber",
+     "pageviews": 252
+    },
+    {
+     "path": "/boiler-repair",
+     "pageviews": 159
+    },
+    {
+     "path": "/areas/fernley-cross",
+     "pageviews": 93
+    },
+    {
+     "path": "/contact",
+     "pageviews": 80
+    },
+    {
+     "path": "/bathrooms",
+     "pageviews": 53
+    }
+   ],
+   "referrers": [
+    {
+     "referrer": "https://www.google.com/",
+     "pageviews": 292
+    },
+    {
+     "referrer": "https://www.bing.com/",
+     "pageviews": 40
+    },
+    {
+     "referrer": "https://chatgpt.com/",
+     "pageviews": 27
+    },
+    {
+     "referrer": "https://www.facebook.com/",
+     "pageviews": 27
+    }
+   ],
+   "devices": [
+    {
+     "device": "mobile",
+     "pageviews": 903
+    },
+    {
+     "device": "desktop",
+     "pageviews": 385
+    },
+    {
+     "device": "tablet",
+     "pageviews": 40
+    }
+   ],
+   "aiReferrals": {
+    "total": 9,
+    "byAssistant": [
+     {
+      "assistant": "ChatGPT",
+      "visits": 6
+     },
+     {
+      "assistant": "Perplexity",
+      "visits": 2
+     },
+     {
+      "assistant": "Claude",
+      "visits": 1
+     }
+    ]
+   }
+  },
   "crawlers": {
    "status": "ok",
    "days": 30,

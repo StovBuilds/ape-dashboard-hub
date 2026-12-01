@@ -146,6 +146,24 @@ const keywords = { status: "ok", source: "Ranked keywords (UK)", total: 38, top3
     ["blocked drain fernley cross", 40, 5, "/drains"], ["bathroom fitter fernley cross", 50, 13, "/bathrooms"], ["plumber near me", 4400, 18, "/"]]
     .map(([keyword, volume, position, p]) => ({ keyword, volume, position, url: "https://example-plumbing.test" + p })) };
 
+// Website traffic + Bing (Dec 2026). Their own generator, so the sections above and the town stay byte-identical.
+let seed2 = 4242;
+const rnd2 = () => ((seed2 = (seed2 * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+const vis = Array.from({ length: 90 }, (_, i) => Math.round(14 + i * 0.12 + 5 * Math.sin(i / 3.1) + (i % 7 >= 5 ? -5 : 2) + rnd2() * 4));
+const tDaily = vis.map((v, i) => ({ date: day("2026-09-01", i), sessions: v, pageviews: Math.round(v * (1.5 + rnd2() * 0.4)) }));
+const win = (a, b) => tDaily.slice(a, b).reduce((t, d) => ({ pageviews: t.pageviews + d.pageviews, sessions: t.sessions + d.sessions }), { pageviews: 0, sessions: 0 });
+const last30 = win(60, 90);
+const traffic = { status: "ok", asOf: AS_OF, days: 30, source: "First-party analytics (demo data)", ...last30, last30, prev: win(30, 60), signups: null, daily: tDaily,
+  topPages: [["/", 0.34], ["/emergency-plumber", 0.19], ["/boiler-repair", 0.12], ["/areas/fernley-cross", 0.07], ["/contact", 0.06], ["/bathrooms", 0.04]].map(([path, f]) => ({ path, pageviews: Math.round(last30.pageviews * f) })),
+  referrers: [["https://www.google.com/", 0.22], ["https://www.bing.com/", 0.03], ["https://chatgpt.com/", 0.02], ["https://www.facebook.com/", 0.02]].map(([referrer, f]) => ({ referrer, pageviews: Math.round(last30.pageviews * f) })),
+  devices: [["mobile", 0.68], ["desktop", 0.29], ["tablet", 0.03]].map(([device, f]) => ({ device, pageviews: Math.round(last30.pageviews * f) })),
+  aiReferrals: { total: 9, byAssistant: [{ assistant: "ChatGPT", visits: 6 }, { assistant: "Perplexity", visits: 2 }, { assistant: "Claude", visits: 1 }] } };
+const bClicks = clicks.map((c) => Math.max(0, Math.round(c * 0.12 + rnd2() * 1.2 - 0.4)));
+const bing = { status: "ok", asOf: AS_OF, property: "https://example-plumbing.test/", days: 28, clicks: sum(bClicks), impressions: sum(imps.map((i) => Math.round(i * 0.08))),
+  prev: { clicks: Math.max(0, sum(bClicks) - 2), impressions: Math.round(sum(imps) * 0.07) },
+  daily: bClicks.map((v, i) => ({ date: day("2026-11-02", i), clicks: v, impressions: Math.round(imps[i] * 0.08) })),
+  topQueries: [["plumber fernley cross", 3, 64, 3.1], ["emergency plumber near me", 1, 40, 8.2]].map(([query, c, i, position]) => ({ query, clicks: c, impressions: i, position })) };
+
 const demo = {
   schema: 1,
   brand: { id: "example-plumbing", name: NAME, short: "Example Plumbing", domain: "example-plumbing.test", category: "Plumber", area: "Fernley Cross",
@@ -153,7 +171,7 @@ const demo = {
   snapshot: {
     asOf: AS_OF,
     reach: { status: "ok", asOf: AS_OF, source: "Google Maps top 20 at each point (demo data)", centre: "Fernley Cross", lat: CENTRE.lat, lng: CENTRE.lng, spacingKm: SPACING, points: 49, queries },
-    site, reviews, ai, gsc, crawlers, pages, keywords,
+    site, reviews, ai, gsc, bing, traffic, crawlers, pages, keywords,
   },
 };
 writeFileSync(join(OUT, "example-plumbing.json"), JSON.stringify(demo, null, 1) + "\n");

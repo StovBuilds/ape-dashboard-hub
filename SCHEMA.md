@@ -82,12 +82,34 @@ The check ids the views recognise are `loads`, `robots`, `llms`, `sitemap`, `met
 ## `keywords`: ranked keywords
 `{ source, total, top3, top10, items: [{ keyword, volume, position, url }] }`
 
-## Optional sections the app also reads
-- `insights`: short written notes shown in the app's Insights panel: `{ summary: { headline }, ... }`.
-- `bing`: written by the Bing script.
-- `analytics`: written by the GA4 script.
+## `traffic`: website visits (optional)
+Drawn on the app's **Website traffic** screen, and as visits on the Overview and the all-businesses table.
 
-These are stored, but not every view draws them yet.
+| field | |
+|---|---|
+| `days`, `sessions`, `pageviews` | totals for the window (usually 30 days) |
+| `daily[]` | `{ date, sessions, pageviews }`, oldest first, up to 90 days. A missing `pageviews` is left out of the chart, never drawn as 0 |
+| `last30`, `prev` | `{ sessions, pageviews }` summed from `daily` for the last 30 days and the 30 before. The "on previous 30 days" change is shown only when both exist |
+| `topPages[]`, `referrers[]`, `devices[]` | `{ path, pageviews }`, `{ referrer, pageviews }`, `{ device, pageviews }` |
+| `aiReferrals` | `{ total, byAssistant: [{ assistant, visits }] }`, or `null` when your analytics does not record them |
+| `signups` | a number, or `null` when not reported |
+
+If you have no `traffic` section, the app builds a simpler one from `analytics` (written by `scripts/ga4.mjs`): visits per day only.
+
+## `search`: Google and Bing side by side (optional)
+Drawn on **SEO & keywords** as one chart per measure (clicks, impressions), both engines on the same axis.
+
+`{ engines: ["gsc", "bing"], days, daily: [{ date, gscClicks, gscImpressions, bingClicks, bingImpressions }], totals28: { gsc: { clicks, impressions }, bing: {...} }, prev28: {...}, bingQueries: [{ query, clicks, impressions, position }], note }`
+
+A `null` day is one that engine has not reported yet (Bing runs a few days behind Google): the chart leaves a gap there.
+If you have no `search` section, the app builds it from `gsc` and `bing` (written by `scripts/gsc.mjs` and `scripts/bing.mjs`).
+
+## Other optional sections
+- `insights`: short written notes shown in the app's Insights panel: `{ summary: { headline }, ... }`.
+- `bing`: written by the Bing script, in the same shape as `gsc`. Feeds `search`.
+- `analytics`: written by the GA4 script. Feeds `traffic` when there is no `traffic` section.
+
+The app's **Website check** screen draws `site`, including `crawlers` (`{ browser, google, chatgpt, claude, perplexity }` HTTP status codes) when the check records them.
 
 ## The clay map (optional)
 Three directions (Daylight, Ember, Daylight tidied) draw a 3D town. They read `data/<id>.town.json`, which holds buildings, roads, water and rivers in metres east and north of your base.

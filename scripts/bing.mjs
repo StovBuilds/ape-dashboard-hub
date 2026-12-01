@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Bing Webmaster Tools -> snapshot.bing (same shape as gsc). The dashboard charts gsc today; bing is stored beside it.
+// Bing Webmaster Tools -> snapshot.bing (same shape as gsc). The app charts it next to Google on SEO & keywords.
 //   node scripts/bing.mjs --brand my-business --site https://www.example.com/
 // Needs BING_WEBMASTER_API_KEY.
 import { parseArgs, loadBrand, saveSection, secret, die, getJson, iso, addDays, round } from "./lib.mjs";
