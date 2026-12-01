@@ -66,4 +66,6 @@ Or double-click `index.html`. The app and most directions work straight from dis
 
 **Want it done for you?** [AI by APE](https://adaptprogressevolve.com/) sets this up, keeps it fed every week, and fixes what it finds.
 
+Made by [AI by APE](https://aibyape.com).
+
 MIT licensed. See [LICENSE](LICENSE). three.js is MIT (`directions/shared/vendor/three.LICENSE`). The fonts are under the SIL Open Font License.
