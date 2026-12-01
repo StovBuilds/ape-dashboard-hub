@@ -22,6 +22,9 @@ export function expectedCtr(pos) {
   return CTR_BY_POS[lo] * (1 - f) + CTR_BY_POS[Math.min(hi, 20)] * f;
 }
 
+/** Escape a literal for a regex (works for both JS and Search Console's RE2). */
+export const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export const LONG_RE = /^(?:\S+\s+){7,}\S+$/;
 export const QUESTION_RE = /^(how|what|why|can|is)\b/i;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -107,7 +110,7 @@ export async function quickWins({ gsc, property, brandTerms = [], today = iso(ne
   const end = new Date(Date.parse(`${today}T00:00:00Z`) - 2 * DAY);       // Search Console lags ~2 days
   const start = new Date(end - 89 * DAY), start16 = new Date(end - 485 * DAY);
   const terms = brandTerms.map((t) => String(t).toLowerCase().trim()).filter(Boolean);
-  const expr = terms.length ? terms.join("|") : null;
+  const expr = terms.length ? terms.map(escapeRe).join("|") : null;   // terms are literal text, never patterns
   const brandRe = expr ? new RegExp(expr, "i") : null;
   const qp = [];
   for (let startRow = 0; startRow < 100000; startRow += 25000) {
