@@ -5,7 +5,7 @@
 //      columns: question,engine,named,position,brands     (named: yes/no, brands separated by |)
 //  (b) Ask the assistants yourself. THIS COSTS MONEY on your own OpenAI / Anthropic account:
 //      node scripts/ai-answers.mjs --brand my-business --questions questions.txt --openai --anthropic [--dry-run]
-//      Needs OPENAI_API_KEY and/or ANTHROPIC_API_KEY. OPENAI_MODEL sets the OpenAI model (default gpt-5).
+//      Needs OPENAI_API_KEY and/or ANTHROPIC_API_KEY. OPENAI_MODEL sets the OpenAI model (default gpt-6.2-sol).
 //      --name "<business name>" (defaults to the brand name), --alias "<other name>" (repeatable).
 //  You can combine (a) and (b); rows are merged by question and engine.
 import { readFileSync } from "node:fs";
@@ -49,7 +49,7 @@ if (wantOpenAI || wantClaude) {
     const key = secret("OPENAI_API_KEY", true);
     const r = await getJson(`${secret("OPENAI_BASE_URL") || "https://api.openai.com/v1"}/responses`, {
       method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: secret("OPENAI_MODEL") || "gpt-5", tools: [{ type: "web_search" }], input: prompt(q) }),
+      body: JSON.stringify({ model: secret("OPENAI_MODEL") || "gpt-6.2-sol", tools: [{ type: "web_search" }], input: prompt(q) }),
     });
     return (r.output || []).flatMap((o) => o.content || []).filter((c) => c.type === "output_text").map((c) => c.text).join("\n");
   };
